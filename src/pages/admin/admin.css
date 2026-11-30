@@ -1,0 +1,2087 @@
+/* ════════ Layout: barra lateral (≥ 761 px) · barra superior + inferior (celular) ════════ */
+.admin {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background: var(--bg);
+}
+.admin-scroll {
+  flex: 1;
+  min-width: 0;
+  /* Teléfono en horizontal: que el contenido no quede debajo del notch del lado derecho. */
+  padding-right: var(--sar);
+}
+
+.admin-topbar {
+  display: none;
+}
+
+.admin-nav {
+  /* En horizontal el notch queda a la izquierda: la barra suma ese espacio. */
+  width: calc(88px + var(--sal));
+  flex: none;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: max(20px, var(--sat)) 0 max(20px, var(--sab)) var(--sal);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  z-index: 10;
+}
+.admin-logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 19px var(--cond);
+}
+.admin-nav-logo {
+  margin-bottom: 20px;
+}
+.admin-nav-item {
+  width: 68px;
+  flex: none;
+  padding: 10px 0;
+  border-radius: var(--r);
+  color: var(--tx3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.admin-nav-item svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+.admin-nav-item:hover {
+  color: var(--tx);
+}
+/* Activo: sutil, el amarillo solo en el icono. */
+.admin-nav-item.is-active {
+  background: var(--s1);
+  color: var(--tx);
+  font-weight: 600;
+}
+.admin-nav-item.is-active svg {
+  color: var(--yTx);
+}
+.admin-nav-icon {
+  position: relative;
+  display: flex;
+}
+.admin-nav-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+.admin-nav-door {
+  background: var(--s2);
+  color: var(--tx);
+}
+.admin-nav-door:hover {
+  background: var(--s3);
+}
+
+@media (max-width: 760px) {
+  .admin {
+    flex-direction: column;
+  }
+  .admin-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: max(16px, calc(var(--sat) + 10px)) max(16px, var(--sar)) 12px max(16px, var(--sal));
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .admin-topbar .admin-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+  .admin-topbar-title {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .admin-topbar .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+  /* La barra lateral no se usa acá: en el celular van las pestañas de abajo (.admin-tabs). */
+  .admin-nav {
+    display: none;
+  }
+  .admin-scroll {
+    padding-bottom: calc(80px + var(--sab));
+    padding-left: var(--sal);
+  }
+}
+
+/* ——— Celular: pestañas de abajo y hoja «Más» ——— */
+.admin-tabs,
+.admin-mas-fondo {
+  display: none;
+}
+@media (max-width: 760px) {
+  .admin-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    gap: 4px;
+    padding: 6px max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal));
+    background: var(--s1);
+  }
+  .admin-tab {
+    min-height: 56px;
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--tx2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .admin-tab:active {
+    background: var(--s2);
+  }
+  .admin-tab.is-active {
+    background: var(--s2);
+    color: var(--tx);
+    font-weight: 700;
+  }
+  .admin-tab.is-active svg {
+    color: var(--yTx);
+  }
+  .admin-mas-fondo {
+    display: flex;
+    align-items: flex-end;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .admin-mas {
+    width: 100%;
+    box-sizing: border-box;
+    max-height: 80dvh;
+    overflow-y: auto;
+    background: var(--s1);
+    border-radius: 24px 24px 0 0;
+    padding: 10px max(16px, var(--sar)) max(20px, var(--sab)) max(16px, var(--sal));
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .admin-mas-asa {
+    align-self: center;
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--s3);
+    margin-bottom: 8px;
+  }
+  .admin-mas-item {
+    min-height: 60px;
+    border-radius: var(--r);
+    color: var(--tx);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 8px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .admin-mas-item:active,
+  .admin-mas-item.is-active {
+    background: var(--s2);
+  }
+  .admin-mas-icono {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--s2);
+    color: var(--tx2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .admin-mas-item.is-active .admin-mas-icono {
+    background: var(--s3);
+    color: var(--yTx);
+  }
+}
+
+/* ════════ Componentes comunes de las pantallas ════════ */
+.page {
+  padding: clamp(16px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 2400px; /* ocupa el monitor; el tope solo evita pantallas ultra anchas */
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+.page-title {
+  flex: 1;
+  min-width: min(100%, 240px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.page-title h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.page-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.back-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+  padding: 4px 8px 4px 0;
+}
+.back-link:hover {
+  color: var(--tx);
+}
+
+.btn-xl {
+  height: 56px;
+  border-radius: var(--r);
+  font-size: 17px;
+  width: 100%;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--s2);
+  color: var(--tx);
+}
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.icon-btn-lg {
+  width: 44px;
+  height: 44px;
+  background: var(--s1);
+  color: var(--tx);
+}
+.search-box {
+  height: 52px;
+  flex: none;
+  background: var(--s1);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  cursor: text;
+  transition: box-shadow 0.15s;
+}
+.search-box > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--tx3) !important;
+}
+.modal .search-box {
+  background: var(--s2);
+}
+.search-box input {
+  flex: 1;
+  height: 100%;
+  font-size: 16px;
+  font-weight: 500;
+}
+.search-box-xl {
+  height: 72px;
+  border-radius: 18px;
+  padding: 0 22px;
+}
+.search-box-xl input {
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+
+.card {
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.card h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.chip {
+  height: 40px;
+  flex: none;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.chip:hover {
+  background: var(--s1);
+  color: var(--tx);
+}
+.chip.is-on {
+  background: var(--s2);
+  color: var(--tx);
+}
+.chip .num {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.seg {
+  align-self: flex-start;
+  display: inline-flex;
+  background: var(--s1);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.seg button:hover {
+  color: var(--tx);
+}
+.seg button.is-on {
+  background: var(--s3);
+  color: var(--tx);
+}
+
+/* Listas: una sola superficie; las filas no tienen fondo propio. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+}
+/* Dentro de una tarjeta la lista no suma otra superficie. */
+.card .rows {
+  background: transparent;
+  padding: 0;
+  margin: 0 -8px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-width: 0;
+  position: relative;
+  color: var(--tx);
+  text-align: left;
+  width: 100%;
+}
+.row-btn {
+  cursor: pointer;
+}
+.row-btn:hover {
+  background: var(--s2);
+}
+.row-card {
+  padding: 12px 14px;
+  border-radius: var(--r);
+  transition: background-color 0.15s;
+}
+.row-card:hover {
+  background: var(--s2);
+}
+.row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Link que cubre toda la fila; los botones quedan por encima. */
+.row-stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.row-action {
+  position: relative;
+  z-index: 1;
+  height: 40px;
+  flex: none;
+}
+.row-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.row-sub {
+  font-size: 13px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.row-num {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 44px;
+}
+.row-num .num {
+  font-size: 24px;
+  line-height: 1;
+}
+.row-num > span:last-child {
+  font-size: 11px;
+  color: var(--tx3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.member-list .row-num .num {
+  font-size: 26px;
+}
+
+.empty {
+  color: var(--tx3);
+  padding: 28px 12px;
+  text-align: center;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.stat {
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+  color: var(--tx);
+}
+.stat > .num {
+  font-size: clamp(40px, 4vw, 56px);
+  line-height: 1;
+  margin-top: 6px;
+}
+.stat-sub {
+  font-size: 13px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+
+.notice {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ySoft);
+  color: var(--tx);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+.notice .num {
+  font-size: 28px;
+  color: var(--yTx);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+}
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 120px;
+}
+.pick-list .row:hover {
+  background: var(--s2);
+}
+.pay-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--s2);
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.pay-preview > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pay-preview > div > span:first-child,
+.pay-preview > div > span:last-child {
+  font-size: 12px;
+  color: var(--tx2);
+  font-weight: 500;
+}
+.pay-preview .num {
+  font-size: 44px;
+  line-height: 1;
+}
+.pay-arrow {
+  font-size: 24px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+
+.tile-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tx2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tile-label svg {
+  width: 18px;
+  height: 18px;
+}
+.tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+}
+
+/* ════════ Cabecera con buscador (Alumnos) ════════ */
+.inicio-head {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+.inicio-head .search-box {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+}
+@media (max-width: 760px) {
+  .inicio-head {
+    flex-wrap: wrap;
+  }
+  .inicio-head .search-box {
+    flex-basis: 100%;
+  }
+}
+
+/* ════════ Ficha del alumno ════════ */
+.detail-grid {
+  columns: 3 340px;
+  column-gap: 16px;
+}
+.detail-grid > .card {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+.status-card {
+  min-height: 240px;
+  justify-content: space-between;
+}
+.status-big {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.status-big .num {
+  font-size: clamp(80px, 8vw, 120px);
+  line-height: 0.85;
+}
+/* Código de activación recién generado: grande para dictarlo o copiarlo. */
+.codigo-big {
+  font-size: clamp(44px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin: 4px 0 2px;
+}
+.status-big > span:last-child {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.info-list > div > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tx3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.info-list .num {
+  font-size: 20px;
+}
+.info-list a {
+  color: var(--yTx);
+}
+.info-list .btn {
+  align-self: flex-start;
+}
+.mini-stats {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mini-stats > div {
+  flex: 1;
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--tx3);
+}
+.mini-stats svg {
+  width: 16px;
+  height: 16px;
+}
+.mini-stats .num {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--tx);
+}
+.mini-stats > div > span:last-child {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ════════ Cobros ════════ */
+.stats-cobros {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.stat-hero {
+  background: var(--y);
+  color: var(--yOn);
+}
+.stat-hero .tile-label {
+  color: var(--yOn);
+  opacity: 0.75;
+}
+.stat-money {
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 0.95;
+}
+.plan-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.plan-pills > span {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.plan-pills b {
+  font-size: 18px;
+}
+.stat-method {
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+.stat-method:hover {
+  background: var(--s2);
+}
+.stat-method.is-on {
+  background: var(--s2);
+  box-shadow: inset 0 0 0 1.5px var(--yLinea);
+}
+.meter {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--s3);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.meter > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--y);
+  transition: width 0.3s ease;
+}
+
+/* ════════ Ingresos ════════ */
+.day-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.day-nav > span {
+  min-width: 170px;
+  text-align: center;
+}
+
+/* ════════ Rutinas ════════ */
+.routine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.routine-card {
+  color: var(--tx);
+  transition: background-color 0.12s;
+}
+.routine-card:hover {
+  background: var(--s2);
+}
+.routine-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.routine-nums {
+  display: flex;
+  gap: 8px;
+}
+.routine-nums > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.routine-nums .num {
+  font-size: 30px;
+  line-height: 1;
+}
+.routine-nums > div > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.routine-preview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.routine-preview li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.routine-preview .num {
+  font-size: 16px;
+  color: var(--tx);
+}
+.routine-more {
+  color: var(--yTx);
+}
+
+.input-xl {
+  height: 60px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.ex-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ex-row {
+  display: grid;
+  grid-template-columns: 32px minmax(160px, 1fr) auto repeat(4, 124px) auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--s1);
+  border-radius: var(--r);
+  padding: 8px 10px;
+}
+/* Dividir series: el botón y la lista de series ocupan todo el ancho de la fila, debajo de los contadores. */
+.ex-split,
+.ex-sets {
+  grid-column: 2 / -1;
+}
+.ex-split {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--tx2);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.ex-split small {
+  color: var(--tx3);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ex-split:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+/* Con series divididas, "Series iguales" ocupa el lugar de reps y kg. */
+.ex-unsplit {
+  grid-column: span 2;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--ySoft);
+  color: var(--yTx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ex-sets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ex-sets li {
+  display: grid;
+  grid-template-columns: 76px 124px 124px;
+  align-items: center;
+  gap: 10px;
+}
+.ex-sets li > .num {
+  font-size: 18px;
+  color: var(--tx2);
+}
+.ex-num {
+  font-size: 22px;
+  text-align: center;
+  color: var(--tx3);
+}
+.ex-name {
+  height: 52px;
+}
+.ex-tools {
+  display: flex;
+  gap: 2px;
+}
+.mini-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 3px;
+}
+.mini-stepper > button {
+  width: 32px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+}
+.mini-stepper > button:hover {
+  background: var(--s3);
+  color: var(--tx);
+}
+.mini-stepper > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.mini-stepper .num {
+  font-size: 26px;
+  line-height: 1;
+}
+.mini-stepper > div > span:last-child {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--tx2);
+  text-transform: uppercase;
+}
+.btn-add {
+  align-self: flex-start;
+  height: 56px;
+  background: var(--s1);
+}
+/* Tablet/celular: nombre + herramientas arriba; abajo series/reps/kg; después descanso y fotos; al final las series divididas. */
+@media (max-width: 1240px) {
+  .ex-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ex-num {
+    display: none;
+  }
+  .ex-name {
+    order: 1;
+    grid-column: 1 / 3;
+  }
+  .ex-tools {
+    order: 2;
+    grid-column: 3;
+    justify-content: flex-end;
+  }
+  .ex-row > .mini-stepper {
+    order: 4;
+  }
+  .ex-row > .ms-series {
+    order: 3;
+  }
+  .ex-row > .ms-rest {
+    order: 6;
+  }
+  .ex-unsplit {
+    order: 4;
+  }
+  .ex-photos {
+    order: 7;
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+  .ex-split,
+  .ex-sets {
+    order: 8;
+    grid-column: 1 / -1;
+  }
+  .ex-sets li {
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .mini-stepper > button {
+    width: 30px;
+  }
+  .mini-stepper .num {
+    font-size: 22px;
+  }
+}
+
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag-list li {
+  display: flex;
+  align-items: center;
+  background: var(--s2);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.tag-list a {
+  padding: 10px 4px 10px 14px;
+}
+.tag-list a:hover {
+  color: var(--yTx);
+}
+.tag-list button {
+  width: 36px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+  border-radius: 0 12px 12px 0;
+}
+.tag-list button:hover {
+  color: var(--noTx);
+}
+
+/* ════════ Seguimiento ════════ */
+.track-row {
+  gap: 16px;
+}
+.week-bars {
+  width: 64px;
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.week-bars > div {
+  flex: 1;
+  border-radius: 3px;
+}
+@media (max-width: 520px) {
+  .track-vol {
+    display: none;
+  }
+  .row-card {
+    gap: 10px;
+  }
+  .member-list .row-num .num {
+    font-size: 28px;
+  }
+}
+
+/* Listas largas: dos columnas en pantallas anchas. */
+@media (min-width: 1500px) {
+  .member-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .member-list > .empty {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 2000px) {
+  .member-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.track-row .row-num {
+  min-width: 64px;
+}
+@media (max-width: 520px) {
+  .hide-sm {
+    display: none;
+  }
+  .row-action {
+    width: 48px;
+    padding: 0;
+  }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+.home-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--tx2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.home-foot > span {
+  flex: 1;
+  min-width: min(100%, 280px);
+}
+.row-action {
+  width: 44px;
+  padding: 0;
+}
+
+/* Barra lateral en pantallas bajas (laptops con la barra del navegador). */
+@media (min-width: 761px) and (max-height: 780px) {
+  .admin-nav {
+    gap: 4px;
+    /* Conserva el espacio del notch (teléfono en horizontal). */
+    padding: max(14px, var(--sat)) 0 max(14px, var(--sab)) var(--sal);
+  }
+  .admin-nav-logo {
+    --logo-h: 44px;
+    margin-bottom: 8px;
+  }
+  .admin-nav-item {
+    padding: 8px 0;
+    gap: 4px;
+  }
+  .admin-nav-foot {
+    flex-direction: row;
+    gap: 4px;
+  }
+  .admin-nav-foot .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.admin-loading {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+  font-weight: 700;
+}
+.admin-banner {
+  margin: 12px clamp(16px, 2.2vw, 28px) 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--noSoft);
+  color: var(--noTx);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+.admin-banner > span {
+  flex: 1;
+}
+.admin-banner-soft {
+  background: var(--s1);
+  color: var(--tx2);
+}
+/* Lugar vacío del botón de cobrar: mantiene los números alineados en todas las filas. */
+.row-action-space {
+  width: 44px;
+  flex: none;
+}
+
+/* Celular: los 4 filtros entran en una línea sin cortarse. */
+@media (max-width: 520px) {
+  .chips {
+    gap: 2px;
+  }
+  .chip {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .chip .num {
+    font-size: 17px;
+  }
+}
+
+/* Teléfono acostado (muy poco alto): barra lateral solo con iconos, sin logo.
+   El texto queda oculto a la vista pero lo siguen leyendo los lectores de pantalla. */
+@media (min-width: 761px) and (max-height: 480px) {
+  .admin-nav {
+    gap: 2px;
+    width: calc(72px + var(--sal));
+  }
+  .admin-nav-logo {
+    display: none;
+  }
+  .admin-nav-item {
+    width: 52px;
+    padding: 10px 0;
+  }
+  .admin-nav-item > span:not(.admin-nav-icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .admin-nav-foot {
+    flex-direction: column;
+    padding-top: 6px;
+  }
+  .admin-nav-foot .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ——— Barra lateral plegable (≥ 761 px): desplegada con nombres por defecto, o solo iconos ———
+   Plegar o desplegar solo cambia el ancho: logo, iconos y botones quedan siempre en el mismo lugar. */
+.admin-nav-brand {
+  margin-bottom: 20px;
+  padding-left: 6px;
+  /* Plegada recorta el logo con texto y queda solo la "G" (ocupa ~42 px a esta altura). */
+  width: 46px;
+  overflow: hidden;
+  flex: none;
+}
+.admin-nav-brand .admin-nav-logo {
+  margin-bottom: 0;
+}
+/* El recorte lo hace .admin-nav-brand (overflow hidden): el logo no se achica para entrar en el ancho plegado. */
+.admin-nav-brand .logo {
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .admin-nav-brand {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 481px) {
+  .admin-nav {
+    width: calc(240px + var(--sal));
+    align-items: stretch;
+    padding-left: calc(14px + var(--sal));
+    padding-right: 14px;
+    overflow-x: hidden;
+    transition: width 0.2s ease;
+  }
+  /* Ancho en px (no auto) para que el recorte del logo se anime igual que la barra. */
+  .admin-nav-brand {
+    width: 190px;
+    transition: width 0.2s ease;
+  }
+  .admin-nav .admin-nav-item {
+    width: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 12px 13px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .admin-nav .admin-nav-item > span:not(.admin-nav-icon) {
+    max-width: 160px;
+    overflow: hidden;
+    transition:
+      max-width 0.2s ease,
+      opacity 0.2s ease;
+  }
+  .admin-nav-foot {
+    align-items: flex-start;
+    padding-left: 4px;
+  }
+  /* Plegada: solo iconos (el nombre sale como ayuda al pasar el mouse). */
+  .admin-nav.is-plegada {
+    width: calc(80px + var(--sal));
+  }
+  .admin-nav.is-plegada .admin-nav-brand {
+    width: 46px;
+  }
+  .admin-nav.is-plegada .admin-nav-item > span:not(.admin-nav-icon) {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+/* Sin altura para las dos filas del pie: queda el pie en columna aunque la altura sea baja. */
+@media (min-width: 761px) and (max-height: 780px) {
+  .admin-nav-foot {
+    flex-direction: column;
+  }
+}
+@media (max-width: 760px), (max-height: 480px) {
+  .admin-nav-toggle {
+    display: none;
+  }
+}
+
+/* ——— fotos de la máquina en cada ejercicio (opcionales) ——— */
+.ex-hint {
+  margin: -8px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+.ex-photos {
+  display: flex;
+  gap: 10px;
+}
+.photo-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.photo-slot > span {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+.photo-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--tx3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.photo-btn:hover:not(:disabled) {
+  background: var(--s3);
+  color: var(--tx);
+}
+.photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-btn:disabled {
+  cursor: default;
+}
+.photo-x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--s3);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.photo-x:hover {
+  background: var(--no);
+  color: #fff;
+}
+/* Mientras se sube: la casilla se opaca y gira un aro. */
+.photo-spin {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-spin::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  animation: girar 0.7s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Selector de mes del informe de cobros */
+.month-pick {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--s1);
+  padding: 0 2px;
+}
+.month-pick > span {
+  min-width: 118px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* ——— pago mixto (2 medios) ——— */
+.mix-toggle {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 4px;
+  color: var(--yTx);
+  font-size: 15px;
+  font-weight: 600;
+}
+.split-sum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--s2);
+  border-radius: var(--r);
+  padding: 12px 14px;
+}
+.split-sum > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.split-sum > div > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.split-sum .num {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.split-sum > span {
+  font-size: 22px;
+  color: var(--tx3);
+}
+
+/* Insignia "2" en el ícono de un pago mixto */
+.dot-mix {
+  position: relative;
+}
+.mix-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 10px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ════════ Configuración (precios + entrenadores) ════════ */
+.cfg-card {
+  gap: 14px;
+}
+/* Configuración: lista de secciones; cada una abre su pantalla. */
+.cfg-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 1280px;
+}
+.cfg-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--s1);
+  color: var(--tx);
+  transition: background-color 0.15s;
+}
+.cfg-item:hover {
+  background: var(--s2);
+}
+.cfg-item:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+.cfg-item > svg {
+  color: var(--tx3);
+  flex: none;
+}
+.cfg-item-ico {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--yTx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cfg-item-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cfg-item-txt b {
+  font-size: 17px;
+}
+.cfg-item-txt span {
+  font-size: 14px;
+  color: var(--tx2);
+}
+.cfg-item-valor {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+  white-space: nowrap;
+}
+.cfg-solo {
+  max-width: 760px;
+}
+@media (max-width: 900px) {
+  .cfg-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .cfg-item-valor {
+    display: none;
+  }
+}
+.cfg-money {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.cfg-money > span {
+  font-size: 22px;
+  color: var(--tx2);
+}
+.cfg-money .input {
+  width: 150px;
+  height: 48px;
+  font-size: 24px;
+  text-align: right;
+}
+.cfg-coach .switch {
+  flex: none;
+}
+.cfg-confirm {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.cfg-new {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--s2);
+  border-radius: var(--r);
+  padding: 14px;
+}
+.cfg-new-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cfg-new-head h3 {
+  font-size: 17px;
+}
+.cfg-new .input {
+  background: var(--s1);
+}
+/* Zona horaria: 10 opciones en grilla de 2 columnas (5 filas, también en escritorio), nunca en una fila. */
+.cfg-zonas .choice,
+.cfg-sonidos .choice {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cfg-sonidos {
+  display: grid;
+  gap: 8px;
+}
+.cfg-sonidos p {
+  margin: 0;
+}
+.cfg-sonidos-titulo {
+  margin: 0;
+  font-size: 16px;
+}
+.cfg-zonas .choice-sub {
+  opacity: 1;
+}
+.cfg-zona-hora {
+  color: var(--tx2);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+/* Interruptor (permiso de altas) */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--s3);
+  transition: background-color 0.15s;
+}
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tx2);
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+.switch input:checked + .switch-track {
+  background: var(--y);
+}
+.switch input:checked + .switch-track::after {
+  transform: translateX(18px);
+  background: var(--yOn);
+}
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--yLinea);
+  outline-offset: 2px;
+}
+.switch input:disabled + .switch-track {
+  opacity: 0.5;
+}
+.switch-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.switch-row .switch-label {
+  font-size: 15px;
+  color: var(--tx);
+}
+
+/* Fichas de filtro + selector de orden en la misma fila (el orden baja abajo si no entra). */
+.list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.list-tools .chips {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.list-tools .sort-select {
+  flex: none;
+  width: auto;
+  min-width: 170px;
+  max-width: 100%;
+  height: 40px;
+  font-size: 14px;
+}
+
+/* ——— Registrar cobro: renovación (amarillo) o alumno nuevo (verde) ——— */
+.cobro-tipos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cobro-pregunta {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.cobro-tipo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--s2);
+  color: var(--tx);
+  text-align: left;
+  border: 2px solid transparent;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
+}
+.cobro-tipo:hover {
+  border-color: var(--yLinea);
+}
+.cobro-tipo.is-new:hover {
+  border-color: var(--ok);
+}
+.cobro-tipo > svg:last-child {
+  color: var(--tx3);
+  flex: none;
+}
+.cobro-tipo-icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ySoft);
+  color: var(--yTx);
+}
+.cobro-tipo.is-new .cobro-tipo-icon {
+  background: var(--okSoft);
+  color: var(--okTx);
+}
+.cobro-tipo-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cobro-tipo-text > b {
+  font-size: 19px;
+  font-weight: 700;
+}
+.cobro-tipo-text > span {
+  font-size: 14px;
+  color: var(--tx2);
+  font-weight: 500;
+}
+
+/* Etiqueta fija arriba del formulario: siempre se ve qué tipo de cobro se está haciendo. */
+.cobro-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--r);
+  background: var(--ySoft);
+  color: var(--yTx);
+  font-weight: 700;
+  font-size: 14px;
+}
+.cobro-badge.is-new {
+  background: var(--okSoft);
+  color: var(--okTx);
+}
+.cobro-badge > span {
+  flex: 1;
+  color: var(--tx);
+}
+.cobro-badge > button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx);
+  font-weight: 600;
+  font-size: 13px;
+}
+.cobro-badge > button:hover {
+  background: var(--s3);
+}
+
+/* Aviso "este DNI ya está inscripto / no está inscripto": pasa al otro tipo de cobro. */
+.cobro-switch {
+  border: 2px dashed var(--s3);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  gap: 12px;
+  color: var(--tx);
+}
+.cobro-switch > svg:first-child {
+  color: var(--yTx);
+  flex: none;
+}
+
+/* ——— «Registrar cobro» flotante (todas las pantallas menos Inicio) ——— */
+.fab {
+  position: fixed;
+  z-index: 40;
+  right: max(24px, calc(var(--sar) + 16px));
+  bottom: max(24px, calc(var(--sab) + 16px));
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+.fab:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+.fab:active {
+  transform: scale(0.96);
+}
+/* Que el botón no tape el final de las listas. */
+.admin.has-fab .admin-scroll {
+  padding-bottom: 104px;
+}
+@media (max-width: 760px) {
+  /* Arriba de la barra de secciones del celular. */
+  .fab {
+    right: max(16px, calc(var(--sar) + 12px));
+    bottom: calc(84px + var(--sab));
+    width: 58px;
+    height: 58px;
+  }
+  .admin.has-fab .admin-scroll {
+    padding-bottom: calc(160px + var(--sab));
+  }
+}
+
+/* ——— Cobros: los recuadros de arriba ordenan la lista ——— */
+.stat-sort {
+  text-align: left;
+  cursor: pointer;
+}
+.stat-hero.stat-sort:hover {
+  filter: brightness(1.04);
+}
+.stat-hero.stat-sort.is-on {
+  box-shadow: inset 0 0 0 2px var(--yOn);
+}
+.sort-note {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx3);
+  margin-bottom: -6px;
+}
+
+/* Alta con un monto distinto del precio del plan. */
+.amount-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: -6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.amount-note b {
+  color: var(--tx);
+}
+.amount-note > button {
+  color: var(--yTx);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Configuración: planes apagados, etiqueta "Vos" y aviso de la cuenta de administrador */
+.cfg-prices .row {
+  flex-wrap: wrap;
+}
+.cfg-prices .row-main {
+  flex: 1 1 140px;
+}
+.cfg-prices .row.is-off .row-title,
+.cfg-prices .row.is-off .cfg-money {
+  opacity: 0.5;
+}
+.cfg-tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+.cfg-warn {
+  background: var(--ySoft);
+  color: var(--tx);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Personal: una lista con el rol de cada cuenta */
+.cfg-person {
+  flex-wrap: wrap;
+}
+.cfg-person .row-main {
+  flex: 1 1 150px;
+}
+.cfg-rol {
+  flex: none;
+  width: 150px;
+  height: 40px;
+  font-size: 14px;
+}
+.cfg-rol-fijo {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.cfg-rol-confirm {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Celular: los números del resumen van de a dos (en una sola columna el resumen ocupa más de una pantalla). */
+@media (max-width: 560px) {
+  .stats,
+  .stats-cobros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stats .stat-hero {
+    grid-column: 1 / -1;
+  }
+  .stat {
+    padding: 14px 14px;
+  }
+  .stat > .num {
+    font-size: clamp(34px, 11vw, 44px);
+  }
+  .stat .stat-money {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+  /* Personal: el rol, el permiso y el tacho entran en una línea. */
+  .cfg-rol {
+    width: 148px;
+  }
+  .cfg-person .row-main {
+    flex-basis: 96px;
+  }
+  .cfg-person {
+    gap: 6px 8px;
+  }
+}
+
+/* Rutinas: estado de las armadas en el editor nuevo */
+.routine-estado {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.routine-estado.is-pub {
+  background: var(--okSoft);
+  color: var(--okTx);
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mis máximos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      h1.t {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .lev {
+        background: var(--s1);
+        border-radius: var(--r-lg);
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: 1fr 132px;
+        gap: 4px 12px;
+        align-items: center;
+        text-align: left;
+        width: 100%;
+      }
+      .lev:active {
+        background: var(--s2);
+      }
+      .lev .nm {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--tx2);
+      }
+      .lev .kg {
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 44px;
+        line-height: 0.95;
+        font-variant-numeric: tabular-nums;
+      }
+      .lev .kg small {
+        font-size: 18px;
+        color: var(--tx3);
+        margin-left: 3px;
+      }
+      .lev .de {
+        font-size: 13px;
+        color: var(--tx2);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .lev svg.chart {
+        grid-row: 1 / span 3;
+        grid-column: 2;
+        width: 132px;
+        height: 64px;
+      }
+      .de-tag {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--s2);
+        color: var(--tx2);
+      }
+      .de-tag.p {
+        background: var(--ySoft);
+        color: var(--yTx);
+      }
+      .hist {
+        display: flex;
+        flex-direction: column;
+      }
+      .hist div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 0 4px;
+      }
+      .hist div + div {
+        box-shadow: 0 -1px 0 var(--s2);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone" id="app"></main>
+    <script type="module">
+      import { ic, fmt, nb, numEdit, hoja, toast, mockBar, calculadora, MAXIMOS, PC, epley } from './core.js';
+      const app = document.getElementById('app');
+      const FECHAS = ['01/10', '08/10', '15/10', '22/10', '29/10', '05/11', '12/11', '20/11'];
+
+      /** Gráfico chico de la evolución: línea, puntos y el último resaltado (con su valor en el texto de la tarjeta). */
+      function chart(vals) {
+        const W = 132,
+          H = 64,
+          p = 6;
+        const min = Math.min(...vals),
+          max = Math.max(...vals),
+          r = max - min || 1;
+        const pts = vals.map((v, i) => [p + (i * (W - 2 * p)) / (vals.length - 1), H - p - ((v - min) / r) * (H - 2 * p - 12)]);
+        const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+        const [lx, ly] = pts.at(-1);
+        return `<svg class="chart" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--tx3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${pts
+          .slice(0, -1)
+          .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="var(--tx3)"/>`)
+          .join('')}<circle cx="${lx}" cy="${ly}" r="4.5" fill="var(--yLinea)"/></svg>`;
+      }
+      function render() {
+        app.innerHTML = `
+          <div class="row"><a class="round" href="index.html" aria-label="Volver">${ic('back')}</a><span class="grow"></span><button class="round" data-calc aria-label="Calculadora">${ic('calc')}</button></div>
+          <h1 class="t">Mis máximos</h1>
+          <p class="note" style="margin-top:-8px;font-size:14px">A 1 repetición. Se actualizan solos con lo que entrenás; si probaste tu máximo, cargalo.</p>
+          ${Object.entries(MAXIMOS)
+            .map(([k, m]) => {
+              const dom = k === 'dominadas';
+              return `<button class="lev" data-lev="${k}" aria-label="${m.nombre}: ${dom ? 'más ' + fmt(m.lastre) + ' kilos de lastre' : fmt(m.kg) + ' kilos'}, ${m.de}. Ver historial">
+                <span class="nm">${m.nombre}</span>
+                <span class="kg">${dom ? '+' + fmt(m.lastre) : fmt(m.kg)}<small>kg${dom ? ' lastre' : ''}</small></span>
+                <span class="de"><span class="de-tag ${m.de === 'probado' ? 'p' : ''}">${m.de === 'probado' ? 'Probado' : 'Estimado'}</span>${m.de === 'probado' ? `el ${m.fecha}` : `${m.con} · ${m.fecha}`}</span>
+                ${chart(m.hist)}
+                ${dom ? `<span class="note" style="grid-column:1/-1">Sin lastre: <b class="num" style="font-size:16px;color:var(--tx)">${m.reps}</b> reps seguidas.</span>` : ''}
+              </button>`;
+            })
+            .join('')}
+          <button class="cta" data-cargar><span>Cargar un máximo probado</span>${ic('plus', 26)}</button>`;
+      }
+      function historial(k) {
+        const m = MAXIMOS[k];
+        hoja((el) => {
+          const dom = k === 'dominadas';
+          el.innerHTML = `<h2>${m.nombre}</h2>
+            <p class="note" style="margin-top:-8px">${dom ? `Con tu peso (${PC} kg): el 1RM del lastre es (peso + lastre) × (1 + reps/30) − peso.` : 'Estimado con Epley (kg × (1 + reps/30)) sobre series de 1 a 12 reps.'}</p>
+            <div class="card hist">${m.hist
+              .map((v, i) => ({ v, i }))
+              .reverse()
+              .map(
+                ({ v, i }) =>
+                  `<div><span class="num grow" style="font-size:22px">${dom ? '+' : ''}${fmt(v)} kg</span><span class="de-tag ${i % 3 === 0 ? 'p' : ''}">${i % 3 === 0 ? 'Probado' : 'Estimado'}</span><span class="note" style="width:44px;text-align:right">${FECHAS[i]}</span></div>`,
+              )
+              .join('')}</div>`;
+        }, `Historial de ${m.nombre}`);
+      }
+      function cargar() {
+        const st = { lev: 'banca', kg: 102.5, reps: 1 };
+        hoja((el, cerrar) => {
+          const draw = () => {
+            const dom = st.lev === 'dominadas';
+            const est = dom ? (PC + st.kg) * (1 + st.reps / 30) - PC : epley(st.kg, st.reps);
+            el.innerHTML = `<h2>Cargar máximo</h2>
+              <div class="row" style="gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px">${Object.entries(MAXIMOS)
+                .map(([k, v]) => `<button class="chip ${k === st.lev ? 'on' : ''}" data-l="${k}">${v.nombre}</button>`)
+                .join('')}</div>
+              <div class="card row" style="justify-content:center;gap:14px;align-items:flex-end">
+                <div style="text-align:center">${nb('kg', st.kg, 56, dom ? 'Lastre' : 'Kilos')}<div class="label">${dom ? 'kg de lastre' : 'kg'}</div></div>
+                <span class="num" style="font-size:34px;color:var(--tx3);padding-bottom:22px">×</span>
+                <div style="text-align:center">${nb('reps', st.reps, 56, 'Repeticiones', true)}<div class="label">reps</div></div>
+              </div>
+              ${st.reps > 1 ? `<p class="note">Con ${st.reps} reps se guarda como estimado: <b class="num" style="font-size:17px;color:var(--tx)">${dom ? '+' : ''}${fmt(Math.round(est * 2) / 2)} kg</b> a 1 rep.</p>` : '<p class="note">Una repetición: se guarda como máximo probado de hoy.</p>'}
+              <button class="cta" data-ok><span>Guardar</span>${ic('check', 26)}</button>`;
+          };
+          el.addEventListener('click', (e) => {
+            const b = e.target.closest('button');
+            if (!b || b.classList.contains('numedit')) return;
+            if (b.dataset.l) {
+              st.lev = b.dataset.l;
+              st.kg = st.lev === 'dominadas' ? 25 : MAXIMOS[st.lev].kg + 2.5;
+              draw();
+            }
+            if ('ok' in b.dataset) {
+              cerrar();
+              toast(`Guardado: ${MAXIMOS[st.lev].nombre} ${fmt(st.kg)} kg × ${st.reps}`);
+            }
+          });
+          numEdit(el, (k, n) => {
+            st[k] = k === 'reps' ? Math.max(1, Math.min(12, Math.round(n))) : n;
+            draw();
+          });
+          draw();
+        }, 'Cargar máximo');
+      }
+      app.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.lev) historial(b.dataset.lev);
+        if ('cargar' in b.dataset) cargar();
+        if ('calc' in b.dataset) calculadora({ tab: 'pct' });
+      });
+      mockBar();
+      render();
+    </script>
+  </body>
+</html>

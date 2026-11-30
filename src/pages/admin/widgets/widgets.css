@@ -1,0 +1,1490 @@
+/* Widgets del Inicio y editor «Personalizar inicio». Usan los colores del tema (claro y oscuro). */
+
+/* ——— Grilla: 12 columnas, filas de 160 px, 20 px entre tarjetas ——— */
+.wg-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 160px;
+  grid-auto-flow: row dense;
+  gap: 20px;
+}
+
+/* ——— Tarjeta ——— */
+.wg {
+  position: relative;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* Lo de adentro se adapta a lo que mide la tarjeta (container queries), no a la pantalla. */
+  container: wg / inline-size;
+}
+/* El enlace cubre toda la tarjeta; lo que se toca adentro (filas, botones, ojo) queda por encima (z-index 2). */
+.wg-enlace {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+.wg-enlace:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: -2px;
+}
+.wg:has(.wg-enlace) {
+  transition: background-color 0.15s;
+}
+.wg:has(.wg-enlace):hover {
+  background: var(--hov);
+}
+
+.wg-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--tx2);
+  font-size: 14px;
+  font-weight: 700;
+  flex: none;
+  min-width: 0;
+}
+.wg-head svg {
+  flex: none;
+}
+.wg-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-periodo {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--s2);
+  color: var(--tx2);
+  flex: none;
+}
+.wg-pico {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: none;
+}
+.wg-pico b {
+  font: 800 24px/1 var(--cond);
+  color: var(--tx);
+}
+.wg-pico small {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ——— Número grande ——— */
+.wg-kpi {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.wg-L .wg-kpi,
+.wg-W .wg-kpi {
+  justify-content: flex-start;
+}
+.wg-kpi.is-ancho {
+  flex-direction: row;
+  gap: 24px;
+}
+.wg-kpi-num {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: flex-end;
+  min-width: 0;
+  flex: none;
+  max-width: 100%;
+}
+.wg-kpi.is-ancho .wg-kpi-num {
+  max-width: 45%;
+}
+.wg-num {
+  font-family: var(--cond);
+  font-weight: 800;
+  line-height: 0.95;
+  white-space: nowrap;
+  letter-spacing: 0;
+  /* Los números grandes van al 80 % del tamaño base de cada tarjeta. */
+  font-size: calc(var(--fs, 54px) * 0.8);
+}
+.wg-num.is-no {
+  color: var(--noTx);
+}
+.wg-num.is-warn {
+  color: var(--warnTx);
+}
+.wg-num.is-ok {
+  color: var(--okTx);
+}
+.wg-sub {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-sub.is-ok,
+.wg small.is-ok,
+.wg-fila-d.is-ok {
+  color: var(--okTx);
+}
+.wg-sub.is-warn,
+.wg small.is-warn,
+.wg-fila-d.is-warn {
+  color: var(--warnTx);
+}
+.wg-sub.is-no,
+.wg small.is-no,
+.wg-fila-d.is-no {
+  color: var(--noTx);
+}
+
+/* ——— Barras ——— */
+.wg-barras-wrap {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wg-barras {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.wg-barra-col {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+.wg-barra {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--s3);
+}
+.wg-barra.is-actual {
+  background: var(--y);
+}
+.wg-barra.is-futura {
+  background: var(--s2);
+  box-shadow: inset 0 0 0 1.5px var(--s3);
+}
+.wg-barra-n {
+  font: 700 13px/1 var(--cond);
+  color: var(--tx2);
+}
+.wg-barra-n.is-actual {
+  color: var(--tx);
+}
+.wg-barras-x {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.wg-barras-x span {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tx2);
+  white-space: nowrap;
+}
+
+/* ——— Filas ——— */
+.wg-filas,
+.wg-lista {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.wg-filas {
+  align-content: end;
+  overflow: hidden;
+}
+/* En el editor la tarjeta deja ver el menú ⋯ por afuera: el contenido se recorta en este contenedor. */
+.wg-cuerpo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.wg-L .wg-filas {
+  align-content: start;
+}
+.wg-filas.is-ancho {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+}
+.wg-lista {
+  gap: 2px;
+  align-content: start;
+  overflow: hidden;
+}
+.wg-lista.is-ancho {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+/* Una sola columna: las filas que no entran enteras pasan a una segunda columna que queda oculta (nunca se ve una fila cortada). */
+.wg-filas:not(.is-ancho),
+.wg-lista:not(.is-ancho) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow: hidden;
+}
+.wg-filas:not(.is-ancho) {
+  justify-content: flex-end;
+}
+.wg-L .wg-filas:not(.is-ancho),
+.wg-lista:not(.is-ancho) {
+  justify-content: flex-start;
+}
+.wg-filas:not(.is-ancho) > *,
+.wg-lista:not(.is-ancho) > * {
+  width: 100%;
+  flex: none;
+}
+.wg-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--s2);
+  min-width: 0;
+  color: var(--tx);
+}
+.wg-lista .wg-fila {
+  background: transparent;
+  padding: 7px 6px;
+  border-radius: 12px;
+}
+.wg-M .wg-lista .wg-fila {
+  padding: 5px 6px;
+}
+.wg-lista.is-ancho .wg-fila {
+  background: var(--s2);
+  padding: 10px 12px;
+}
+.wg-fila.is-tenue {
+  opacity: 0.5;
+}
+.wg-fila-link {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.wg-fila > .wg-fila-link {
+  flex: 1;
+}
+a.wg-fila-link.wg-fila:hover,
+.wg-fila:hover {
+  background: var(--s3);
+}
+.wg-lista .wg-fila:hover {
+  background: var(--s2);
+}
+.wg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--tx2);
+}
+.wg-dot.is-ok {
+  background: var(--ok);
+}
+.wg-dot.is-warn {
+  background: var(--warn);
+}
+.wg-dot.is-no {
+  background: var(--no);
+}
+.wg-lista .wg-dot {
+  width: 10px;
+  height: 10px;
+}
+.wg-fila-a {
+  font: 800 18px/1 var(--cond);
+  color: var(--tx2);
+  flex: none;
+  min-width: 5.2em;
+}
+.wg-fila-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.wg-fila-txt > span {
+  font-size: 15px;
+  font-weight: 700;
+}
+.wg-fila-txt > small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.wg-fila-d {
+  font: 800 20px/1 var(--cond);
+  flex: none;
+}
+.wg-cobrar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 32px;
+  padding: 0 9px;
+}
+.wg-vacio {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+  padding: 4px 2px;
+}
+
+/* ——— Atajos ——— */
+.wg-btns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.wg-btns.is-M,
+.wg-btns.is-L {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wg-btns.is-W {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wg-btn {
+  position: relative;
+  z-index: 2;
+  border-radius: 14px;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+  min-width: 0;
+  min-height: 0;
+  transition:
+    filter 0.15s,
+    background-color 0.15s;
+}
+.wg-btn:hover {
+  filter: brightness(1.05);
+}
+.wg-btn-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.wg-btn.is-y {
+  background: var(--y);
+  color: var(--yOn);
+}
+.wg-btn.is-y .wg-btn-ico {
+  background: var(--ink);
+  color: var(--yTxInk);
+}
+
+/* ——— Inicio vacío ——— */
+.wg-vacio-inicio {
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 22px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.wg-vacio-inicio b {
+  font-size: 24px;
+}
+.wg-vacio-inicio span {
+  color: var(--tx2);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/*
+ * Columnas por ancho de pantalla (grilla de 12). Desde 1300 px cada tarjeta va donde la puso su dueño (--x, --y, --w, --h);
+ * por debajo se acomodan solas, en orden de lectura, según su tipo. El editor mantiene su grilla.
+ */
+.wg-grid.is-inicio > .wg {
+  grid-column: calc(var(--gx) + 1) / span var(--gw);
+  grid-row: calc(var(--gy) + 1) / span var(--gh);
+}
+@media (max-width: 1299px) {
+  .wg-grid.is-inicio > .wg {
+    grid-column: span 6;
+    grid-row: span var(--gh);
+  }
+  .wg-grid.is-inicio > .wg[data-tipo='asistencia'] {
+    grid-column: span 12;
+  }
+  .wg-grid.is-inicio
+    > .wg:is(
+      [data-tipo='adentro'],
+      [data-tipo='ingresos'],
+      [data-tipo='activos'],
+      [data-tipo='vencidas'],
+      [data-tipo='porVencer'],
+      [data-tipo='inactivos'],
+      [data-tipo='nuevos'],
+      [data-tipo='paraCobrar']
+    ) {
+    grid-column: span 3;
+  }
+  /* Sin permiso de Caja: Acciones 4 y Asistencia 8; Últimos ingresos ocupa todo el ancho. */
+  .wg-grid.is-inicio[data-sin-caja] > .wg[data-tipo='acciones'] {
+    grid-column: span 4;
+  }
+  .wg-grid.is-inicio[data-sin-caja] > .wg[data-tipo='asistencia'] {
+    grid-column: span 8;
+  }
+  .wg-grid.is-inicio[data-sin-caja] > .wg[data-tipo='ultimos'] {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 1100px) {
+  .wg-grid.is-inicio
+    > .wg:is(
+      [data-tipo='adentro'],
+      [data-tipo='ingresos'],
+      [data-tipo='activos'],
+      [data-tipo='vencidas'],
+      [data-tipo='porVencer'],
+      [data-tipo='inactivos'],
+      [data-tipo='nuevos'],
+      [data-tipo='paraCobrar']
+    ) {
+    grid-column: span 6;
+  }
+  .wg-grid.is-inicio > .wg:is([data-tipo='movimientos'], [data-tipo='ultimos']) {
+    grid-column: span 12;
+  }
+}
+/* Celular: una columna, 12 px entre bloques y el orden de las capturas (acciones, cifras, movimientos, ingresos, recaudación, asistencia). */
+@media (max-width: 760px) {
+  .wg-grid.is-inicio {
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+  .wg-grid.is-inicio > .wg {
+    grid-column: span 12 !important;
+    grid-row: auto;
+    padding: 16px;
+    order: 3;
+  }
+  .wg-grid.is-inicio
+    > .wg:is(
+      [data-tipo='adentro'],
+      [data-tipo='ingresos'],
+      [data-tipo='activos'],
+      [data-tipo='vencidas'],
+      [data-tipo='porVencer'],
+      [data-tipo='inactivos'],
+      [data-tipo='nuevos'],
+      [data-tipo='paraCobrar']
+    ) {
+    grid-column: span 6 !important;
+    order: 2;
+    min-height: 132px;
+  }
+  .wg-grid.is-inicio > .wg[data-tipo='acciones'] {
+    order: 1;
+    min-height: 128px;
+  }
+  .wg-grid.is-inicio > .wg[data-tipo='movimientos'] {
+    order: 4;
+  }
+  .wg-grid.is-inicio > .wg[data-tipo='ultimos'] {
+    order: 5;
+  }
+  .wg-grid.is-inicio > .wg[data-tipo='recaudacion'] {
+    order: 6;
+    min-height: 134px;
+  }
+  .wg-grid.is-inicio > .wg[data-tipo='asistencia'] {
+    order: 7;
+    min-height: 239px;
+  }
+  .wg-grid.is-inicio .wi-num {
+    font-size: 40px;
+  }
+  .wg-grid.is-inicio .wi-num-recau {
+    font-size: 44px;
+  }
+  .wg-grid.is-inicio .wi-grafico {
+    --alto-barra: 72px;
+  }
+  .wg-grid.is-inicio .wi-fila {
+    height: 60px;
+  }
+  .wg-grid.is-inicio .wi-det {
+    font-size: 14px;
+  }
+  .wg-btns.is-W {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wg-lista.is-ancho,
+  .wg-filas.is-ancho {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ════════ Editor: Configuración → Personalizar inicio ════════ */
+.pi {
+  --panel: rgba(255, 255, 255, 0.03);
+  --guide: rgba(255, 255, 255, 0.03);
+  --guideLine: rgba(255, 255, 255, 0.08);
+  --dash: rgba(255, 255, 255, 0.16);
+  padding: clamp(16px, 2.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+html[data-mode='light'] .pi {
+  --panel: rgba(0, 0, 0, 0.035);
+  --guide: rgba(0, 0, 0, 0.03);
+  --guideLine: rgba(0, 0, 0, 0.09);
+  --dash: rgba(0, 0, 0, 0.18);
+}
+.pi-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pi-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 260px;
+}
+.pi-migas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.pi-migas a {
+  color: var(--tx2);
+}
+.pi-migas a:hover {
+  color: var(--tx);
+}
+.pi-migas span:last-child {
+  color: var(--tx);
+}
+.pi-h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pi-h1 h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.pi-singuardar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--ySoft);
+  color: var(--yTx);
+  font-size: 13px;
+  font-weight: 800;
+}
+.pi-singuardar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--y);
+}
+.pi-sub {
+  font-size: 15px;
+  color: var(--tx2);
+  font-weight: 500;
+}
+.pi-btn {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pi-btn:hover {
+  background: var(--hov);
+}
+.pi-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pi-btn.is-ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--tx2);
+  font-weight: 700;
+}
+.pi-btn.is-ghost:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.pi-btn.is-y {
+  background: var(--y);
+  color: var(--yOn);
+}
+.pi-btn.is-y:hover {
+  filter: brightness(1.06);
+}
+.pi-switch {
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--s3);
+  position: relative;
+  flex: none;
+  transition: background-color 0.15s;
+}
+.pi-switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--s1);
+  transition: transform 0.15s;
+}
+.pi-btn[aria-pressed='true'] .pi-switch {
+  background: var(--y);
+}
+.pi-btn[aria-pressed='true'] .pi-switch i {
+  background: var(--yOn);
+  transform: translateX(18px);
+}
+
+.pi-cuerpo {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+.pi-gal {
+  width: 300px;
+  flex: none;
+  position: relative;
+  min-height: 640px;
+}
+.pi-gal-in {
+  position: absolute;
+  inset: 0;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.pi-gal-tit {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px;
+}
+.pi-gal-tit b {
+  font-size: 19px;
+  font-weight: 800;
+  flex: 1;
+}
+.pi-gal-tit span {
+  font: 800 20px/1 var(--cond);
+  color: var(--tx2);
+}
+.pi-buscar {
+  height: 44px;
+  background: var(--s2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  flex: none;
+  color: var(--tx2);
+}
+.pi-buscar input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tx);
+}
+.pi-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+.pi-cat {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 15px;
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pi-cat.is-on {
+  background: var(--ink);
+  color: #fff;
+}
+html[data-mode='dark'] .pi-cat.is-on,
+:root:not([data-mode='light']) .pi-cat.is-on {
+  background: var(--y);
+  color: var(--yOn);
+}
+.pi-gal-lista {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 -6px;
+  padding: 0 6px 6px;
+}
+.pi-gal-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  position: relative;
+  cursor: grab;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.pi-gal-item:hover {
+  background: var(--s2);
+}
+.pi-gal-item.is-agregado {
+  cursor: default;
+}
+.pi-gal-item.is-levantado {
+  background: var(--s1);
+  transform: scale(1.02) rotate(-1deg);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.22),
+    0 0 0 2px var(--yLinea);
+  z-index: 5;
+}
+.pi-gal-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pi-gal-nombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pi-gal-nombre b {
+  font-size: 15px;
+  font-weight: 800;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pi-agregado {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--okSoft);
+  color: var(--okTx);
+  font-size: 11px;
+  font-weight: 800;
+  flex: none;
+}
+.pi-mas {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.pi-mas:hover {
+  background: var(--y);
+  color: var(--yOn);
+}
+.pi-gal-desc {
+  font-size: 13px;
+  color: var(--tx2);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.pi-tams {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+}
+.pi-tams span {
+  font: 700 12px/1 var(--cond);
+  letter-spacing: 0.5px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--s2);
+  color: var(--tx2);
+}
+.pi-gal-vacia {
+  padding: 20px 8px;
+  font-size: 14px;
+  color: var(--tx2);
+  font-weight: 600;
+}
+
+/* Miniaturas de la galería */
+.wg-mini {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: var(--s2);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  box-sizing: border-box;
+  color: var(--tx2);
+}
+.wg-mini-num {
+  font: 800 22px/1 var(--cond);
+  color: var(--tx);
+}
+.wg-mini-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.wg-mini-lista i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--s3);
+}
+.wg-mini-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+}
+.wg-mini-barras i {
+  flex: 1;
+  border-radius: 1px;
+  background: var(--s3);
+}
+.wg-mini-barras i.is-y {
+  background: var(--y);
+}
+.wg-mini-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+.wg-mini-btns i {
+  height: 9px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.wg-mini-btns i.is-y {
+  background: var(--y);
+}
+
+/* Panel */
+.pi-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pi-main-tit {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+.pi-main-tit b {
+  font-size: 19px;
+  font-weight: 800;
+}
+.pi-main-tit .pi-cuenta {
+  font-size: 14px;
+  color: var(--tx2);
+  font-weight: 600;
+  flex: 1;
+}
+.pi-ayuda {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.pi-ayuda span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pi-panel {
+  border-radius: 22px;
+  background: var(--panel);
+  padding: 16px;
+}
+.pi-panel.is-previa {
+  background: transparent;
+  padding: 0;
+}
+.pi-grid {
+  position: relative;
+}
+/* Pantalla angosta: el editor mantiene sus 12 columnas con un ancho cómodo y se desliza hacia los costados. */
+@media (max-width: 900px) {
+  .pi-panel:not(.is-previa) {
+    overflow-x: auto;
+    padding: 10px;
+  }
+  .pi-panel:not(.is-previa) .pi-grid {
+    min-width: 720px;
+  }
+}
+.pi-grid.is-vacia {
+  min-height: 720px;
+}
+.pi-guias {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  pointer-events: none;
+}
+.pi-guias i {
+  border-radius: 10px;
+  background: var(--guide);
+  box-shadow: inset 0 0 0 1px var(--guideLine);
+}
+
+/* Widget en edición */
+.wg.is-edit {
+  overflow: visible;
+  outline: 2px dashed var(--dash);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.wg.is-edit.is-hover {
+  outline-color: var(--yLinea);
+  z-index: 3;
+}
+.wg.is-edit.is-menu {
+  z-index: 20;
+}
+.wg.is-edit .wg-head,
+.wg.is-edit .wg-kpi,
+.wg.is-edit .wg-lista,
+.wg.is-edit .wg-btns,
+.wg.is-edit .wg-barras-wrap {
+  pointer-events: none;
+}
+.pi-ctrl {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: -2px -4px 0;
+  flex: none;
+}
+.pi-ctrl button,
+.pi-ctrl .pi-grip {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+  background: transparent;
+}
+.pi-ctrl .pi-grip {
+  cursor: grab;
+}
+.pi-ctrl button:hover,
+.pi-ctrl .pi-grip:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.pi-ctrl button.is-on {
+  background: var(--s2);
+}
+.pi-ctrl .pi-quitar:hover {
+  background: var(--noSoft);
+  color: var(--noTx);
+}
+.pi-ctrl-espacio {
+  flex: 1;
+}
+.pi-tam-badge {
+  position: absolute;
+  right: 38px;
+  bottom: 8px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--yTxInk);
+  font: 800 14px/24px var(--cond);
+  padding: 0 8px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pi-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 12px 0 20px 0;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.pi-marcador {
+  border-radius: 20px;
+  outline: 2px dashed var(--yLinea);
+  outline-offset: -2px;
+  background: var(--ySoft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--yTx);
+  font-size: 15px;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+.pi-vacio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.pi-vacio-ico {
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  background: var(--ySoft);
+  color: var(--yTx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pi-vacio b {
+  font-size: 28px;
+  font-weight: 800;
+}
+.pi-vacio span {
+  font-size: 16px;
+  color: var(--tx2);
+  font-weight: 500;
+}
+.pi-vacio button {
+  pointer-events: auto;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+/* Menú ⋯ del widget */
+.pi-menu {
+  position: absolute;
+  top: 44px;
+  right: 8px;
+  width: 260px;
+  z-index: 30;
+  background: var(--s1);
+  border-radius: 16px;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.28),
+    0 0 0 1px var(--guideLine);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: default;
+  color: var(--tx);
+  text-align: left;
+}
+.pi-menu > b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.pi-menu-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pi-menu-sec > small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--tx2);
+  text-transform: uppercase;
+}
+.pi-periodos {
+  display: flex;
+  gap: 4px;
+  background: var(--s2);
+  border-radius: 10px;
+  padding: 4px;
+}
+.pi-periodos button {
+  flex: 1;
+  height: 32px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tx2);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pi-periodos button.is-on {
+  background: var(--s1);
+  color: var(--tx);
+}
+.pi-tamanos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.pi-tamanos button {
+  height: 40px;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  text-align: left;
+}
+.pi-tamanos button.is-on {
+  background: var(--y);
+  color: var(--yOn);
+}
+.pi-tamanos b {
+  font: 800 16px/1 var(--cond);
+}
+.pi-tamanos span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.pi-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pi-botones button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tx);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.pi-botones button:hover {
+  background: var(--s2);
+}
+.pi-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--s3);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.pi-botones button.is-on .pi-check {
+  background: var(--y);
+}
+.pi-flechas button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pi-flechas button:hover:not(:disabled) {
+  background: var(--s3);
+}
+.pi-flechas button:disabled {
+  opacity: 0.35;
+}
+.pi-flechas {
+  display: flex;
+  gap: 6px;
+}
+.pi-flechas button {
+  flex: 1;
+}
+/* La tarjeta que se está moviendo: en su casillero queda el hueco marcado y el puntero lleva una copia. */
+.wg.is-destino {
+  opacity: 0.55;
+  outline: 2px dashed var(--yLinea);
+}
+.pi-flotante {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: var(--s1);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 2px var(--yLinea);
+  opacity: 0.92;
+  padding: 16px 18px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--tx);
+  overflow: hidden;
+}
+.pi-grip {
+  touch-action: none;
+}
+.pi-mover {
+  display: flex;
+  gap: 6px;
+}
+.pi-mover button {
+  flex: 1;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pi-mover button:disabled {
+  opacity: 0.4;
+}
+.pi-menu-quitar {
+  height: 40px;
+  border-radius: 10px;
+  background: var(--noSoft);
+  color: var(--noTx);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1000px) {
+  .pi-cuerpo {
+    flex-direction: column;
+  }
+  .pi-gal {
+    width: auto;
+    min-height: 0;
+    height: 340px;
+  }
+  .pi-ayuda {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pi-gal-item,
+  .pi-switch,
+  .pi-switch i,
+  .wg-btn {
+    transition: none;
+  }
+  .pi-gal-item.is-levantado {
+    transform: none;
+  }
+}
+
+/* Un widget que no se pudo dibujar: avisa en su lugar y el resto del Inicio sigue andando. */
+.wg-error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--tx2);
+  overflow: hidden;
+}
+.wg-error b {
+  color: var(--tx);
+  font-size: 15px;
+}
+
+/* Esqueleto de un widget mientras llegan los datos (los estilos de `.esq` son globales, en styles.css). */
+.wg-esq {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.esq-fila {
+  width: 100%;
+  height: 36px;
+}
+.esq-grafico {
+  width: 100%;
+  height: 64%;
+  min-height: 40px;
+}
+
+/* En el editor los widgets solo se ven: nada de adentro responde al mouse. */
+.wg.is-edit .wg-cuerpo {
+  pointer-events: none;
+}
+
+.pi-tope {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--e-no);
+  color: var(--noTx);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pi-mas[aria-disabled='true'],
+.pi-mas[aria-disabled='true']:hover {
+  background: var(--s2);
+  color: var(--tx2);
+  opacity: 0.5;
+  cursor: not-allowed;
+}

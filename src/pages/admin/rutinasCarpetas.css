@@ -1,0 +1,528 @@
+/* Rutinas en carpetas. Colores de carpeta: --g-<color> (texto, ícono) y --g-<color>S (fondo suave) del tema. */
+.rc {
+  gap: 22px;
+}
+.rc-cab {
+  display: flex;
+  align-items: center;
+  gap: 12px 14px;
+  flex-wrap: wrap;
+}
+.rc-volver {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 15px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rc-volver:hover {
+  background: var(--s2);
+}
+.rc-tit {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rc-migas {
+  display: flex;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.rc-migas button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.rc-migas button:hover {
+  color: var(--tx);
+}
+.rc-migas-act {
+  color: var(--tx);
+}
+.rc-h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.rc-h1 i {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  flex: none;
+}
+.rc-h1 h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc-h1 .num {
+  font-size: 26px;
+  color: var(--tx2);
+}
+.rc-buscar {
+  flex: 1 1 260px;
+  max-width: 340px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: 15px;
+  background: var(--s1);
+  color: var(--tx2);
+}
+.rc-buscar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tx);
+  font: 600 16px var(--font);
+}
+.rc-buscar input::placeholder {
+  color: var(--tx2);
+  opacity: 1;
+}
+.rc-buscar button {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--tx2);
+  display: grid;
+  place-items: center;
+}
+.rc-buscar button:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.rc-acc {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rc-etq {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--tx2);
+}
+.rc-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rc-resultado {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+
+/* ——— carpetas ——— */
+.rc-carpetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+.rc-carpeta {
+  min-height: 168px;
+  border-radius: 22px;
+  background: var(--s1);
+  color: var(--tx);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  transition: box-shadow 0.12s;
+}
+.rc-carpeta:hover {
+  box-shadow: inset 0 0 0 2px var(--c, var(--tx3));
+}
+.rc-carpeta:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.rc-carpeta-fila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rc-carpeta-ico {
+  width: 56px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--cs);
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rc-carpeta-n {
+  font-size: 34px;
+  line-height: 1;
+}
+.rc-carpeta-nombre {
+  font-size: 20px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.rc-carpeta-prev {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: -8px;
+}
+.rc-carpeta--nueva {
+  background: transparent;
+  outline: 2px dashed var(--s3);
+  outline-offset: -2px;
+  color: var(--tx2);
+  justify-content: flex-end;
+  font-size: 18px;
+  font-weight: 800;
+}
+.rc-carpeta--nueva:hover {
+  background: var(--s1);
+  color: var(--tx);
+  box-shadow: none;
+}
+
+/* ——— rutinas ——— */
+.rc-rutinas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.rc-card {
+  position: relative;
+  background: var(--s1);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.12s;
+}
+.rc-card:hover {
+  background: var(--hov, var(--s1));
+}
+.rc-card.is-menu {
+  z-index: 20;
+}
+.rc-card-cab {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rc-card-tit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rc-card-tit h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.rc-nombre {
+  color: var(--tx);
+  text-decoration: none;
+  outline: none;
+}
+/* Toda la tarjeta lleva a editar; el menú ⋯ queda por encima. */
+.rc-nombre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.rc-nombre:focus-visible::after {
+  outline: 2px solid var(--foco);
+  outline-offset: -2px;
+}
+.rc-card-carpeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.rc-card-carpeta i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.rc-mas {
+  position: relative;
+  z-index: 2;
+  flex: none;
+}
+.rc-mas-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rc-mas-btn:hover,
+.rc-mas-btn[aria-expanded='true'] {
+  background: var(--s2);
+  color: var(--tx);
+}
+.rc-menu {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: 230px;
+  z-index: 30;
+  background: var(--s1);
+  border: 1px solid var(--s3);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rc-menu button {
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+.rc-menu button:hover {
+  background: var(--s2);
+}
+.rc-menu .is-peligro {
+  color: var(--noTx);
+}
+.rc-musculos {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rc-musculos span {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--s2);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rc-nums {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.rc-nums .num {
+  font-size: 30px;
+  line-height: 1;
+}
+.rc-nums small {
+  font: 700 14px var(--font);
+  color: var(--tx2);
+}
+.rc-pie {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.rc-vacia {
+  grid-column: 1 / -1;
+  background: var(--s1);
+  border-radius: 22px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rc-vacia h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+.rc-vacia p {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+
+/* ——— ventanas: nueva carpeta y mover ——— */
+.rc-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rc-modal-sub {
+  margin: -6px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.rc-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rc-campo > span {
+  font-size: 15px;
+  font-weight: 800;
+}
+.rc-campo input {
+  height: 56px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--s2);
+  color: var(--tx);
+  padding: 0 16px;
+  font: 700 19px var(--font);
+  outline: none;
+}
+.rc-campo input:focus {
+  box-shadow: inset 0 0 0 1.5px var(--tx3);
+}
+.rc-error {
+  color: var(--noTx);
+  font-size: 14px;
+  font-weight: 600;
+}
+.rc-colores {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rc-colores button {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--cs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rc-colores button.is-on {
+  box-shadow: inset 0 0 0 3px var(--c);
+}
+.rc-colores i {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--c);
+}
+.rc-modal-pie {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.rc-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.rc-opcion {
+  min-height: 58px;
+  border-radius: 15px;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  text-align: left;
+}
+.rc-opcion:hover:not(:disabled) {
+  background: var(--s3);
+}
+.rc-opcion.is-aca {
+  background: var(--s1);
+  box-shadow: inset 0 0 0 2px var(--yLinea);
+  cursor: default;
+}
+.rc-opcion-ico {
+  width: 38px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--cs, var(--s3));
+  color: var(--c, var(--tx2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.rc-opcion-nombre {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.rc-opcion-nota {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .rc-buscar {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .rc-acc {
+    width: 100%;
+  }
+  .rc-acc .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

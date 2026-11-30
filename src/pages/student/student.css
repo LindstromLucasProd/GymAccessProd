@@ -1,0 +1,1677 @@
+/* App del alumno — pensada para 390 × 844; en pantallas grandes se centra con ancho de teléfono. */
+.wk,
+.st {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+  /* Arriba: la barra de estado del iPhone MÁS un margen (antes se reemplazaban y el contenido quedaba pegado). */
+  padding: max(24px, calc(var(--sat) + 14px)) max(20px, var(--sar)) max(24px, var(--sab)) max(20px, var(--sal));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wk-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wk-round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.wk-round:hover {
+  background: var(--s1);
+  color: var(--tx);
+}
+.wk-routine {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+.wk-theme {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.wk-rest-chip {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wk-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wk-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.wk-progress-head > span:first-child {
+  font-size: 13px;
+  color: var(--tx2);
+  font-weight: 500;
+}
+.wk-progress-head .num {
+  font-size: 26px;
+  line-height: 1;
+}
+.wk-segs {
+  display: flex;
+  gap: 4px;
+}
+.wk-segs > div {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  transition: background-color 0.2s;
+}
+
+.wk-ex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wk-ex-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wk-ex h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.wk-target {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tx3);
+  font-size: 14px;
+  font-weight: 500;
+}
+/* Rutinas por días y bloques: bloque y técnica arriba del nombre, nota del ejercicio abajo. */
+.wk-bloque {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--yTx);
+  text-transform: uppercase;
+}
+.wk-tipo {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.wk-tipo.is-warm {
+  background: var(--warnSoft);
+  color: var(--warnTx);
+}
+.wk-tipo.is-drop {
+  background: var(--g-fueS);
+  color: var(--g-fue);
+}
+.wk-nota {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+  line-height: 1.35;
+}
+
+.wk-chips {
+  display: flex;
+  gap: 8px;
+}
+.wk-chips > div {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.wk-chips .num {
+  font-size: 22px;
+  line-height: 1;
+}
+.wk-chips > div > span:last-child {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wk-stepper {
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wk-stepper > button {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--s2);
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  touch-action: manipulation;
+}
+.wk-stepper > button:active {
+  background: var(--s3);
+}
+.wk-stepper > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wk-stepper .num {
+  font-size: 64px;
+}
+.wk-stepper > div > span:last-child {
+  font-size: 11px;
+  color: var(--tx3);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.wk-cta {
+  height: 60px;
+  flex: none;
+  border-radius: 18px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  padding: 0 22px;
+}
+.wk-complete {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+}
+.wk-complete svg {
+  width: 24px;
+  height: 24px;
+}
+.wk-cta:active {
+  filter: brightness(0.92);
+}
+
+.wk-rest {
+  height: 64px;
+  flex: none;
+  border-radius: 18px;
+  background: var(--s1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 24px;
+  gap: 12px;
+}
+.wk-rest > * {
+  position: relative;
+}
+.wk-rest-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--ySoft);
+  transition: width 1s linear;
+}
+.wk-rest-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.wk-rest-time {
+  flex: 1;
+  font-size: 34px;
+  line-height: 1;
+}
+.wk-rest > button {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--s2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wk-next {
+  font-size: 13px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+
+/* ——— resumen ——— */
+.wk-done {
+  padding-top: max(80px, var(--sat));
+  gap: 20px;
+}
+.wk-done-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wk-done h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.wk-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.wk-summary > div {
+  background: var(--s1);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.wk-summary .num {
+  font-size: 40px;
+  line-height: 1;
+}
+.wk-summary > div > span:last-child {
+  font-size: 13px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.wk-saved {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wk-saved li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ——— inicio y login del alumno ——— */
+.st {
+  gap: 16px;
+}
+.st-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.st-brand {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 24px var(--cond);
+  letter-spacing: 0.5px;
+}
+.st-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 19px var(--cond);
+}
+.st-hello {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.st-hello > span:first-child {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.st-hello > span:last-child {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.st-login {
+  height: 100dvh;
+  min-height: 0;
+}
+.st-login-title {
+  margin: 12px 0 0;
+  font-size: clamp(24px, 7vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.st-display {
+  height: clamp(68px, 11vh, 88px);
+  flex: none;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+}
+.st-display .num {
+  font-size: clamp(44px, 13vw, 64px);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+/* El código de activación (8 números) es el más largo: va más chico para entrar en un solo renglón. */
+.st-display .num.is-codigo {
+  width: 100%;
+  font-size: clamp(24px, 8vw, 44px);
+  text-align: center;
+  white-space: nowrap;
+}
+.st-msg {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx3);
+  min-height: 22px;
+}
+.st-msg.is-error {
+  color: var(--noTx);
+  font-weight: 700;
+}
+.st-keys {
+  gap: 10px;
+  max-height: 440px;
+}
+.st-keys .key {
+  border-radius: 16px;
+}
+.st-keys .key-num {
+  font-size: clamp(30px, 5vh, 40px);
+  font-weight: 600;
+}
+.st-keys .key-ok {
+  font-size: 18px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-card {
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.st-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.st-label svg {
+  width: 16px;
+  height: 16px;
+}
+.st-cuota-num {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.st-cuota-num .num {
+  font-size: 84px;
+  line-height: 0.85;
+}
+.st-cuota-num > span:last-child {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.st-cuota-msg {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.st-routine-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.st-ex {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.st-ex li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.st-ex .num {
+  font-size: 17px;
+  flex: none;
+  color: var(--tx);
+}
+.st-ex li > .ellipsis {
+  flex: 1;
+  min-width: 0;
+}
+.st-card .wk-cta {
+  margin-top: 6px;
+}
+.st-empty {
+  align-items: center;
+  text-align: center;
+  color: var(--tx3);
+  font-weight: 500;
+  padding: 32px 18px;
+}
+.st-empty > span {
+  text-wrap: balance;
+}
+
+.st-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+}
+.st-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--tx3);
+  min-width: 0;
+}
+.st-stats svg {
+  width: 16px;
+  height: 16px;
+}
+.st-stats .num {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--tx);
+}
+.st-stats > div > span:last-child {
+  font-size: 12px;
+  font-weight: 500;
+}
+.st-caption {
+  margin-top: -6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+
+/* pantallas bajas (celulares chicos): achicar los contadores del entrenamiento */
+@media (max-height: 700px) {
+  .wk-stepper .num {
+    font-size: 56px;
+  }
+  .wk-stepper > button {
+    width: 58px;
+    height: 58px;
+  }
+  .wk-ex h1 {
+    font-size: 26px;
+  }
+}
+
+/* ——— acceso del personal ——— */
+.st-link {
+  color: var(--tx2);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.st-link:hover {
+  color: var(--tx);
+}
+/* Acceso al personal: chico y discreto, al pie del ingreso del alumno. */
+.st-staff {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+.st-staff:hover {
+  color: var(--tx2);
+  background: var(--s1);
+}
+
+/* ——— reloj del entrenamiento ——— */
+.wk-clock {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--tx2);
+}
+.wk-clock .num {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+}
+.wk-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--noSoft);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  font-weight: 500;
+}
+.wk-confirm > span {
+  flex: 1;
+  min-width: 150px;
+}
+.wk-cta-s {
+  background: var(--s1);
+  color: var(--tx);
+}
+
+/* ——— indicador de rutina en curso (fijo, en el resto de la app) ——— */
+.wk-bar-space {
+  height: 76px;
+  flex: none;
+}
+.wk-bar {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(12px, var(--sab));
+  width: min(440px, calc(100vw - 24px));
+  height: 56px;
+  border-radius: 18px;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 0 8px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+.wk-bar-play {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.wk-bar-time {
+  font-size: 22px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.wk-bar-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--tx2);
+  justify-content: flex-end;
+  text-align: right;
+}
+.wk-bar-info b {
+  font-size: 17px;
+  color: var(--tx);
+}
+
+.st-progress-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+  color: var(--tx);
+  transition: background-color 0.15s;
+}
+.st-progress-link:hover {
+  background: var(--s2);
+}
+.st-progress-link > svg:first-child {
+  color: var(--yTx);
+  flex: none;
+}
+.st-progress-link > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.st-progress-link b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.st-progress-link > span > span {
+  font-size: 13px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.st-progress-link > svg:last-child {
+  color: var(--tx3);
+}
+
+/* ——— Historial (últimos 30 días) ——— */
+.hs-title {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hs-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+}
+.hs-item {
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.hs-item:has(> button[aria-expanded='true']) {
+  background: var(--s2);
+}
+.hs-item > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--tx);
+  border-radius: var(--r);
+  transition: background-color 0.15s;
+}
+.hs-item > button:hover {
+  background: var(--s2);
+}
+.hs-day {
+  width: 40px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hs-day .num {
+  font-size: 24px;
+  line-height: 1;
+}
+.hs-day > span:last-child {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.hs-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hs-main b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.hs-main > span {
+  font-size: 12px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.hs-kg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.hs-kg .num {
+  font-size: 20px;
+  line-height: 1;
+}
+.hs-kg > span:last-child {
+  font-size: 11px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.hs-detail {
+  list-style: none;
+  margin: 0;
+  padding: 2px 12px 14px 66px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hs-detail li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.hs-detail .num {
+  font-size: 15px;
+  flex: none;
+  color: var(--tx);
+}
+
+.staff-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.staff-form .wk-cta {
+  text-align: center;
+  margin-top: 6px;
+}
+.staff-form .wk-cta:disabled {
+  opacity: 0.6;
+}
+.wk-cta:disabled {
+  opacity: 0.45;
+}
+.st-wait {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   Pantallas grandes (tablet y PC). Todo lo de arriba es el diseño de celular y
+   no cambia: acá solo se agregan reglas con min-width.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Grupos del entrenamiento: en el celular no existen (sus hijos quedan en la columna de .wk). */
+.wk-main,
+.wk-info,
+.wk-controls {
+  display: contents;
+}
+/* Empuja el botón principal al pie de la pantalla del celular. */
+.wk-spacer {
+  flex: 1;
+}
+
+/* ——— tablet (desde el mismo corte que el panel) ——— */
+@media (min-width: 761px) {
+  .wk,
+  .st {
+    max-width: 640px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  /* Ingresos (alumno y personal): tarjeta centrada en la pantalla, sin estirarse a todo el alto. */
+  .st-login {
+    max-width: 460px;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: center;
+  }
+  .st-login .st-keys {
+    flex: none;
+    height: min(400px, 48vh);
+  }
+}
+
+/* ——— PC ——— */
+@media (min-width: 1000px) {
+  /* Inicio: la rutina a la izquierda; semana, gimnasio, cuota y accesos a la derecha. */
+  .st-home {
+    max-width: 1180px;
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      'top     top'
+      'aviso   aviso'
+      'rutina  side'
+      'install install';
+    gap: 20px 28px;
+    align-content: start;
+    align-items: start;
+  }
+  .st-home > .st-top {
+    grid-area: top;
+    margin-bottom: 8px;
+  }
+  .st-home > .st-unsaved {
+    grid-area: aviso;
+  }
+  .st-home > .st-main {
+    grid-area: rutina;
+    gap: 20px;
+  }
+  .st-main > .st-routine {
+    padding: 28px;
+  }
+  .st-home > .st-side {
+    grid-area: side;
+    grid-row: 3 / span 3;
+  }
+  .st-home > .st-install {
+    grid-area: install;
+  }
+  .st-home .st-hello > span:last-child {
+    font-size: 40px;
+  }
+  .st-home .st-routine-title {
+    font-size: 34px;
+  }
+
+  /* Historial: más ancho, misma estructura. */
+  .st-history {
+    max-width: 860px;
+    padding: 40px 48px;
+  }
+  .st-history .hs-title {
+    font-size: 30px;
+  }
+  .st-history .st-stats .num {
+    font-size: 44px;
+  }
+  .st-history .hs-item > button {
+    padding: 14px 16px;
+  }
+  .st-history .hs-detail {
+    padding-left: 70px;
+  }
+
+  /* Entrenamiento: ejercicio y series a la izquierda, contadores y botón a la derecha. */
+  .wk:not(.wk-done) {
+    max-width: 1080px;
+    padding: 32px 48px;
+  }
+  .wk-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 6vh;
+  }
+  .wk-info,
+  .wk-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .wk-info {
+    gap: 28px;
+  }
+  .wk-spacer {
+    display: none;
+  }
+  .wk-ex h1 {
+    font-size: 44px;
+  }
+  .wk-target {
+    font-size: 16px;
+  }
+  .wk-chips > div {
+    height: 64px;
+  }
+  .wk-stepper .num {
+    font-size: 72px;
+  }
+
+  /* Resumen al terminar: centrado, sin dejar los botones pegados al pie de un monitor alto. */
+  .wk-done {
+    max-width: 560px;
+    justify-content: center;
+    padding-top: 40px;
+  }
+  .wk-done .wk-cta {
+    margin-top: 0;
+  }
+}
+
+/* ——— invitación a instalar la app (PWA) ——— */
+.st-install {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 14px 10px 14px 16px;
+}
+.st-install > img {
+  flex: none;
+  border-radius: 10px;
+}
+.st-install-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.st-install-text > b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.st-install-text > span {
+  font-size: 13px;
+  color: var(--tx3);
+  font-weight: 500;
+}
+.st-install-text > span b {
+  color: var(--tx2);
+}
+.st-install .btn {
+  flex: none;
+}
+.st-install-close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--tx3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-install-close:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+
+/* ——— "Ver ejercicio": botón chico + las dos fotos una al lado de la otra ——— */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.viewer-btn {
+  align-self: flex-start;
+  height: 38px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--s1);
+  color: var(--tx2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.viewer-btn:hover,
+.viewer-btn[aria-expanded='true'] {
+  background: var(--s2);
+  color: var(--tx);
+}
+.viewer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  animation: fade-in 0.15s ease-out;
+}
+.viewer-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--tx3);
+  font-size: 12px;
+  font-weight: 500;
+}
+/* Cuadradas como en el boceto; si la pantalla es baja, achican para que el botón de la serie siga a la vista. */
+.viewer-ph img {
+  width: min(100%, 26dvh);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--s1);
+  display: block;
+}
+
+/* El botón de la serie (o el descanso) queda siempre a la vista: si el contenido es más alto que la pantalla
+   (fotos abiertas, celular chico o acostado), se desplaza el resto y el botón queda pegado abajo. */
+.wk-complete,
+.wk-rest {
+  position: sticky;
+  bottom: max(12px, var(--sab));
+  z-index: 3;
+  box-shadow: 0 0 0 10px var(--bg);
+}
+
+/* Enlace discreto a la página opcional de instalación */
+.st-install-link {
+  align-self: center;
+  color: var(--tx3);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+/* Plan semanal del gimnasio: la sesión de hoy (o descanso / cerrado). */
+.st-plan .st-plan-titulo {
+  font-size: 20px;
+  font-weight: 800;
+}
+.st-plan .st-plan-sub {
+  color: var(--tx2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.st-plan.is-secundaria {
+  background: var(--s2);
+}
+.wk-secundario {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  background: var(--s3);
+  color: var(--tx);
+}
+.wk-secundario svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ——— Inicio del alumno (rediseño) ——— */
+.st-profile {
+  position: relative;
+  flex: none;
+}
+.st-profile-btn {
+  height: 48px;
+  padding: 0 8px 0 6px;
+  border-radius: 24px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.st-profile-btn:hover {
+  background: var(--s2);
+}
+.st-profile-name {
+  display: none;
+}
+.st-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+.st-menu {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  z-index: 40;
+  background: var(--s1);
+  border: 1px solid var(--s3);
+  border-radius: 18px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.st-menu > a,
+.st-menu > button {
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+.st-menu > a:hover,
+.st-menu > button:hover {
+  background: var(--s2);
+}
+.st-menu > a > span,
+.st-menu > button > span {
+  flex: 1;
+}
+.st-menu > .st-menu-out {
+  margin-top: 6px;
+  background: var(--s2);
+}
+.st-menu-out > span,
+.st-menu-out small {
+  white-space: nowrap;
+}
+.st-menu-out small {
+  font-size: 12px;
+  color: var(--tx2);
+  font-weight: 700;
+}
+
+/* ——— Rutina de hoy: un botón grande ——— */
+.st-hoy-titulo {
+  margin: 0 0 -4px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.st-hoy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 184px;
+  padding: 20px 20px 24px;
+  border-radius: var(--r-lg);
+  background: var(--y);
+  color: var(--yOn);
+  text-align: left;
+  /* Canto inferior: se ve como una tecla y se hunde al tocarla. */
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+}
+.st-hoy:active:not(:disabled) {
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+.st-hoy:disabled {
+  opacity: 0.55;
+}
+.st-hoy.is-secundaria {
+  min-height: 150px;
+  background: var(--s1);
+  color: var(--tx);
+}
+.st-hoy-cab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.st-hoy-nivel {
+  font-size: 15px;
+  font-weight: 600;
+}
+.st-hoy-nombre {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.st-hoy.is-secundaria .st-hoy-nombre {
+  font-size: 22px;
+}
+.st-hoy-avance {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.st-hoy-avance i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--yOn);
+}
+.st-hoy-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+.st-hoy-datos {
+  font-size: 18px;
+  font-weight: 700;
+}
+.st-hoy-accion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font-size: 17px;
+  font-weight: 800;
+}
+.st-hoy-play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--yOn);
+}
+.st-hoy.is-secundaria .st-hoy-play {
+  background: var(--s2);
+  color: var(--tx);
+}
+.st-hoy-nota {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.st-rh-otra {
+  min-height: 52px;
+  border-radius: 18px;
+  background: var(--s2);
+  color: var(--tx);
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-rh-otra:hover {
+  background: var(--s3);
+}
+
+.st-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.st-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.st-week {
+  gap: 12px;
+  padding: 18px 16px;
+}
+.st-week-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.st-week-head b {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 800;
+}
+.st-week-head .num {
+  font-size: 26px;
+  line-height: 1;
+}
+.st-week-head span:last-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.st-week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.st-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.st-day > span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tx2);
+}
+.st-day > i {
+  font-style: normal;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+.st-day.is-future > i {
+  color: var(--tx2);
+}
+.st-day.is-done > i {
+  background: var(--y);
+  color: var(--yOn);
+}
+.st-day.is-today > span {
+  color: var(--yTx);
+}
+.st-day.is-today > i {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--yLinea);
+}
+.st-week-foot {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.st-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.st-pair > .st-card {
+  padding: 14px;
+  gap: 8px;
+}
+.st-pair > .st-card > b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.st-big {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.st-big .num {
+  font-size: 40px;
+  line-height: 1;
+}
+.st-big > span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+  line-height: 1.15;
+}
+.st-bars {
+  display: flex;
+  gap: 4px;
+}
+.st-bars i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--s2);
+}
+.st-bars i.on {
+  background: var(--yLinea);
+}
+.st-gym-level {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--yTx);
+}
+.st-cuota-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.st-cuota-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.st-pair .st-cuota-msg {
+  font-size: 13px;
+  font-weight: 700;
+}
+.st-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-width: 761px) {
+  .st-profile-name {
+    display: inline;
+  }
+  .st-profile-btn {
+    padding-right: 12px;
+  }
+}
+
+/* Mientras llega el plan de hoy: alto parecido al de la rutina, para que la pantalla no salte. */
+.st-rh-carga {
+  min-height: 184px;
+}
+.st-empty button.st-empty-cta {
+  align-self: stretch;
+  text-align: center;
+}
+.st-stale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--r);
+  background: var(--warnSoft);
+  color: var(--warnTx);
+  font-size: 14px;
+  font-weight: 600;
+}
+.st-salir {
+  margin: 0;
+  line-height: 1.45;
+}
+.st-salir-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.st-salir-si {
+  background: var(--no);
+  color: #fff;
+}
+
+/* PIN tapado: huecos sin escribir, llenos los escritos. */
+.st-pin {
+  display: flex;
+  gap: 14px;
+}
+.st-pin i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--tx2);
+}
+.st-pin i.on {
+  background: var(--tx);
+  box-shadow: none;
+}
+
+/* Muy angosto: que entren los cuatro controles de arriba del entrenamiento. */
+@media (max-width: 360px) {
+  .wk-top {
+    gap: 6px;
+  }
+  .wk-rest-chip {
+    padding: 0 10px;
+  }
+  .wk-clock .num {
+    font-size: 22px;
+  }
+}
+
+/* Entrenamiento con el celular acostado: dos columnas y nada pegado encima de reps y peso. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 999px) {
+  .wk:not(.wk-done) {
+    max-width: none;
+    gap: 8px;
+    padding: max(8px, var(--sat)) max(16px, var(--sar)) max(8px, var(--sab)) max(16px, var(--sal));
+  }
+  .wk-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .wk-info,
+  .wk-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .wk-spacer {
+    display: none;
+  }
+  .wk-ex h1 {
+    font-size: 22px;
+  }
+  .wk-chips > div {
+    height: 44px;
+  }
+  .wk-stepper {
+    padding: 6px;
+  }
+  .wk-stepper > button {
+    width: 52px;
+    height: 52px;
+  }
+  .wk-stepper .num {
+    font-size: 40px;
+  }
+  .wk-complete,
+  .wk-rest {
+    position: relative;
+    bottom: auto;
+    height: 56px;
+    box-shadow: none;
+  }
+}
+
+/* Número tocable para escribirlo (NumEdit). Mismo tamaño y color que el número; el subrayado punteado sugiere que se toca. */
+.numedit {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+button.numedit {
+  text-decoration: underline dotted var(--tx3);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  padding: 2px 8px;
+  line-height: normal;
+}
+button.numedit:active {
+  background: var(--s2);
+}
+input.numedit {
+  /* Mismo padding, line-height y alto que button.numedit: al tocar el número la tarjeta no salta. */
+  width: 4.5ch;
+  padding: 2px 8px;
+  margin: 0;
+  line-height: normal;
+  text-align: center;
+  color: var(--tx);
+  background: var(--s2);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--tx3);
+  outline: none;
+  /* Como mínimo 16px para que iOS no haga zoom al escribir. */
+  font-size: max(16px, 1em);
+}

@@ -1,0 +1,368 @@
+/* ——— Tarjeta de ingreso (alumno y personal) ——— */
+.auth-card {
+  width: 100%;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.auth-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: start;
+}
+.auth-card-title {
+  grid-column: 1;
+  text-wrap: balance;
+  margin: 0;
+  font-size: clamp(22px, 6.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.auth-card-desc {
+  grid-column: 1 / -1; /* a todo el ancho: el enlace de arriba solo acompaña al título */
+  text-wrap: pretty;
+  line-height: 1.5;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.auth-card-desc .link-btn {
+  color: var(--yTx);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.auth-card-action {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+.auth-card-action a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -8px;
+  padding: 0 4px;
+  color: var(--yTx);
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.auth-card-action a:hover {
+  text-decoration: underline;
+}
+.auth-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.auth-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* Enlaces dentro del texto: 44 px de área táctil sin separar los renglones. */
+.auth-card-desc .link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -11px 0;
+  vertical-align: middle;
+}
+.auth-card .wk-cta {
+  width: 100%;
+  text-align: center;
+}
+/* Botón secundario sobre la tarjeta («Registrarse»). */
+.auth-card .wk-cta.auth-alt {
+  background: var(--s2);
+  color: var(--tx);
+}
+/* En el inicio no hay contenido: que no quede un hueco entre el encabezado y los botones. */
+.auth-card-body:empty {
+  display: none;
+}
+.auth-aviso {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tx);
+  text-wrap: pretty;
+}
+.auth-aviso .link-btn {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* En la tarjeta los campos y teclas van un tono más oscuro que el fondo de la tarjeta. */
+.auth-card .input,
+.auth-card .st-display {
+  background: var(--s2);
+}
+.auth-card .key-del {
+  background: var(--s2);
+}
+.auth-card .st-msg {
+  min-height: 0;
+}
+/* Con el teclado en pantalla (celular): la tarjeta ocupa todo el alto y el teclado se estira. */
+.auth-card.is-keypad {
+  flex: 1;
+  min-height: 0;
+  padding: 18px;
+  gap: 14px;
+}
+.auth-card.is-keypad .auth-card-body {
+  flex: 1;
+}
+.auth-card.is-keypad .st-keys {
+  max-height: none;
+}
+
+/* ——— Fondo del ingreso: uno solo para toda la pantalla, con un brillo suave arriba a la derecha ——— */
+.auth {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse 60% 55% at 100% 0%, var(--ySoft), transparent 70%), var(--bg);
+}
+.auth .auth-form {
+  background: transparent;
+}
+/* Un brillo grande y suave que se mueve despacio abajo a la izquierda. */
+.auth::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 46vmax;
+  height: 46vmax;
+  left: -14vmax;
+  bottom: -20vmax;
+  border-radius: 50%;
+  background: var(--ySoft);
+  filter: blur(70px);
+  animation: auth-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes auth-drift {
+  to {
+    transform: translate(12vmax, -8vmax) scale(1.15);
+  }
+}
+
+/* La tarjeta va al medio del espacio que queda debajo de la barra (marca y tema). Con el teclado en pantalla no hace
+   falta: ya ocupa todo el alto. Los márgenes automáticos no la recortan si no entra: la pantalla se desliza. */
+.auth .auth-form > .auth-card:not(.is-keypad) {
+  margin-block: auto;
+}
+
+/* Header animado: solo en pantallas anchas (en el celular el teclado necesita todo el alto). */
+.auth-hero {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .auth-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+    align-self: center;
+    width: max-content;
+    max-width: 92vw;
+  }
+  .auth-words {
+    margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px 18px;
+    white-space: nowrap;
+    font: 800 clamp(30px, 3.2vw, 44px) / 1 var(--cond);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  /* Cada palabra se enciende en amarillo un momento, una detrás de otra. */
+  .auth-words span {
+    opacity: 0.25;
+    animation: auth-word 4.8s ease-in-out infinite backwards;
+    animation-delay: calc(var(--i) * 1.6s);
+  }
+  @keyframes auth-word {
+    0% {
+      opacity: 0.25;
+      color: var(--tx);
+    }
+    8%,
+    28% {
+      opacity: 1;
+      color: var(--yTx);
+    }
+    40%,
+    100% {
+      opacity: 0.25;
+      color: var(--tx);
+    }
+  }
+  /* Línea de pulso: una tenue fija y un tramo brillante que la recorre. */
+  .auth-pulse {
+    width: 180px;
+    height: 29px;
+    color: var(--yTx);
+  }
+  .auth-pulse-base {
+    opacity: 0.18;
+  }
+  .auth-pulse-run {
+    stroke-dasharray: 22 78;
+    stroke-dashoffset: 22;
+    animation: auth-run 2.6s linear infinite;
+  }
+  @keyframes auth-run {
+    to {
+      stroke-dashoffset: -78;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auth-words span {
+      animation: none;
+      opacity: 1;
+    }
+    .auth-words span:nth-child(2) {
+      color: var(--yTx);
+    }
+    .auth-pulse-run {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+
+  .auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .auth .auth-form {
+    position: static; /* la barra de arriba se ancla a toda la pantalla, no a la columna */
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 32px;
+    justify-content: center;
+    gap: 18px;
+  }
+  .auth .auth-form .st-top {
+    order: -2;
+  }
+  .auth .auth-form .auth-hero {
+    order: -1;
+  }
+  /* marca a la izquierda y tema a la derecha, a lo ancho de la pantalla */
+  .auth .auth-form .st-top {
+    position: absolute;
+    top: clamp(20px, 3vh, 36px);
+    left: 0;
+    right: 0;
+    padding: 0 clamp(24px, 3vw, 48px);
+  }
+  .auth .auth-form .st-top > .wk-theme {
+    margin-left: auto;
+  }
+  .auth .auth-form .st-brand span {
+    font-size: 20px;
+  }
+
+  /* — caja de DNI para PC (sin teclado en pantalla) — */
+  .auth-dni {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .auth-dni .input {
+    height: 72px;
+    padding: 0 22px;
+    font-size: 38px;
+    letter-spacing: 2px;
+    border-radius: var(--r);
+  }
+  .auth-dni .input::placeholder {
+    color: var(--tx3);
+    letter-spacing: 1px;
+  }
+  .auth-card {
+    padding: 32px;
+    gap: 26px;
+  }
+  .auth-card-title {
+    font-size: clamp(28px, 2.4vw, 34px);
+  }
+  .auth-card-desc {
+    font-size: 15px;
+  }
+}
+
+/* Celular acostado: todo compacto y, con teclado en pantalla, texto a la izquierda y teclas a la derecha. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .auth .auth-form {
+    max-width: 720px;
+    height: auto;
+    min-height: 100dvh;
+    margin: 0 auto;
+    gap: 8px;
+    padding-top: max(10px, var(--sat));
+    padding-bottom: max(10px, var(--sab));
+  }
+  .auth .auth-form .st-top {
+    position: static;
+    padding: 0;
+  }
+  .auth .auth-form .auth-hero {
+    display: none;
+  }
+  .auth .auth-card {
+    padding: 14px 18px;
+    gap: 10px;
+  }
+  .auth .auth-card-title {
+    font-size: 22px;
+  }
+  .auth .auth-dni {
+    gap: 8px;
+  }
+  .auth .auth-dni .input {
+    height: 52px;
+    font-size: 26px;
+  }
+  .auth .auth-card.is-keypad {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .auth .is-keypad .st-display {
+    height: 48px;
+  }
+  .auth .is-keypad .st-display .num {
+    font-size: 32px;
+  }
+  .auth .is-keypad .st-keys {
+    flex: none;
+    height: 224px;
+    gap: 6px;
+  }
+}

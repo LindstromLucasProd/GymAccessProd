@@ -1,0 +1,52 @@
+.keypad {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 12px;
+  user-select: none;
+}
+.key {
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition:
+    background-color 0.08s,
+    color 0.08s,
+    filter 0.08s;
+}
+.key-num {
+  background: var(--s2);
+  color: var(--tx);
+  font-size: clamp(32px, 7vh, 56px);
+  font-weight: 700;
+  line-height: 1;
+}
+.key-num:hover {
+  background: var(--s3);
+}
+.key-num:active {
+  background: var(--y);
+  color: var(--yOn);
+}
+.key-del {
+  background: var(--s1);
+  color: var(--tx2);
+}
+.key-del:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.key-ok {
+  background: var(--y);
+  color: var(--yOn);
+  gap: 8px;
+  font-size: clamp(18px, 3vh, 24px);
+  font-weight: 800;
+}
+.key-ok:hover {
+  filter: brightness(1.08);
+}

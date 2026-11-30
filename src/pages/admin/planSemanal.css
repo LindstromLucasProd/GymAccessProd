@@ -1,0 +1,863 @@
+/* Plan semanal (Rutinas › Plan semanal). Colores del tema; en pantallas anchas ocupa el alto y la biblioteca se desplaza sola. */
+.ps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(12px, 1.6vw, 24px);
+  box-sizing: border-box;
+  min-height: 100dvh;
+  color: var(--tx);
+}
+@media (min-width: 1181px) {
+  .ps {
+    height: 100dvh;
+  }
+}
+
+/* ——— Encabezado ——— */
+.ps-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: none;
+}
+.ps-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 200px;
+}
+.ps-migas {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.ps-migas a {
+  color: var(--tx2);
+}
+.ps-migas a:hover {
+  color: var(--tx);
+}
+.ps-migas b {
+  color: var(--tx);
+}
+.ps-titulo h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.ps-semana {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 14px;
+  padding: 4px;
+}
+.ps-semana > button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ps-semana > button:hover {
+  background: var(--s2);
+}
+.ps-semana > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+}
+.ps-semana b {
+  font: 800 20px/1.1 var(--cond);
+}
+.ps-semana span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.ps-semana span.is-y {
+  color: var(--yTx);
+}
+.ps-btn {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  color: var(--tx);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  flex: none;
+}
+.ps-btn:hover:not(:disabled) {
+  background: var(--hov);
+}
+.ps-btn.is-y {
+  background: var(--y);
+  color: var(--yOn);
+  box-shadow: none;
+}
+.ps-btn.is-y:hover:not(:disabled) {
+  background: var(--y);
+  filter: brightness(1.06);
+}
+.ps-btn.is-quieto {
+  color: var(--tx2);
+}
+.ps-cuenta {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--yTxInk);
+  font: 800 14px/22px var(--cond);
+  text-align: center;
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+.ps-switch {
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--s3);
+  position: relative;
+  flex: none;
+  transition: background-color 0.15s;
+}
+.ps-switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--s1);
+  transition: transform 0.15s;
+}
+.ps-switch.is-on {
+  background: var(--y);
+}
+.ps-switch.is-on i {
+  background: var(--yOn);
+  transform: translateX(18px);
+}
+
+/* ——— Avisos ——— */
+.ps-avisos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+}
+.ps-aviso {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 17px;
+  background: var(--s1);
+  color: var(--tx2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+.ps-aviso.is-y {
+  background: var(--ySoft);
+  color: var(--yTx);
+}
+.ps-aviso.is-y i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--y);
+}
+.ps-aviso.is-warn {
+  background: var(--warnSoft);
+  color: var(--warnTx);
+}
+.ps-aviso.is-no {
+  background: var(--noSoft);
+  color: var(--noTx);
+}
+
+/* ——— Días ——— */
+.ps-cuerpo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+}
+.ps-dias-scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: auto;
+}
+.ps-dias {
+  height: 100%;
+  min-width: 840px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.ps-dia {
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 18px;
+  padding: 10px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 420px;
+}
+.ps-dia.is-hoy {
+  outline: 2px solid var(--yLinea);
+  outline-offset: -2px;
+}
+.ps-dia-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 4px;
+}
+.ps-dia-head span {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tx2);
+}
+.ps-dia-head b {
+  font: 800 28px/1 var(--cond);
+}
+.ps-dia.is-hoy .ps-dia-head b {
+  color: var(--yTx);
+}
+.ps-dia-head em {
+  margin-left: auto;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 11px;
+  font-weight: 800;
+  font-style: normal;
+  display: flex;
+  align-items: center;
+}
+.ps-seg {
+  display: flex;
+  gap: 3px;
+  background: var(--s2);
+  border-radius: 10px;
+  padding: 3px;
+}
+.ps-seg button {
+  flex: 1;
+  height: 28px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tx2);
+  font-size: 12px;
+  font-weight: 800;
+}
+.ps-seg button.is-on {
+  background: var(--s1);
+  color: var(--tx);
+  box-shadow: var(--sh);
+}
+.ps-hueco {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 14px;
+  padding: 4px;
+}
+.ps-hueco.is-chico {
+  flex: 0.8;
+}
+.ps-hueco.is-sobre,
+.ps-especial.is-sobre {
+  background: var(--ySoft);
+  outline: 2px dashed var(--yLinea);
+  outline-offset: -2px;
+}
+.ps-hueco-tit {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--tx2);
+  padding: 0 4px;
+}
+.ps-ses {
+  flex: 1;
+  min-height: 76px;
+  border-radius: 12px;
+  color: var(--tx);
+  display: flex;
+  cursor: grab;
+  overflow: hidden;
+  position: relative;
+}
+.ps-ses > i {
+  width: 5px;
+  flex: none;
+}
+.ps-ses > div {
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ps-ses small {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  padding-right: 20px;
+}
+.ps-ses > div > b {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.ps-ses-datos {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ps-ses-datos .num {
+  font: 800 20px/1 var(--cond);
+}
+.ps-ses-datos small {
+  font: 700 11px var(--font);
+  color: var(--tx2);
+  padding: 0;
+}
+.ps-ses > button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ps-ses > button:hover {
+  background: var(--s1);
+  color: var(--noTx);
+}
+.ps-vacio {
+  flex: 1;
+  min-height: 76px;
+  border-radius: 12px;
+  outline: 2px dashed var(--s3);
+  outline-offset: -2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  text-align: center;
+}
+.ps-vacio span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tx2);
+  line-height: 1.25;
+}
+.ps-vacio.is-arrastre {
+  outline-color: var(--yTx);
+  background: var(--ySoft);
+}
+.ps-vacio.is-arrastre span {
+  color: var(--yTx);
+}
+.ps-hueco.is-sobre .ps-vacio {
+  outline-color: transparent;
+}
+.ps-vacio button,
+.ps-especial button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--s1);
+  color: var(--tx);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: var(--sh);
+}
+.ps-vacio button:hover {
+  background: var(--y);
+  color: var(--yOn);
+}
+.ps-especial {
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  background: var(--s2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+.ps-especial-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--s1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ps-especial b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.ps-especial.is-cerrado .ps-especial-ico,
+.ps-especial.is-cerrado b {
+  color: var(--noTx);
+}
+.ps-especial > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tx2);
+  line-height: 1.3;
+}
+
+/* ——— Panel derecho ——— */
+.ps-lado {
+  width: 290px;
+  flex: none;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 20px;
+  padding: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.ps-buscar {
+  height: 42px;
+  background: var(--s2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  flex: none;
+  color: var(--tx2);
+}
+.ps-buscar input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.ps-buscar.is-grande {
+  height: 46px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+}
+.ps-especiales {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex: none;
+}
+.ps-especiales > div {
+  height: 44px;
+  border-radius: 12px;
+  background: var(--s2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  cursor: grab;
+  font-size: 13px;
+  font-weight: 800;
+}
+.ps-especiales > div:hover {
+  background: var(--s3);
+}
+.ps-especiales > div.is-no {
+  color: var(--noTx);
+}
+.ps-nueva {
+  height: 42px;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  flex: none;
+}
+.ps-etq {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--tx2);
+  flex: none;
+}
+.ps-lib {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 -4px;
+  padding: 0 4px 4px;
+}
+.ps-lib-rutina {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ps-lib-tit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 2px;
+}
+.ps-lib-tit i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.ps-lib-tit b {
+  font-size: 13px;
+  font-weight: 800;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-lib-tit span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tx2);
+  flex: none;
+}
+.ps-lib-ses {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 11px;
+  background: var(--s2);
+  padding: 8px 10px;
+  cursor: grab;
+  color: var(--tx2);
+}
+.ps-lib-ses span {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx);
+}
+.ps-lib-ses b {
+  font: 800 16px/1 var(--cond);
+}
+.ps-lib-ses:hover {
+  background: var(--s3);
+}
+.ps-lib-ses.is-levantada {
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.22),
+    0 0 0 2px var(--yLinea);
+  transform: scale(1.03) rotate(-1.5deg);
+}
+.ps-lib-vacia {
+  padding: 12px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+
+/* ——— Modal «Elegir sesión» ——— */
+.ps-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ps-modal {
+  width: min(680px, 100%);
+  max-height: min(820px, calc(100dvh - 32px));
+  background: var(--bg);
+  border-radius: 24px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+.ps-modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ps-modal-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.ps-modal-head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+.ps-modal-head span {
+  font-size: 15px;
+  color: var(--tx2);
+  font-weight: 600;
+}
+.ps-modal-head > button {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ps-modal-lista {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ps-modal-rutina {
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ps-modal-rtit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ps-modal-rtit b {
+  font-size: 16px;
+  font-weight: 800;
+  flex: 1;
+}
+.ps-modal-rtit > span:last-child {
+  font-size: 13px;
+  color: var(--tx2);
+  font-weight: 600;
+}
+.ps-objetivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ps-objetivo i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ps-modal-ses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 6px;
+}
+.ps-modal-ses button {
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--tx);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+.ps-modal-ses button:hover {
+  background: var(--ySoft);
+}
+.ps-modal-ses b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.ps-modal-ses span {
+  font-size: 12px;
+  color: var(--tx2);
+  font-weight: 700;
+}
+.ps-modal-pie {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1180px) {
+  .ps-cuerpo {
+    flex-direction: column;
+  }
+  .ps-lado {
+    width: auto;
+  }
+  .ps-lib {
+    max-height: 420px;
+  }
+}
+/* Celular: cada día es una columna de buen ancho y se pasa de a una con el dedo (en vez de 7 columnas apretadas). */
+@media (max-width: 760px) {
+  .ps-dias-scroll {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ps-dias {
+    min-width: 0;
+    width: max-content;
+    grid-template-columns: repeat(7, min(82vw, 300px));
+  }
+  .ps-dia {
+    scroll-snap-align: start;
+    min-height: 380px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-switch,
+  .ps-switch i {
+    transition: none;
+  }
+}
+
+/* Mientras llega el plan guardado, los días se ven atenuados: vacíos de verdad serían un «no hay nada» falso. */
+.ps-cuerpo[aria-busy='true'] .ps-dias-scroll {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Panel de sesiones: título y, en pantallas táctiles, cómo arrastrar. */
+.ps-lado-tit {
+  font-size: 18px;
+  font-weight: 800;
+  flex: none;
+}
+.ps-pista {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+  line-height: 1.35;
+  flex: none;
+}
+/* Nada de menú de «copiar» ni de seleccionar texto al mantener apretada una sesión. */
+.ps-ses,
+.ps-lib-ses,
+.ps-especiales > div {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* La pieza que lleva el dedo, un poco arriba para que no la tape. */
+.ps-flotante {
+  position: fixed;
+  z-index: 300;
+  pointer-events: none;
+  transform: translate(-50%, -135%);
+  max-width: min(260px, 80vw);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-modal-especiales {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+}
+.ps-modal-especiales button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  color: var(--tx);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ps-modal-especiales button.is-no {
+  color: var(--noTx);
+}
+
+/* Mientras se lleva una sesión con el dedo, la semana no «se pega» a cada columna: así se puede mover despacio hasta el día que se quiere. */
+.ps-cuerpo.is-arrastrando .ps-dias-scroll {
+  scroll-snap-type: none;
+}

@@ -1,0 +1,358 @@
+/* Efectos de aparición y de hover: sutiles, rápidos y sin tapar el contenido.
+   · Aparición: cada bloque sube un poco y se hace visible, uno detrás de otro (solo los primeros).
+   · Hover: solo en dispositivos con mouse (en el celular no queda "pegado" el último toque).
+   · Con "reducir movimiento" activado no se anima nada (ver la regla al final de styles.css). */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes rise-soft {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+/* ——— Aparición ——— */
+.page > *,
+.stats > *,
+.detail-grid > *,
+.grid-2 > *,
+.rows > *,
+.st-home > *,
+.st-history > *,
+.st-propias > *,
+.pe-list > *,
+.pe-routines > *,
+.hs-list > *,
+.ex-list > *,
+.cfg > *,
+.auth-card,
+.auth-hero {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.auth-hero {
+  animation-name: rise-soft;
+}
+.auth-card {
+  animation-delay: 120ms;
+}
+/* Los gráficos y los listados largos no se animan uno por uno: solo los primeros. */
+.rows > :nth-child(n + 13),
+.hs-list > :nth-child(n + 13) {
+  animation: none;
+}
+.page > *:nth-child(1),
+.stats > *:nth-child(1),
+.detail-grid > *:nth-child(1),
+.grid-2 > *:nth-child(1),
+.rows > *:nth-child(1),
+.st-home > *:nth-child(1),
+.st-history > *:nth-child(1),
+.st-propias > *:nth-child(1),
+.pe-list > *:nth-child(1),
+.pe-routines > *:nth-child(1),
+.hs-list > *:nth-child(1),
+.ex-list > *:nth-child(1),
+.cfg > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.page > *:nth-child(2),
+.stats > *:nth-child(2),
+.detail-grid > *:nth-child(2),
+.grid-2 > *:nth-child(2),
+.rows > *:nth-child(2),
+.st-home > *:nth-child(2),
+.st-history > *:nth-child(2),
+.st-propias > *:nth-child(2),
+.pe-list > *:nth-child(2),
+.pe-routines > *:nth-child(2),
+.hs-list > *:nth-child(2),
+.ex-list > *:nth-child(2),
+.cfg > *:nth-child(2) {
+  animation-delay: 55ms;
+}
+.page > *:nth-child(3),
+.stats > *:nth-child(3),
+.detail-grid > *:nth-child(3),
+.grid-2 > *:nth-child(3),
+.rows > *:nth-child(3),
+.st-home > *:nth-child(3),
+.st-history > *:nth-child(3),
+.st-propias > *:nth-child(3),
+.pe-list > *:nth-child(3),
+.pe-routines > *:nth-child(3),
+.hs-list > *:nth-child(3),
+.ex-list > *:nth-child(3),
+.cfg > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+.page > *:nth-child(4),
+.stats > *:nth-child(4),
+.detail-grid > *:nth-child(4),
+.grid-2 > *:nth-child(4),
+.rows > *:nth-child(4),
+.st-home > *:nth-child(4),
+.st-history > *:nth-child(4),
+.st-propias > *:nth-child(4),
+.pe-list > *:nth-child(4),
+.pe-routines > *:nth-child(4),
+.hs-list > *:nth-child(4),
+.ex-list > *:nth-child(4),
+.cfg > *:nth-child(4) {
+  animation-delay: 165ms;
+}
+.page > *:nth-child(5),
+.stats > *:nth-child(5),
+.detail-grid > *:nth-child(5),
+.grid-2 > *:nth-child(5),
+.rows > *:nth-child(5),
+.st-home > *:nth-child(5),
+.st-history > *:nth-child(5),
+.st-propias > *:nth-child(5),
+.pe-list > *:nth-child(5),
+.pe-routines > *:nth-child(5),
+.hs-list > *:nth-child(5),
+.ex-list > *:nth-child(5),
+.cfg > *:nth-child(5) {
+  animation-delay: 220ms;
+}
+.page > *:nth-child(6),
+.stats > *:nth-child(6),
+.detail-grid > *:nth-child(6),
+.grid-2 > *:nth-child(6),
+.rows > *:nth-child(6),
+.st-home > *:nth-child(6),
+.st-history > *:nth-child(6),
+.st-propias > *:nth-child(6),
+.pe-list > *:nth-child(6),
+.pe-routines > *:nth-child(6),
+.hs-list > *:nth-child(6),
+.ex-list > *:nth-child(6),
+.cfg > *:nth-child(6) {
+  animation-delay: 275ms;
+}
+.page > *:nth-child(7),
+.stats > *:nth-child(7),
+.detail-grid > *:nth-child(7),
+.grid-2 > *:nth-child(7),
+.rows > *:nth-child(7),
+.st-home > *:nth-child(7),
+.st-history > *:nth-child(7),
+.st-propias > *:nth-child(7),
+.pe-list > *:nth-child(7),
+.pe-routines > *:nth-child(7),
+.hs-list > *:nth-child(7),
+.ex-list > *:nth-child(7),
+.cfg > *:nth-child(7) {
+  animation-delay: 330ms;
+}
+.page > *:nth-child(8),
+.stats > *:nth-child(8),
+.detail-grid > *:nth-child(8),
+.grid-2 > *:nth-child(8),
+.rows > *:nth-child(8),
+.st-home > *:nth-child(8),
+.st-history > *:nth-child(8),
+.st-propias > *:nth-child(8),
+.pe-list > *:nth-child(8),
+.pe-routines > *:nth-child(8),
+.hs-list > *:nth-child(8),
+.ex-list > *:nth-child(8),
+.cfg > *:nth-child(8) {
+  animation-delay: 385ms;
+}
+.page > *:nth-child(9),
+.stats > *:nth-child(9),
+.detail-grid > *:nth-child(9),
+.grid-2 > *:nth-child(9),
+.rows > *:nth-child(9),
+.st-home > *:nth-child(9),
+.st-history > *:nth-child(9),
+.st-propias > *:nth-child(9),
+.pe-list > *:nth-child(9),
+.pe-routines > *:nth-child(9),
+.hs-list > *:nth-child(9),
+.ex-list > *:nth-child(9),
+.cfg > *:nth-child(9) {
+  animation-delay: 440ms;
+}
+.page > *:nth-child(10),
+.stats > *:nth-child(10),
+.detail-grid > *:nth-child(10),
+.grid-2 > *:nth-child(10),
+.rows > *:nth-child(10),
+.st-home > *:nth-child(10),
+.st-history > *:nth-child(10),
+.st-propias > *:nth-child(10),
+.pe-list > *:nth-child(10),
+.pe-routines > *:nth-child(10),
+.hs-list > *:nth-child(10),
+.ex-list > *:nth-child(10),
+.cfg > *:nth-child(10) {
+  animation-delay: 440ms;
+}
+.page > *:nth-child(11),
+.stats > *:nth-child(11),
+.detail-grid > *:nth-child(11),
+.grid-2 > *:nth-child(11),
+.rows > *:nth-child(11),
+.st-home > *:nth-child(11),
+.st-history > *:nth-child(11),
+.st-propias > *:nth-child(11),
+.pe-list > *:nth-child(11),
+.pe-routines > *:nth-child(11),
+.hs-list > *:nth-child(11),
+.ex-list > *:nth-child(11),
+.cfg > *:nth-child(11) {
+  animation-delay: 440ms;
+}
+.page > *:nth-child(12),
+.stats > *:nth-child(12),
+.detail-grid > *:nth-child(12),
+.grid-2 > *:nth-child(12),
+.rows > *:nth-child(12),
+.st-home > *:nth-child(12),
+.st-history > *:nth-child(12),
+.st-propias > *:nth-child(12),
+.pe-list > *:nth-child(12),
+.pe-routines > *:nth-child(12),
+.hs-list > *:nth-child(12),
+.ex-list > *:nth-child(12),
+.cfg > *:nth-child(12) {
+  animation-delay: 440ms;
+}
+
+/* Teclado y botones principales: respuesta inmediata al tocar */
+.key,
+.btn,
+.wk-cta,
+.pe-go,
+.pe-add,
+.chip,
+.icon-btn,
+.wk-round,
+.theme-toggle,
+.admin-nav-item,
+.row-btn,
+.st-progress-link,
+.pe-step > button,
+.wk-stepper > button {
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.2s,
+    filter 0.15s;
+}
+.key:active,
+.btn:active,
+.wk-cta:active,
+.pe-go:active,
+.pe-add:active,
+.chip:active,
+.icon-btn:active,
+.wk-round:active,
+.theme-toggle:active,
+.admin-nav-item:active,
+.row-btn:active,
+.st-progress-link:active,
+.pe-step > button:active,
+.wk-stepper > button:active {
+  transform: scale(0.96);
+}
+
+/* ——— Hover (solo con mouse) ——— */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled),
+  .pe-add:hover:not(:disabled),
+  .chip:hover {
+    transform: translateY(-1px);
+  }
+  .btn-y:hover:not(:disabled),
+  .wk-cta:not(.wk-complete):hover:not(:disabled),
+  .pe-go:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -8px var(--y);
+  }
+  .btn:active:not(:disabled),
+  .wk-cta:not(.wk-complete):active:not(:disabled),
+  .pe-go:active:not(:disabled) {
+    transform: scale(0.97);
+    box-shadow: none;
+  }
+  /* Los botones grandes "pegados abajo" conservan su borde del color del fondo: solo se levantan un poco. */
+  .wk-complete:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  /* Tarjetas e indicadores: un aro fino que aparece */
+  .card,
+  .stat,
+  .st-card {
+    transition:
+      box-shadow 0.25s,
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card:hover,
+  .st-card:hover {
+    box-shadow: 0 0 0 1px var(--s3);
+  }
+  .stat:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px var(--s3);
+  }
+
+  /* Accesos y filas que se pueden tocar: se corren un poco y la flecha avanza */
+  .st-progress-link:hover {
+    transform: translateX(1px);
+  }
+  .st-progress-link > svg:last-child {
+    transition:
+      transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 0.15s;
+  }
+  .st-progress-link:hover > svg:last-child {
+    transform: translateX(2px);
+    color: var(--tx);
+  }
+  .row-btn:hover {
+    transform: translateX(1px);
+  }
+  .pe-routines > li:hover,
+  .hs-item:hover {
+    box-shadow: 0 0 0 1px var(--s3);
+  }
+
+  /* Menú del panel: el icono se levanta */
+  .admin-nav-item svg {
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .admin-nav-item:hover svg {
+    transform: translateY(-1px);
+  }
+
+  /* Iconos de acción y botones redondos */
+  .icon-btn:hover,
+  .wk-round:hover,
+  .theme-toggle:hover {
+    transform: scale(1.03);
+  }
+  .theme-toggle:hover .theme-icon svg {
+    transform: rotate(8deg);
+  }
+  .theme-icon svg {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Teclas del teclado en pantalla */
+  .key-num:hover {
+    transform: translateY(-1px);
+  }
+  .key:active {
+    transform: scale(0.94);
+  }
+}

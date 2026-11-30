@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T07:08:28.666Z",
+  "title": "Design System: GymAccess",
+  "extensions": {
+    "colorMeta": {
+      "amarillo-marcador": {
+        "role": "primary",
+        "displayName": "Amarillo Marcador",
+        "canonical": "#ffc700",
+        "tonalRamp": [
+          "oklch(15% 0.033 88)",
+          "oklch(25% 0.065 88)",
+          "oklch(35% 0.098 88)",
+          "oklch(45% 0.131 88)",
+          "oklch(60% 0.180 88)",
+          "oklch(72% 0.141 88)",
+          "oklch(84% 0.101 88)",
+          "oklch(95% 0.065 88)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#0b0b0b",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(35% 0.000 0)",
+          "oklch(45% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(35% 0.000 0)",
+          "oklch(45% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "superficie-1": {
+        "role": "neutral",
+        "displayName": "Superficie 1",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(35% 0.000 0)",
+          "oklch(45% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "verde-al-dia": {
+        "role": "secondary",
+        "displayName": "Verde Al Día",
+        "canonical": "#2fd26b",
+        "tonalRamp": [
+          "oklch(15% 0.033 150)",
+          "oklch(25% 0.065 150)",
+          "oklch(35% 0.098 150)",
+          "oklch(45% 0.131 150)",
+          "oklch(60% 0.180 150)",
+          "oklch(72% 0.141 150)",
+          "oklch(84% 0.101 150)",
+          "oklch(95% 0.065 150)"
+        ]
+      },
+      "rojo-vencido": {
+        "role": "tertiary",
+        "displayName": "Rojo Vencido",
+        "canonical": "#e5261c",
+        "tonalRamp": [
+          "oklch(15% 0.036 29)",
+          "oklch(25% 0.073 29)",
+          "oklch(35% 0.109 29)",
+          "oklch(45% 0.145 29)",
+          "oklch(60% 0.200 29)",
+          "oklch(72% 0.156 29)",
+          "oklch(84% 0.113 29)",
+          "oklch(95% 0.073 29)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cifra",
+        "purpose": "Cifras protagonistas del tablero, números tabulares."
+      },
+      "headline": {
+        "displayName": "Título de página",
+        "purpose": "Un título por página."
+      },
+      "title": {
+        "displayName": "Título de tarjeta",
+        "purpose": "Discreto, en Texto 2."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Textos, filas y botones."
+      },
+      "label": {
+        "displayName": "Etiqueta",
+        "purpose": "Etiquetas de campos y metadatos."
+      }
+    },
+    "shadows": [
+      {
+        "name": "modal",
+        "value": "0 24px 60px rgba(0, 0, 0, 0.35)",
+        "purpose": "Diálogos."
+      },
+      {
+        "name": "flotante",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.3)",
+        "purpose": "Menús desplegables y toasts."
+      },
+      {
+        "name": "foco-interno",
+        "value": "inset 0 0 0 1.5px var(--tx3)",
+        "purpose": "Input con foco (no es elevación)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-aparicion",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Aparición escalonada (sube 12px, 0.5s) y hover con mouse."
+      },
+      {
+        "name": "estado",
+        "value": "0.15s",
+        "purpose": "Cambios de color y fondo en controles."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "celular-chico",
+        "value": "420px"
+      },
+      {
+        "name": "celular",
+        "value": "520px"
+      },
+      {
+        "name": "tablet",
+        "value": "760px"
+      },
+      {
+        "name": "escritorio",
+        "value": "1100px"
+      },
+      {
+        "name": "ancho",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de la pantalla.",
+      "html": "<button class=\"ds-btn-y\">Cobrar</button>",
+      "css": ".ds-btn-y{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--y,#ffc700);color:var(--ink,#0b0b0b); font:700 15px Barlow,system-ui,sans-serif;cursor:pointer;transition:filter .15s}.ds-btn-y:hover{filter:brightness(1.08)} .ds-btn-y:focus-visible{outline:2px solid var(--y,#ffc700);outline-offset:2px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acciones de apoyo.",
+      "html": "<button class=\"ds-btn-s\">Ver ficha</button>",
+      "css": ".ds-btn-s{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--s2,#1d1d1d);color:var(--tx,#f4f4f4); font:600 15px Barlow,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-btn-s:hover{background:var(--s3,#2a2a2a)} .ds-btn-s:focus-visible{outline:2px solid var(--y,#ffc700);outline-offset:2px}"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acciones terciarias, sin fondo.",
+      "html": "<button class=\"ds-btn-g\">Cancelar</button>",
+      "css": ".ds-btn-g{height:44px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:var(--tx2,#8c8c8c); font:600 15px Barlow,system-ui,sans-serif;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn-g:hover{background:var(--s2,#1d1d1d);color:var(--tx,#f4f4f4)}.ds-btn-g:focus-visible{outline:2px solid var(--y,#ffc700);outline-offset:2px}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Input con etiqueta arriba.",
+      "html": "<label class=\"ds-field\"><span>DNI</span><input class=\"ds-input\" placeholder=\"30.123.456\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:Barlow,system-ui,sans-serif} .ds-field>span{font-size:13px;font-weight:600;color:var(--tx2,#8c8c8c)} .ds-input{height:52px;border:0;outline:none;border-radius:14px;background:var(--s2,#1d1d1d);color:var(--tx,#f4f4f4);padding:0 16px;font:500 16px Barlow,system-ui,sans-serif} .ds-input::placeholder{color:var(--tx3,#5f5f5f)}.ds-input:focus{box-shadow:inset 0 0 0 1.5px var(--tx3,#5f5f5f)}"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtros en píldora.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip is-on\">Todos</button><button class=\"ds-chip\">Vencidos</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--tx2,#8c8c8c); font:600 15px Barlow,system-ui,sans-serif;cursor:pointer;transition:background-color .15s,color .15s} .ds-chip:hover{background:var(--s1,#141414);color:var(--tx,#f4f4f4)}.ds-chip.is-on{background:var(--s2,#1d1d1d);color:var(--tx,#f4f4f4)} .ds-chip:focus-visible{outline:2px solid var(--y,#ffc700);outline-offset:2px}"
+    },
+    {
+      "name": "Panel con cifra",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta del tablero: título chico, cifra grande.",
+      "html": "<div class=\"ds-card\"><h2>Alumnos activos</h2><div class=\"ds-num\">148</div><span class=\"ds-note\">12 vencen esta semana</span></div>",
+      "css": ".ds-card{background:var(--s1,#141414);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-family:Barlow,system-ui,sans-serif;color:var(--tx,#f4f4f4)} .ds-card h2{margin:0;font-size:15px;font-weight:600;color:var(--tx2,#8c8c8c)} .ds-num{font:700 40px/0.9 \"Barlow Condensed\",Barlow,sans-serif;font-variant-numeric:tabular-nums}.ds-note{font-size:12px;color:var(--tx3,#5f5f5f)}"
+    },
+    {
+      "name": "Item de navegación",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Barra lateral; el activo lleva el icono en amarillo.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 4-6 8-6s8 2 8 6\"/></svg>Alumnos</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 10h18\"/></svg>Cobros</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:4px;width:88px;align-items:center;font-family:Barlow,system-ui,sans-serif} .ds-nav-item{width:68px;padding:10px 0;border-radius:14px;color:var(--tx3,#5f5f5f);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:500;transition:background-color .15s,color .15s} .ds-nav-item:hover{color:var(--tx,#f4f4f4)}.ds-nav-item.is-active{background:var(--s1,#141414);color:var(--tx,#f4f4f4);font-weight:600} .ds-nav-item.is-active svg{color:var(--y,#ffc700)}.ds-nav-item:focus-visible{outline:2px solid var(--y,#ffc700);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Tablero de Pista",
+    "overview": "GymAccess se lee como el marcador de un estadio o un cronómetro de pista: fondo negro, números grandes que se entienden de un vistazo y el amarillo solo donde hay algo que mirar. Recepción lo usa con gente esperando en el mostrador, el entrenador entre una serie y otra, el alumno con el teléfono en una mano. Por eso la pantalla tiene que responder en un segundo: ¿está al día?, ¿cuánto entró hoy?, ¿qué me toca ahora?\n\nEs un SaaS bien diseñado, no una plantilla. La calidad está en la contención: pocas superficies, tipografía liviana, cifras en Barlow Condensed y nada de adorno. Los componentes son refinados y contenidos: el detalle vive en el espaciado, el peso tipográfico y el contraste entre superficies, no en sombras, bordes ni efectos.\n\nRechazos confirmados: la plantilla SaaS genérica (gradientes violeta, tarjetas con borde y sombra suave, ilustraciones 3D, emojis de adorno), la app fitness ruidosa (neón, fotos de gente transpirando, mayúsculas que gritan), el panel de admin viejo (tablas grises con bordes, look Bootstrap, iconos multicolor) y el glassmorphism (transparencias con blur y brillos).",
+    "keyCharacteristics": [
+      "Oscuro por defecto, tema claro completo como alternativa.",
+      "Un solo acento: Amarillo Marcador.",
+      "Jerarquía por capas de superficie, sin bordes ni divisores.",
+      "Cifras grandes y tabulares en Barlow Condensed.",
+      "Pensado para el dedo: controles de 44–52 px."
+    ],
+    "rules": [
+      {
+        "name": "The Solo Donde Informa Rule",
+        "body": "El amarillo marca lo que hay que mirar o tocar: la acción principal, la sección activa, el foco, la cifra clave. Nunca es fondo de secciones, borde decorativo ni adorno.",
+        "section": "colors"
+      },
+      {
+        "name": "The Estados Con Significado Rule",
+        "body": "Verde y rojo significan «al día» y «vencido/error». No se usan para decorar ni para categorías.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cifra Manda Rule",
+        "body": "Si una tarjeta tiene un número importante, ese número es lo más grande de la tarjeta y va en Barlow Condensed tabular; el título queda chico y gris.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sin Bordes Rule",
+        "body": "Nada de bordes ni divisores para separar secciones: se separan por contraste de superficie y espacio. Un contorno de 1 px solo aparece como estado (hover con mouse, selección).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar Amarillo Marcador (#ffc700) solo en la acción principal, la sección activa, el foco y la cifra clave.",
+      "**Do** separar secciones con superficies (Fondo → Superficie 1 → Superficie 2), nunca con líneas.",
+      "**Do** mostrar cifras en Barlow Condensed 700 con números tabulares.",
+      "**Do** diseñar cada pantalla en tema oscuro y claro, en celular (375 px) y escritorio.",
+      "**Do** mantener controles de 44 px o más e inputs de 16 px.",
+      "**Do** respetar «reducir movimiento»: la aparición escalonada (sube 12 px, 0.5 s, cubic-bezier(0.2, 0.7, 0.2, 1)) se apaga."
+    ],
+    "donts": [
+      "**Don't** usar gradientes violeta o azul, tarjetas con borde y sombra suave, ilustraciones 3D ni emojis de adorno (plantilla SaaS genérica).",
+      "**Don't** usar neón, fotos de gente entrenando como fondo ni textos en mayúsculas gritando (app fitness ruidosa).",
+      "**Don't** armar tablas grises con bordes, look Bootstrap ni iconos multicolor (panel de admin viejo).",
+      "**Don't** usar transparencias con blur, brillos ni reflejos (glassmorphism).",
+      "**Don't** poner texto blanco sobre amarillo, ni amarillo como fondo de una sección.",
+      "**Don't** usar verde o rojo para algo que no sea «al día» o «vencido/error»."
+    ]
+  }
+}

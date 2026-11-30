@@ -1,0 +1,795 @@
+/*
+ * Inicio rediseñado (Claude Design). Valores de las «Notas de implementación»:
+ * tarjeta de 160 px (listas de 520) con radio 20 y padding 18 20; título Barlow 600 15 Texto 2; cifras Barlow Condensed 700;
+ * filas de 64 (60 en celular) con 6 de separación; chips de 40; etiquetas de estado de 30; botones de 44 con radio 12.
+ * Las tarjetas son contenedores: lo que se ve adentro depende de lo que mide la tarjeta, no de la pantalla.
+ */
+
+/* Etiquetas de estado opacas (mezcla del color con Superficie 1): con transparencia el hover de la fila bajaba el contraste. */
+.wg {
+  --e-ok: color-mix(in srgb, var(--okTx) 14%, var(--s1));
+  --e-no: color-mix(in srgb, var(--noTx) 18%, var(--s1));
+}
+html[data-mode='light'] .wg {
+  --e-no: color-mix(in srgb, var(--noTx) 12%, var(--s1));
+}
+
+/* ——— Encabezado ——— */
+.wi-cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  min-width: 0;
+  flex: none;
+  color: var(--tx2);
+  font: 600 15px/1.3 var(--font);
+}
+.wi-cab.is-alto {
+  min-height: 40px;
+}
+.wi-cab > svg {
+  flex: none;
+}
+.wi-tit {
+  flex: 0 1 auto;
+  min-width: 3ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wi-tag {
+  flex: none;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--tx2);
+  font: 600 13px/24px var(--font);
+}
+.wi-fin {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.wi-flecha {
+  flex: none;
+  color: var(--tx2);
+  transition: transform 0.15s;
+}
+.wg:has(.wg-enlace):hover .wi-flecha {
+  transform: translateX(2px);
+}
+.wi-pico {
+  flex: none;
+  white-space: nowrap;
+  color: var(--tx);
+  font: 600 17px/1.2 var(--font);
+}
+.wi-leyenda {
+  display: flex;
+  gap: 16px;
+  white-space: nowrap;
+  font: 600 13px/1.3 var(--font);
+  color: var(--tx2);
+}
+.wi-sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border-radius: 4px;
+  vertical-align: -2px;
+}
+.wi-sw.is-ahora {
+  background: var(--yLinea);
+}
+.wi-sw.is-est {
+  background: repeating-linear-gradient(135deg, var(--s3) 0 1.5px, var(--s2) 1.5px 4px);
+}
+
+/* «Ver caja ›»: botón de texto de 44 de alto (el área táctil sobresale sin agrandar el encabezado). */
+.wi-ver {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  margin-block: -10px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--tx2);
+  font: 600 16px/1 var(--font);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.wi-ver:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.wi-ver:focus-visible,
+.wi-chip:focus-visible,
+.wi-btn:focus-visible,
+.wi-fila:focus-visible,
+.wi-enlace-texto:focus-visible,
+.dash-eye:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.wi-fila:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ——— Botones de acción (44, radio 12) ——— */
+.wi-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  min-width: 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--tx);
+  font: 600 15px/1 var(--font);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    filter 0.15s;
+}
+.wi-btn:hover {
+  background: var(--s3);
+}
+.wi-btn > svg {
+  flex: none;
+}
+/* El único botón amarillo de la pantalla. */
+.wi-btn.wi-btn-y {
+  background: var(--y);
+  color: var(--yOn);
+  font-weight: 700;
+}
+.wi-btn.wi-btn-y:hover {
+  filter: brightness(1.08);
+}
+.wi-btn.wi-btn-y:focus-visible {
+  outline-color: var(--foco);
+}
+
+/* ——— Acciones ——— */
+.wi-acciones {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  margin-block: -6px;
+}
+.wi-acc-fila {
+  display: flex;
+  gap: 8px;
+}
+.wi-acc-fila > .wi-btn {
+  flex: 1;
+  padding: 0 8px;
+  font-size: 14px;
+}
+.wi-corto {
+  display: none;
+}
+.wi-nota {
+  margin: 2px 0 0;
+  text-align: center;
+  color: var(--tx2);
+  font: 500 15px/1.3 var(--font);
+}
+@container wg (max-width: 303px) {
+  .wi-acc-ico {
+    display: none;
+  }
+}
+@container wg (max-width: 236px) {
+  .wi-largo {
+    display: none;
+  }
+  .wi-corto {
+    display: inline;
+  }
+}
+
+/* ——— Cifras ——— */
+.wi-num {
+  font: 700 64px/0.9 var(--cond);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--tx);
+  white-space: nowrap;
+}
+.wi-num.is-guion {
+  color: var(--tx2);
+}
+.wi-kpi {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+.wi-cifra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Cuotas vencidas: la cifra queda blanca y el punto rojo avisa; el color solo informa. */
+.wi-punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--no);
+  flex: none;
+}
+.wi-det {
+  color: var(--tx2);
+  font: 500 16px/1.3 var(--font);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wi-enlace-texto {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tx);
+  font: 600 16px/1.3 var(--font);
+  border-radius: 8px;
+}
+.wi-recau {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+.wi-num-recau {
+  font-size: clamp(32px, 14cqw, 56px);
+}
+/* Si la tarjeta mide menos de 520 (la cifra y el detalle ya no entran en un renglón), el detalle pasa debajo de la cifra. */
+@container wg (max-width: 519px) {
+  .wi-recau {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+/* ——— Asistencia ——— */
+.wi-grafico {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  --alto-barra: 48px;
+}
+.wi-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.wi-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.wi-bn {
+  height: 16px;
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+  font: 600 16px/1 var(--cond);
+  font-variant-numeric: tabular-nums;
+  color: var(--tx2);
+}
+.wi-bn.is-ahora {
+  color: var(--yTx);
+  font-weight: 700;
+}
+.wi-barra {
+  display: block;
+  width: 100%;
+  height: calc(var(--p, 0.1) * var(--alto-barra));
+  min-height: 8px;
+  border-radius: 4px;
+  background: var(--s3);
+}
+.wi-barra.is-actual {
+  background: var(--yLinea);
+}
+/* Las horas que faltan son estimadas: rayadas (la información está en la cifra de cada barra). */
+.wi-barra.is-futura {
+  background: repeating-linear-gradient(135deg, var(--s3) 0 1.5px, var(--s2) 1.5px 5px);
+}
+.wi-eje {
+  display: flex;
+  gap: 6px;
+  height: 16px;
+}
+.wi-eje > span {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  font: 600 13px/16px var(--font);
+  color: var(--tx2);
+}
+.wi-eje > span.is-ahora {
+  color: var(--tx);
+  font-weight: 700;
+}
+.wi-esq-eje {
+  height: 16px;
+  border-radius: 999px;
+}
+/* Esqueleto: barras sin cifras. */
+.wi-grafico .esq.wi-barra {
+  background: var(--s2);
+}
+/* Encabezado de una sola fila: primero se quita la leyenda, luego el chip del período; el título se encoge antes que partir el renglón. */
+.wi-cab-asis {
+  flex-wrap: nowrap;
+}
+.wi-cab-asis .wi-pico {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container wg (max-width: 579px) {
+  .wi-cab-asis .wi-leyenda {
+    display: none;
+  }
+}
+@container wg (max-width: 419px) {
+  .wi-cab-asis .wi-tag {
+    display: none;
+  }
+  .wi-cab-asis .wi-pico {
+    font-size: 15px;
+  }
+}
+@container wg (max-width: 259px) {
+  .wi-flecha {
+    display: none;
+  }
+  .wi-cab:not(.wi-cab-asis) {
+    flex-wrap: wrap;
+  }
+}
+
+/* ——— Avisos, vacíos y errores ——— */
+.wi-aviso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin-block: auto;
+}
+.wi-aviso-ico {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--tx2);
+}
+.wi-aviso-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--tx2);
+  font: 500 15px/1.3 var(--font);
+}
+.wi-aviso-txt > b {
+  color: var(--tx);
+  font: 600 20px/1.2 var(--font);
+}
+.wi-aviso-btn {
+  flex: none;
+}
+.wi-aviso.is-error {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--e-no);
+  color: var(--noTx);
+}
+.wi-aviso.is-error .wi-aviso-txt {
+  color: var(--tx);
+}
+.wi-aviso.is-error .wi-aviso-txt > b {
+  color: var(--noTx);
+  font-weight: 700;
+  font-size: 17px;
+}
+.wi-aviso.is-columna {
+  max-width: 440px;
+  align-items: flex-start;
+}
+.wi-error-fila {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wi-error-fila > b {
+  color: var(--noTx);
+  font: 700 18px/1.15 var(--font);
+  min-width: 0;
+}
+.wi-reintentar {
+  flex: none;
+}
+.wi-centro {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  text-align: center;
+}
+.wi-vacio-ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--tx2);
+}
+.wi-vacio-tit {
+  color: var(--tx);
+  font: 600 20px/1.2 var(--font);
+}
+.wi-vacio-tit.is-chico {
+  color: var(--tx2);
+  font-size: 17px;
+}
+.wi-vacio-txt {
+  max-width: 340px;
+  color: var(--tx2);
+  font: 500 16px/1.35 var(--font);
+}
+.wi-centro > .wi-btn {
+  margin-top: 4px;
+}
+
+/* ——— Chips de filtro (40, píldora) ——— */
+.wi-chips {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin-left: 6px;
+}
+.wi-chip {
+  position: relative;
+  z-index: 2;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--tx2);
+  font: 600 16px/1 var(--font);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+@container wg (min-width: 520px) and (max-width: 679px) {
+  .wg[data-tipo='movimientos'] .wi-chips {
+    gap: 0;
+    margin-left: 2px;
+  }
+  .wg[data-tipo='movimientos'] .wi-chip {
+    padding: 0 11px;
+    font-size: 15px;
+  }
+}
+.wi-chip:hover,
+.wi-chip.is-on {
+  background: var(--s2);
+  color: var(--tx);
+}
+
+/* ——— Filas (64; 60 en celular) ——— */
+.wi-lista {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  margin-inline: -12px;
+}
+.wi-fila {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: var(--tx);
+  transition: background-color 0.15s;
+}
+a.wi-fila:hover {
+  background: var(--s2);
+}
+.wi-hora {
+  flex: none;
+  width: 56px;
+  color: var(--tx2);
+  font: 600 22px/1 var(--cond);
+  font-variant-numeric: tabular-nums;
+}
+.wi-av {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--tx);
+  font: 700 15px/1 var(--font);
+}
+.wi-av.is-redondo {
+  border-radius: 50%;
+  color: var(--tx2);
+}
+.wi-fila-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.wi-fila-txt > b {
+  font: 600 17px/1.25 var(--font);
+  color: var(--tx);
+}
+.wi-fila-det {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--tx2);
+  font: 500 14px/1.3 var(--font);
+}
+.wi-monto {
+  flex: none;
+  min-width: 96px;
+  text-align: right;
+  color: var(--tx);
+  font: 700 22px/1 var(--cond);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wi-monto.is-salida {
+  color: var(--tx2);
+  font-weight: 600;
+}
+.wi-parcial,
+.wi-etq {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-family: var(--font);
+  white-space: nowrap;
+}
+.wi-parcial {
+  height: 24px;
+  padding: 0 10px;
+  background: linear-gradient(var(--ySoft), var(--ySoft)), var(--s1);
+  color: var(--yTx);
+  font-weight: 600;
+  font-size: 13px;
+}
+.wi-etq {
+  height: 30px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.wi-etq.is-ok {
+  background: var(--e-ok);
+  color: var(--okTx);
+}
+.wi-etq.is-warn {
+  background: linear-gradient(var(--ySoft), var(--ySoft)), var(--s1);
+  color: var(--yTx);
+}
+.wi-etq.is-no {
+  background: var(--e-no);
+  color: var(--noTx);
+}
+.wi-etq.is-neutro {
+  background: var(--s2);
+  color: var(--tx2);
+}
+/* Esqueletos de fila */
+.wi-fila.is-esq {
+  pointer-events: none;
+}
+.wi-esq-hora {
+  flex: none;
+  width: 56px;
+  height: 28px;
+  border-radius: 8px;
+}
+.wi-esq-av {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.wi-esq-l1 {
+  height: 18px;
+  border-radius: 6px;
+}
+.wi-esq-l2 {
+  height: 12px;
+  border-radius: 6px;
+}
+.wi-esq-monto {
+  flex: none;
+  width: 80px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 8px;
+}
+.wi-esq-cifra {
+  width: 56px;
+  height: 12px;
+}
+.wi-esq-det {
+  width: min(240px, 80%);
+  height: 22px;
+  border-radius: 999px;
+}
+
+/* ——— Pie de las listas ——— */
+.wi-pie {
+  flex: none;
+  margin: auto -8px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wi-pie .wi-ver {
+  margin-block: 0;
+  margin-left: -10px;
+}
+.wi-pie-resumen {
+  min-width: 0;
+  padding-right: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tx2);
+  font: 500 14px/1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ——— «En vivo» y estado de la conexión ——— */
+.wi-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: var(--tx2);
+  font: 600 14px/1.3 var(--font);
+}
+.wi-vivo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tx2);
+  flex: none;
+}
+.wi-vivo.is-vivo .wi-vivo-dot {
+  animation: wi-vivo 2.4s ease-in-out infinite;
+}
+/* Sin conexión es un error: rojo y sin pulso. */
+.wi-vivo.is-sin {
+  color: var(--noTx);
+}
+.wi-vivo.is-sin .wi-vivo-dot {
+  background: var(--no);
+  animation: none;
+}
+@keyframes wi-vivo {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ——— Celular y tarjetas angostas ——— */
+@container wg (max-width: 519px) {
+  .wi-av {
+    display: none;
+  }
+  .wi-fila {
+    gap: 12px;
+  }
+  .wg[data-tipo='ultimos'] .wi-fila-det {
+    display: none;
+  }
+  .wi-chips {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+  .wg[data-tipo='movimientos'] .wi-cab {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .wg[data-tipo='movimientos'] .wi-chips {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .wg[data-tipo='movimientos'] .wi-fin {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wi-flecha,
+  .wi-btn,
+  .wi-ver,
+  .wi-chip,
+  .wi-fila {
+    transition: none;
+  }
+  .wg:has(.wg-enlace):hover .wi-flecha {
+    transform: none;
+  }
+  .wi-vivo.is-vivo .wi-vivo-dot {
+    animation: none;
+  }
+}
+
+.wi-btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

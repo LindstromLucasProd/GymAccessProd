@@ -1,0 +1,208 @@
+/* ════════ Configuración → Marca ════════ */
+.mc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mc .field > label:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.mc-ayuda {
+  font-size: 13px;
+  color: var(--tx2);
+}
+.mc-error {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--noTx);
+}
+.mc-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mc-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Temas de color: un botón por tema, con su símbolo */
+.mc-temas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 8px;
+}
+.mc-tema {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  background: var(--s2);
+  color: var(--tx);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+.mc-tema:hover {
+  background: var(--s3);
+}
+.mc-tema:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.mc-tema.is-on {
+  background: var(--s3);
+  box-shadow: inset 0 0 0 1.5px var(--tx3);
+}
+.mc-tema img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.mc-tema span {
+  flex: 1;
+}
+
+/* WhatsApp */
+.mc-wa {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* Mensajes */
+.mc-texto {
+  height: auto;
+  min-height: 110px;
+  padding: 14px 16px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.mc-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mc-var {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--s2);
+  color: var(--tx);
+  font-size: 14px;
+  font-weight: 700;
+}
+.mc-var:hover:not(:disabled) {
+  background: var(--s3);
+}
+.mc-var:disabled {
+  color: var(--tx3);
+  cursor: default;
+}
+.mc-var:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+.mc-var--def {
+  background: transparent;
+  color: var(--tx2);
+}
+.mc-prev {
+  font-size: 14px;
+  color: var(--tx2);
+  line-height: 1.4;
+}
+.mc-prev b {
+  color: var(--tx);
+}
+
+/* Vista previa: las variables de color se aplican solo dentro de cada .mp (en línea), no en el resto de la pantalla. */
+.mp-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--tx);
+}
+.mp-tit {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--tx2);
+}
+.mp-login,
+.mp-puerta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--s1);
+}
+.mp img {
+  max-width: 100%;
+  object-fit: contain;
+}
+.mp-nombre {
+  font: 700 22px/1 var(--cond);
+  letter-spacing: 0.2px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.mp-nombre--chico {
+  font-size: 18px;
+}
+.mp-campo {
+  align-self: stretch;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 13px;
+}
+.mp-boton {
+  align-self: stretch;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.mp-punto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--y);
+  color: var(--yOn);
+}
+.mp-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--yTx);
+}
+@media (max-width: 560px) {
+  .mp-par,
+  .mc-wa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

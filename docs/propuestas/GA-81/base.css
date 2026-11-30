@@ -1,0 +1,586 @@
+/* GA-81 · Mockups. Tokens copiados de src/styles.css (DESIGN.md «El Tablero de Pista»). */
+:root {
+  --canvas: #000;
+  --bg: #0a0a0a;
+  --s1: #141414;
+  --s2: #1d1d1d;
+  --s3: #2a2a2a;
+  --tx: #f4f4f4;
+  --tx2: #8c8c8c;
+  --tx3: #858585;
+  --y: #ffc700;
+  --yTx: #ffc700;
+  --yOn: #0b0b0b;
+  --yLinea: #ffc700;
+  --ySoft: rgba(255, 199, 0, 0.14);
+  --ok: #2fd26b;
+  --okTx: #2fd26b;
+  --okSoft: rgba(47, 210, 107, 0.14);
+  --no: #e5261c;
+  --noTx: #ff5a4f;
+  --noSoft: rgba(229, 38, 28, 0.18);
+  --sup: oklch(0.72 0.14 295);
+  --supS: oklch(0.3 0.06 295);
+  --supTx: oklch(0.82 0.1 295);
+  --foco: var(--yLinea);
+  --r-lg: 20px;
+  --r: 14px;
+  --r-c: 12px;
+  --r-sm: 10px;
+  --font: 'Barlow', system-ui, sans-serif;
+  --cond: 'Barlow Condensed', 'Barlow', sans-serif;
+  --modal: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --flot: 0 12px 32px rgba(0, 0, 0, 0.3);
+  /* Discos: colores de competición. Excepción aprobada a «Estados con significado»: viven solo dentro del gráfico de la barra. */
+  --d25: #d3271d;
+  --d20: #1d5bd0;
+  --d15: #f0bf00;
+  --d10: #1c9446;
+  --d5: #e4e4e0;
+  --d2: #161616;
+  --d1: #b9bdc3;
+  --bar: #9da1a8;
+  color-scheme: dark;
+}
+html[data-mode='light'] {
+  --canvas: #d6d5d0;
+  --bg: #f6f6f3;
+  --s1: #ffffff;
+  --s2: #efeeea;
+  --s3: #e2e1dc;
+  --tx: #111111;
+  --tx2: #6b6b67;
+  --tx3: #6c6c68;
+  --yTx: #8a6500;
+  --yLinea: #8a6500;
+  --ySoft: rgba(255, 199, 0, 0.28);
+  --okTx: #13803d;
+  --noTx: #c21a11;
+  --okSoft: rgba(19, 128, 61, 0.12);
+  --supS: oklch(0.94 0.035 295);
+  --supTx: oklch(0.47 0.16 295);
+  --foco: #111111;
+  --modal: 0 24px 60px rgba(0, 0, 0, 0.16);
+  --flot: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --bar: #8b8f96;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--canvas);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--tx);
+  background: var(--canvas);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--y);
+  color: var(--yOn);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.num {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ——— Marco del teléfono ——— */
+.phone {
+  position: relative;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-x: hidden;
+}
+@media (min-width: 760px) {
+  body {
+    padding: 28px 0 28px;
+  }
+  .phone {
+    min-height: 844px;
+    border-radius: 36px;
+    box-shadow: var(--modal);
+    overflow: hidden;
+  }
+}
+
+/* ——— Barra del mockup (no es parte del diseño) ——— */
+.mock {
+  position: fixed;
+  z-index: 90;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  font-weight: 600;
+}
+.mock a,
+.mock button {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  color: #111;
+  text-decoration: none;
+  background: #ecebe6;
+}
+.mock .on {
+  background: #111;
+  color: #fff;
+}
+.mock-hide {
+  background: transparent !important;
+}
+.mock.min > :not(.mock-hide) {
+  display: none;
+}
+
+/* ——— Piezas comunes ——— */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--s1);
+  color: var(--tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.round:active {
+  background: var(--s2);
+}
+.pill {
+  height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--s1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.pill .num {
+  font-size: 19px;
+}
+.clock {
+  font-size: 26px;
+  line-height: 1;
+}
+.card {
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.note {
+  font-size: 12px;
+  color: var(--tx3);
+}
+.btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-c);
+  background: var(--s2);
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn:active {
+  background: var(--s3);
+}
+.btn.ghost {
+  background: none;
+  color: var(--tx2);
+}
+.btn.ghost:active {
+  background: var(--s2);
+  color: var(--tx);
+}
+.btn.primary {
+  background: var(--y);
+  color: var(--yOn);
+  font-weight: 700;
+}
+.cta {
+  height: 64px;
+  border-radius: 18px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  width: 100%;
+}
+.cta:active {
+  filter: brightness(0.94);
+}
+.chip {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--tx2);
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.chip.on {
+  background: var(--s2);
+  color: var(--tx);
+}
+.seg {
+  display: flex;
+  background: var(--s2);
+  border-radius: var(--r-c);
+  padding: 4px;
+  gap: 4px;
+}
+.seg button {
+  flex: 1;
+  height: 40px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tx2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.seg button.on {
+  background: var(--s1);
+  color: var(--tx);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+html[data-mode='light'] .seg button.on {
+  background: #fff;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--s2);
+  color: var(--tx2);
+}
+.tag.sup {
+  background: var(--supS);
+  color: var(--supTx);
+}
+.tag.y {
+  background: var(--ySoft);
+  color: var(--yTx);
+}
+.toggle {
+  width: 52px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--s3);
+  position: relative;
+  flex: none;
+  transition: background 0.15s;
+}
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.toggle[aria-checked='true'] {
+  background: var(--y);
+}
+.toggle[aria-checked='true']::after {
+  transform: translateX(20px);
+  background: var(--yOn);
+}
+
+/* ——— Número que se toca para escribir (NumEdit) ——— */
+.numedit {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  border-radius: 12px;
+  padding: 2px 8px;
+  min-width: 2.2ch;
+  text-align: center;
+  background: none;
+  border: 0;
+  color: var(--tx);
+  text-decoration: underline dotted var(--s3);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.numedit:active {
+  background: var(--s2);
+}
+input.numedit {
+  width: 4.2ch;
+  background: var(--s2);
+  outline: none;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px var(--tx3);
+}
+
+/* ——— Hoja que sube desde abajo y diálogo ——— */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade 0.18s ease-out;
+}
+html[data-mode='light'] .scrim {
+  background: rgba(20, 20, 18, 0.32);
+}
+.sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--modal);
+  animation: up 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.grip {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--s3);
+  margin: 0 auto 2px;
+}
+.sheet h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+@keyframes up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  background: var(--tx);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  box-shadow: var(--flot);
+  animation: fade 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ——— Barra con discos ——— */
+.barbell {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.plates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.plate-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 6px;
+  border-radius: 999px;
+  background: var(--s2);
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.plate-chip i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: block;
+}
+
+/* ——— Índice de mockups ——— */
+.hub h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.hub p {
+  color: var(--tx2);
+}
+.hub a.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+.hub a.item b {
+  display: block;
+  font-size: 17px;
+}
+.hub a.item span {
+  color: var(--tx2);
+  font-size: 14px;
+}
+.hub a.item:active {
+  background: var(--s2);
+}
+/* Lugar para la barra del mockup abajo. */
+.phone,
+.rest-full {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* ——— Ordenar arrastrando ——— */
+.lista-ex {
+  position: relative;
+}
+.ordenando {
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Mientras se arrastra, cada tarjeta muestra solo su cabecera: la lista entra en pantalla y el destino se ve. */
+.ordenando .ex-item > :not(section),
+.ordenando .ex-item section > :not(.cab) {
+  display: none !important;
+}
+.ordenando .ex-item section {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+.orden-hueco {
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1.5px var(--s3);
+  background: color-mix(in srgb, var(--s1) 40%, transparent);
+}
+.ex-item.arrastrando section {
+  box-shadow:
+    var(--modal),
+    inset 0 0 0 1.5px var(--yLinea) !important;
+  transform: scale(1.015);
+  cursor: grabbing;
+}

@@ -1,0 +1,11 @@
+.agents
+.aider-desk
+.impeccable
+.claude
+branding
+public
+dist
+dev-dist
+pnpm-lock.yaml
+supabase/*.sql
+docs/*.xlsx

@@ -1,0 +1,799 @@
+/* App del alumno — rutinas propias (lista y editor) y Configuración. */
+
+/* Inicio: los dos accesos (Mis rutinas / Mi historial) juntos */
+.st-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 1000px) {
+  .st-home > .st-links {
+    grid-area: link;
+    align-self: start;
+  }
+}
+
+.st-propias {
+  padding-bottom: max(32px, calc(var(--sab) + 16px));
+}
+.pe-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx2);
+  background: var(--s1);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.pe-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--tx3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.pe-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--noSoft);
+  color: var(--noTx);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pe-error.is-ok {
+  background: var(--okSoft);
+  color: var(--okTx);
+}
+
+/* ——— Lista de mis rutinas ——— */
+.pe-routines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pe-routines > li {
+  gap: 12px;
+  padding: 16px 16px 16px 20px;
+}
+.pe-r-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Por qué «Empezar» está apagado: escrito, porque en táctil no hay title. */
+.pe-motivo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+/* Rutina por días: elegir cuál entrenar. */
+.pe-dias {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pe-dias > span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.pe-dia {
+  min-height: 48px;
+  border-radius: var(--r);
+  background: var(--s2);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+.pe-dia > span {
+  flex: 1;
+  min-width: 0;
+}
+.pe-dia > svg {
+  color: var(--yTx);
+  flex: none;
+}
+.pe-dia:hover {
+  background: var(--s3);
+}
+.pe-dia:disabled {
+  color: var(--tx3);
+}
+.pe-r-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--tx);
+}
+.pe-r-main b {
+  font-size: 17px;
+  font-weight: 700;
+}
+.pe-r-main > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+.pe-r-main .num {
+  color: var(--tx2);
+  font-weight: 700;
+}
+.pe-go {
+  flex: none;
+  height: 46px;
+  padding: 0 16px 0 14px;
+  border-radius: 23px;
+  background: var(--y);
+  color: var(--yOn);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.pe-go:disabled {
+  background: var(--s2);
+  color: var(--tx3);
+}
+.pe-add {
+  height: 52px;
+  border-radius: var(--r);
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.pe-add:hover:not(:disabled) {
+  background: var(--s2);
+}
+.pe-add:disabled {
+  color: var(--tx3);
+}
+
+/* ——— Editor ——— */
+.pe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pe-ex {
+  gap: 14px;
+}
+.pe-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pe-n {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--s2);
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+.pe-name {
+  flex: 1;
+  min-width: 0;
+  background: var(--s2);
+}
+.pe-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pe-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  background: var(--s2);
+  border-radius: var(--r);
+  padding: 4px;
+  min-width: 0;
+}
+.pe-step > button {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--s3);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pe-step > button:active {
+  background: var(--y);
+  color: var(--yOn);
+}
+.pe-step > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.pe-step .num {
+  font-size: 20px;
+  font-weight: 700;
+}
+.pe-step > div > span:last-child {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pe-link {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--s2);
+  color: var(--tx2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pe-link small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+.pe-link:hover {
+  background: var(--s3);
+  color: var(--tx);
+}
+.pe-sets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pe-sets > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.pe-sets > li > .num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx2);
+  min-width: 46px;
+}
+.pe-sets .pe-step > button {
+  width: 34px;
+  height: 40px;
+}
+.pe-sets .pe-step .num {
+  font-size: 18px;
+}
+.pe-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  border-top: 1px solid var(--s2);
+  padding-top: 8px;
+  margin-top: -2px;
+}
+.pe-tools button {
+  width: 44px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pe-tools button:hover:not(:disabled) {
+  background: var(--s2);
+  color: var(--tx);
+}
+.pe-tools button:disabled {
+  opacity: 0.3;
+}
+.pe-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pe-del {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--noTx);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ——— Configuración ——— */
+.aj-card {
+  gap: 18px;
+}
+.aj-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.aj-row .pe-step {
+  flex: none;
+  width: 168px;
+}
+.aj-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.aj-text b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.aj-text span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx3);
+}
+.aj-switch {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tx3);
+}
+.aj-switch > span.is-on {
+  color: var(--tx);
+}
+.aj-track {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--s3);
+  transition: background-color 0.15s;
+}
+.aj-track > span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tx);
+  transition: transform 0.15s;
+}
+.aj-track.is-lb {
+  background: var(--y);
+}
+.aj-track.is-lb > span {
+  transform: translateX(24px);
+  background: var(--yOn);
+}
+.aj-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.aj-fields .input {
+  padding: 0 12px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.aj-ftin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.aj-ftin .input {
+  padding: 0 4px;
+}
+.aj-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.aj-seg button {
+  height: 48px;
+  border-radius: var(--r);
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 15px;
+  font-weight: 600;
+}
+.aj-seg button.is-on {
+  background: var(--y);
+  color: var(--yOn);
+  font-weight: 700;
+}
+@media (max-width: 380px) {
+  .aj-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .aj-row .pe-step {
+    width: 100%;
+  }
+  .aj-switch {
+    align-self: flex-start;
+  }
+}
+
+/* ——— Entrenamiento: peso y repeticiones que se pueden tipear ——— */
+.wk-stepper .wk-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tx);
+  text-align: center;
+}
+/* Solo para lector de pantalla. */
+.st-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ——— Áreas táctiles de al menos 44 px ——— */
+.as-chip,
+.as-chips-row .as-chip {
+  min-height: 44px;
+}
+/* El switch se ve igual: solo se agranda la zona que responde al toque. */
+.aj-track::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.aj-row .pe-step button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.aj-quitar {
+  min-height: 44px;
+  margin-top: 4px;
+}
+.aj-fields .field > span:first-child {
+  white-space: nowrap;
+}
+/* En libras la altura lleva dos campos: necesita más ancho. */
+.aj-fields.is-lb {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
+}
+
+/* ——— PC ——— */
+@media (min-width: 1000px) {
+  .st-propias {
+    max-width: 860px;
+    padding: 40px 48px;
+  }
+  .st-propias .hs-title {
+    font-size: 30px;
+  }
+  .st-propias > .wk-cta,
+  .pe-actions > .wk-cta {
+    align-self: flex-start;
+    min-width: 280px;
+  }
+  .pe-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pe-list {
+    gap: 16px;
+  }
+  .pe-routines > li {
+    padding: 20px 20px 20px 24px;
+  }
+}
+
+/* Inicio sin rutina asignada: mensaje + acceso a crear la propia */
+.st-empty-title {
+  color: var(--tx);
+  font-size: 18px;
+  font-weight: 700;
+}
+.st-empty > span {
+  font-size: 14px;
+}
+.st-card .st-empty-cta {
+  position: static;
+  box-shadow: none;
+  align-self: stretch;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+@media (min-width: 1000px) {
+  .st-home .st-routine.st-empty .st-empty-cta {
+    align-self: center;
+    min-width: 280px;
+  }
+}
+
+/* Inicio del alumno: actividad en el gimnasio (solo la cantidad de personas) */
+.st-progress-link.st-activity {
+  cursor: default;
+}
+.st-progress-link.st-activity:hover {
+  background: var(--s1);
+}
+.st-activity-num {
+  flex: none;
+  font-size: 40px !important;
+  line-height: 1;
+}
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--okTx);
+  vertical-align: 1px;
+  animation: live-pulse 2s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
+
+/* Asistente virtual (chat del alumno) */
+/* Alto fijo de pantalla: se desliza la charla y el campo de texto queda siempre a la vista. */
+.st.as-page {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+/* Con un entrenamiento en curso, deja el lugar de la barra fija. */
+.st.as-page:has(~ .wk-bar-space) {
+  height: calc(100dvh - 76px);
+}
+.as-chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.as-hello {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--tx2);
+  padding: 24px 12px;
+}
+.as-hello > svg {
+  color: var(--yTx);
+}
+.as-hello b {
+  font-size: 22px;
+  color: var(--tx);
+}
+.as-msg {
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: rise 0.25s ease backwards;
+}
+.as-user {
+  align-self: flex-end;
+  background: var(--y);
+  color: var(--yOn);
+  border-bottom-right-radius: 6px;
+  font-weight: 500;
+}
+.as-assistant {
+  align-self: flex-start;
+  background: var(--s1);
+  color: var(--tx);
+  border-bottom-left-radius: 6px;
+}
+.as-typing {
+  display: flex;
+  gap: 5px;
+  padding: 15px 16px;
+}
+.as-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tx3);
+  animation: as-dot 1.1s ease-in-out infinite;
+}
+.as-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.as-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes as-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.as-aviso {
+  background: var(--noSoft);
+  color: var(--noTx);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.as-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.as-chip {
+  background: var(--s1);
+  color: var(--tx);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+.as-chip:hover {
+  background: var(--s2);
+}
+.as-chip:disabled {
+  opacity: 0.5;
+}
+/* Con la charla empezada, las preguntas rápidas pasan a una sola fila que se desliza. */
+.as-chips-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+.as-chips-row::-webkit-scrollbar {
+  display: none;
+}
+.as-chips-row .as-chip {
+  flex: none;
+  white-space: nowrap;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+.as-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--s1);
+  border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+}
+.as-bar input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--tx);
+  font-size: 16px;
+  height: 44px;
+}
+.as-send {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.as-send:disabled {
+  opacity: 0.35;
+}
+.as-nota {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--tx3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-typing i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Celular apaisado: menos aire para que entren la charla y el campo. */
+@media (max-height: 500px) {
+  .st.as-page {
+    padding-top: max(8px, var(--sat));
+    padding-bottom: max(8px, var(--sab));
+    gap: 8px;
+  }
+  .as-page .as-hello {
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .as-page .as-hello > svg {
+    display: none;
+  }
+  .as-page .as-chips {
+    flex: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .as-page .as-chip {
+    flex: none;
+    white-space: nowrap;
+  }
+}

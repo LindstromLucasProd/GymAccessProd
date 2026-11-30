@@ -1,0 +1,147 @@
+/* Hoja de PINs para imprimir. En pantalla no se ve; al imprimir solo se ve ella, siempre en tema claro y A4. */
+.cred-print {
+  display: none;
+}
+.cred-imprimir {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cred-imprimir__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cred-imprimir__aviso {
+  margin: 0;
+  color: var(--tx2);
+  font-size: 14px;
+  max-width: 70ch;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body.cred-imprimiendo {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body.cred-imprimiendo #root {
+    display: none !important;
+  }
+  body.cred-imprimiendo .cred-print {
+    display: block;
+    color: #000;
+    background: #fff;
+    font-family: var(--font);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cred-print__qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Lista A4 */
+  .cred-print__cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8mm;
+    margin-bottom: 6mm;
+  }
+  .cred-print__cab h1 {
+    font-size: 20pt;
+    margin: 0 0 2mm;
+  }
+  .cred-print__cab p {
+    margin: 0;
+    font-size: 10pt;
+  }
+  .cred-print--lista .cred-print__qr {
+    width: 24mm;
+    height: 24mm;
+    flex: none;
+  }
+  .cred-print--lista table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+  .cred-print--lista th {
+    text-align: left;
+    font-size: 9pt;
+    padding: 1.5mm 2mm;
+    border-bottom: 0.4mm solid #000;
+  }
+  .cred-print--lista td {
+    padding: 2mm;
+    border-bottom: 0.2mm solid #bbb;
+  }
+  .cred-print--lista tr {
+    break-inside: avoid;
+  }
+  .cred-print--lista .cred-print__pin {
+    font-family: var(--cond);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  /* Tarjetas: 85,6 × 54 mm, 2 por fila, 5 filas por hoja. */
+  .cred-print__tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, 85.6mm);
+    grid-auto-rows: 54mm;
+    justify-content: start;
+  }
+  .cred-print__tarjeta {
+    box-sizing: border-box;
+    width: 85.6mm;
+    height: 54mm;
+    padding: 4mm;
+    display: flex;
+    gap: 3mm;
+    overflow: hidden;
+    break-inside: avoid;
+    outline: 0.2mm dashed #999;
+  }
+  .cred-print__datos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cred-print__datos h2 {
+    font-size: 11pt;
+    margin: 0;
+  }
+  .cred-print__datos p {
+    margin: 0;
+    font-size: 9pt;
+  }
+  .cred-print__quien {
+    font-weight: 700;
+  }
+  .cred-print__tarjeta .cred-print__pin {
+    font-family: var(--cond);
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .cred-print__tarjeta .cred-print__nota {
+    font-size: 7pt;
+  }
+  .cred-print__tarjeta .cred-print__qr {
+    width: 22mm;
+    height: 22mm;
+    align-self: flex-end;
+    flex: none;
+  }
+}

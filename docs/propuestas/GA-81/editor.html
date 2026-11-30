@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Editor de series</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      .grip {
+        width: 32px;
+        height: 40px;
+        border-radius: 10px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--tx3);
+        touch-action: none;
+        cursor: grab;
+        margin-left: -8px;
+      }
+      .ex-item.arrastrando .ex-card {
+        box-shadow:
+          var(--flot),
+          inset 0 0 0 1.5px var(--yLinea);
+      }
+      .ordenando {
+        user-select: none;
+      }
+      .ed-title {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .ex-card {
+        background: var(--s1);
+        border-radius: var(--r-lg);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .ex-card h2 {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .modos {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        background: var(--s2);
+        border-radius: var(--r-c);
+        padding: 4px;
+      }
+      .modos button {
+        height: 58px;
+        border-radius: 9px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: var(--tx2);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.1;
+        text-align: center;
+      }
+      .modos button.on {
+        background: var(--s1);
+        color: var(--tx);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      }
+      html[data-mode='light'] .modos button.on {
+        background: #fff;
+      }
+      .series {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .srow-head,
+      .srow {
+        display: grid;
+        grid-template-columns: 26px 1fr 1fr 64px 36px;
+        gap: 6px;
+        align-items: center;
+      }
+      .srow-head span {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--tx3);
+      }
+      .srow > .n {
+        font-size: 18px;
+        color: var(--tx3);
+        text-align: center;
+      }
+      .val {
+        height: 48px;
+        border-radius: 12px;
+        background: var(--s2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+      }
+      .val .numedit {
+        font-size: 26px;
+        text-decoration-color: var(--s3);
+      }
+      html[data-mode='light'] .val .numedit {
+        text-decoration-color: #cfcec8;
+      }
+      .val small {
+        font-size: 13px;
+        color: var(--tx2);
+        font-weight: 600;
+      }
+      .val.muted {
+        color: var(--tx3);
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.15;
+        padding: 0 6px;
+      }
+      .fallo {
+        height: 48px;
+        border-radius: 12px;
+        background: var(--s2);
+        color: var(--tx2);
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+      }
+      .fallo[aria-pressed='true'] {
+        background: var(--ySoft);
+        color: var(--yTx);
+      }
+      .del {
+        height: 48px;
+        border-radius: 12px;
+        color: var(--tx3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .preview {
+        background: var(--s2);
+        border-radius: var(--r);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .preview .vals {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .preview .vals span {
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .preview .vals small {
+        font-size: 12px;
+        color: var(--tx3);
+        font-weight: 600;
+        margin-left: 2px;
+      }
+      .union {
+        align-self: center;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--tx2);
+        margin: -4px 0;
+      }
+      .union[aria-pressed='true'] {
+        background: var(--supS);
+        color: var(--supTx);
+      }
+      .linea {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+      }
+      .linea .numedit {
+        font-size: 24px;
+      }
+      .linea .pmb {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--s2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--tx2);
+      }
+      .ex-card input.text {
+        height: 48px;
+        width: 100%;
+        border: 0;
+        border-radius: var(--r);
+        background: var(--s2);
+        padding: 0 14px;
+        font-size: 16px;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone" id="app"></main>
+    <script type="module">
+      import {
+        ic,
+        fmt,
+        esc,
+        nb,
+        numEdit,
+        toast,
+        mockBar,
+        MODOS,
+        MAXIMOS,
+        redondear,
+        reloj,
+        nombreBarra,
+        ordenable,
+        mover,
+      } from './core.js';
+
+      /** Editor de series compartido: lo usan el asistente de un día, la rutina propia y (si se aprueba) el plan por días. */
+      const exs = [
+        {
+          name: 'Press de banca con barra',
+          carga: 'barra',
+          barra: 20,
+          presc: 'pct',
+          max: 'banca',
+          rest: 180,
+          nota: 'Pausa de 1 s en el pecho en las de 1 y 2 reps.',
+          series: [
+            { r: 5, p: 50 },
+            { r: 5, p: 55 },
+            { r: 4, p: 65 },
+            { r: 3, p: 75 },
+            { r: 2, p: 80 },
+            { r: 1, p: 85 },
+            { r: 0, p: 70, f: true },
+          ],
+        },
+        {
+          name: 'Press inclinado con mancuernas',
+          carga: 'par',
+          presc: 'aa',
+          rest: 0,
+          superset: true,
+          series: [{ r: 10 }, { r: 10 }, { r: 10 }],
+        },
+        { name: 'Remo a un brazo', carga: 'una', presc: 'aa', rest: 90, series: [{ r: 12 }, { r: 12 }, { r: 12 }] },
+        {
+          name: 'Dominadas',
+          carga: 'corporal',
+          presc: 'kg',
+          max: 'dominadas',
+          rest: 120,
+          series: [
+            { r: 6, k: 10 },
+            { r: 6, k: 10 },
+            { r: 0, k: 0, f: true },
+          ],
+        },
+      ];
+      const app = document.getElementById('app');
+      const PRESC = [
+        ['kg', 'Kg fijos'],
+        ['pct', '% del máximo'],
+        ['aa', 'Autoajuste'],
+      ];
+      const LEV = {
+        banca: 'Press de banca',
+        sentadilla: 'Sentadilla',
+        peso_muerto: 'Peso muerto',
+        press_militar: 'Press militar',
+        dominadas: 'Dominadas',
+      };
+
+      function card(e, i) {
+        const enlazado = i > 0 && exs[i - 1].superset;
+        const ultimoDeBloque = !e.superset;
+        const head = `<div class="srow-head"><span>#</span><span>Reps</span><span>${e.presc === 'pct' ? '% máx.' : e.presc === 'aa' ? 'Peso' : e.carga === 'corporal' ? 'Lastre' : e.carga === 'par' ? 'Kg c/u' : 'Kg'}</span><span></span><span></span></div>`;
+        const rows = e.series
+          .map((s, k) => {
+            const reps = s.f
+              ? `<div class="val muted">al fallo</div>`
+              : `<div class="val">${nb(`r:${i}:${k}`, s.r, 26, `Reps de la serie ${k + 1}`, true)}</div>`;
+            const val =
+              e.presc === 'pct'
+                ? `<div class="val">${nb(`p:${i}:${k}`, s.p, 26, `Porcentaje de la serie ${k + 1}`, true)}<small>%</small></div>`
+                : e.presc === 'aa'
+                  ? `<div class="val muted">lo de la<br>última vez</div>`
+                  : `<div class="val">${nb(`k:${i}:${k}`, s.k, 26, `Kilos de la serie ${k + 1}`)}<small>kg</small></div>`;
+            return `<div class="srow"><span class="num n">${k + 1}</span>${reps}${val}
+              <button class="fallo" aria-pressed="${!!s.f}" data-fallo="${i}:${k}">${ic('fire', 16)}Fallo</button>
+              <button class="del" data-del="${i}:${k}" aria-label="Quitar la serie ${k + 1}" ${e.series.length === 1 ? 'disabled' : ''}>${ic('trash', 18)}</button></div>`;
+          })
+          .join('');
+        const m = MAXIMOS[e.max ?? 'banca'];
+        const preview =
+          e.presc === 'pct'
+            ? `<div class="preview"><span class="label">% del máximo de cada alumno</span><span class="note">Cada alumno ve los kg calculados con su propio máximo, redondeados a los discos del gimnasio. Si no lo cargó, se le pide al empezar.</span></div>`
+            : e.presc === 'aa'
+              ? `<div class="preview"><span class="label">Autoajuste (AA)</span><span class="note">Cada alumno arranca con el peso que usó la última vez en esta serie. La primera vez arranca en 0 y lo ajusta.</span></div>`
+              : '';
+        const union =
+          i > 0
+            ? `<button class="union" aria-pressed="${enlazado}" data-union="${i - 1}">${ic('link', 18)}${enlazado ? 'En superserie con el anterior' : 'Unir con el anterior (superserie)'}</button>`
+            : '';
+        const cab = `<div class="row cab" style="gap:6px"><button class="grip" data-grip="${i}" aria-label="Mover ${esc(e.name)}: arrastrá, o usá ↑ y ↓">${ic('grip', 20)}</button><span class="num" style="font-size:22px;color:var(--tx3)">${i + 1}</span><h2 class="grow">${esc(e.name)}</h2><button class="round" style="width:40px;height:40px;background:var(--s2)" data-col="${i}" aria-expanded="${!e.col}" aria-label="${e.col ? 'Expandir' : 'Colapsar'}">${ic(e.col ? 'chevD' : 'chevU', 18)}</button></div>`;
+        if (e.col)
+          return `<div class="ex-item" data-item="${i}">${union}<section class="ex-card" style="gap:6px;padding:12px 14px" aria-label="${esc(e.name)}">${cab}<span class="note" style="padding-left:34px;font-size:13px">${MODOS[e.carga].label} · ${e.presc === 'pct' ? '% del máximo' : e.presc === 'aa' ? 'Autoajuste' : 'Kg fijos'} · ${e.series.length} series · ${e.series.map((x) => (x.f ? 'fallo' : x.r) + (e.presc === 'pct' ? '@' + x.p + '%' : '')).join(' ')}</span></section></div>`;
+        return `<div class="ex-item" data-item="${i}">${union}
+        <section class="ex-card" aria-label="${esc(e.name)}">
+          ${cab}
+          <div><span class="label">Cómo se carga</span>
+            <div class="modos" role="radiogroup" aria-label="Cómo se carga" style="margin-top:6px">${Object.entries(MODOS)
+              .map(
+                ([k, v]) =>
+                  `<button role="radio" aria-checked="${e.carga === k}" class="${e.carga === k ? 'on' : ''}" data-modo="${i}:${k}">${ic(k, 22)}<span>${v.label}</span></button>`,
+              )
+              .join('')}</div>
+            ${e.carga === 'barra' ? `<div class="row" style="gap:4px;margin-top:8px"><span class="note" style="margin-right:4px">Barra</span>${[0, 15, 20, 25].map((b) => `<button class="chip ${e.barra === b ? 'on' : ''}" style="height:34px" data-barra="${i}:${b}">${nombreBarra(b)}</button>`).join('')}</div>` : ''}
+            ${e.carga === 'par' ? `<p class="note" style="margin-top:8px">El alumno anota el peso de una mancuerna. El volumen cuenta las dos.</p>` : e.carga === 'una' ? `<p class="note" style="margin-top:8px">Se hace con una mancuerna, por brazo.</p>` : e.carga === 'corporal' ? `<p class="note" style="margin-top:8px">Se anota solo el lastre (0 si no usa).</p>` : ''}
+          </div>
+          <div><span class="label">Peso de cada serie</span>
+            <div class="seg" role="radiogroup" aria-label="Peso de cada serie" style="margin-top:6px">${PRESC.map(([k, l]) => `<button role="radio" aria-checked="${e.presc === k}" class="${e.presc === k ? 'on' : ''}" data-presc="${i}:${k}">${l}</button>`).join('')}</div>
+
+          </div>
+          <div class="series">${head}${rows}</div>
+          <button class="btn" data-add="${i}">${ic('plus', 20)}Agregar serie${e.presc === 'pct' ? ' (+5 %)' : ''}</button>
+          ${preview}
+          ${
+            ultimoDeBloque
+              ? `<div class="linea"><span class="label grow">${enlazado ? 'Descanso al terminar la vuelta' : 'Descanso entre series'}</span><button class="pmb" data-rest="${i}:-15" aria-label="Menos descanso">${ic('minus', 18)}</button><span class="num" style="font-size:24px;min-width:56px;text-align:center">${e.rest ? reloj(e.rest * 1000) : 'Sin'}</span><button class="pmb" data-rest="${i}:15" aria-label="Más descanso">${ic('plus', 18)}</button></div>`
+              : `<p class="note">Sin descanso: sigue el próximo ejercicio de la superserie.</p>`
+          }
+          <input class="text" placeholder="Nota para el alumno (opcional)" value="${esc(e.nota ?? '')}" aria-label="Nota para el alumno" data-nota="${i}" maxlength="300" />
+        </section></div>`;
+      }
+
+      function render() {
+        app.innerHTML = `
+          <div class="row"><a class="round" href="index.html" aria-label="Volver">${ic('back')}</a><span class="grow"></span><span class="tag">Borrador</span></div>
+          <div class="row"><h1 class="ed-title grow">Pecho y espalda</h1><button class="btn ghost" style="height:40px;padding:0 10px" data-todas="${exs.every((e) => e.col) ? 'abrir' : 'cerrar'}">${exs.every((e) => e.col) ? 'Expandir' : 'Colapsar'} todo</button></div>
+          <div class="lista-ex" style="display:flex;flex-direction:column;gap:14px">${exs.map(card).join('')}</div>
+          <button class="cta" data-guardar><span>Guardar rutina</span>${ic('check', 26)}</button>`;
+      }
+      app.addEventListener('click', (ev) => {
+        const b = ev.target.closest('button');
+        if (!b || b.classList.contains('numedit')) return;
+        const [i, k] = (Object.values(b.dataset)[0] ?? '').split(':');
+        const e = exs[Number(i)];
+        const d = b.dataset;
+        if (d.todas) exs.forEach((x) => (x.col = d.todas === 'cerrar'));
+        if (d.col) e.col = !e.col;
+        if (d.grip) return;
+        if (d.modo) e.carga = k;
+        if (d.barra) e.barra = Number(k);
+        if (d.presc) {
+          e.presc = k;
+          e.series = e.series.map((s) => ({ r: s.r, f: s.f, p: s.p ?? 70, k: s.k ?? 20 }));
+          if (k === 'pct') e.max ??= 'banca';
+        }
+        if (d.fallo) (e.series[k].f = !e.series[k].f), (e.series[k].r ||= 8);
+        if (d.del) e.series.splice(Number(k), 1);
+        if (d.add) {
+          const u = e.series.at(-1);
+          e.series.push({ ...u, f: false, r: u.r || 5, p: u.p ? Math.min(100, u.p + 5) : u.p });
+        }
+        if (d.union) exs[Number(d.union)].superset = !exs[Number(d.union)].superset;
+        if (d.rest) e.rest = Math.max(0, Math.min(600, e.rest + Number(k)));
+        if (d.lev) {
+          const keys = Object.keys(LEV);
+          e.max = keys[(keys.indexOf(e.max) + 1) % keys.length];
+        }
+        if ('guardar' in d) return toast('Rutina guardada (mockup)');
+        render();
+      });
+      app.addEventListener('input', (ev) => {
+        const t = ev.target;
+        if (t.dataset.nota) exs[Number(t.dataset.nota)].nota = t.value;
+      });
+      numEdit(app, (key, n) => {
+        const [t, i, k] = key.split(':');
+        const s = exs[Number(i)].series[Number(k)];
+        if (t === 'r') s.r = Math.min(60, Math.max(1, Math.round(n)));
+        if (t === 'p') s.p = Math.min(100, Math.max(30, Math.round(n)));
+        if (t === 'k') s.k = Math.min(500, n);
+        render();
+      });
+      ordenable(app, '.ex-item', '[data-grip]', (desde, hasta, teclado) => {
+        mover(exs, desde, hasta);
+        render();
+        if (teclado) app.querySelector(`[data-grip="${hasta}"]`)?.focus();
+      });
+      mockBar();
+      render();
+    </script>
+  </body>
+</html>

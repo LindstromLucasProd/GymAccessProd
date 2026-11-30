@@ -1,0 +1,224 @@
+/* Inicio del administrador: cabecera (buscador, fecha, usuario). Las tarjetas son los widgets (widgets/widgets.css). */
+.dash {
+  padding: clamp(16px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.dash-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.dash-search {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  color: var(--tx2);
+}
+.dash-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--tx);
+}
+.dash-kbd {
+  font: 700 13px var(--font);
+  color: var(--tx2);
+  background: var(--s2);
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+.dash-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+.dash-date b {
+  font-size: 16px;
+}
+.dash-date span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.dash-personalizar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.dash-personalizar:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.dash-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  border-radius: 16px;
+  padding: 8px 14px 8px 8px;
+}
+.dash-user > div {
+  display: flex;
+  flex-direction: column;
+}
+.dash-user b {
+  font-size: 15px;
+}
+.dash-user span:not(.dash-avatar) {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.dash-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex: none;
+}
+/* Ojo de montos: 36 con área táctil de 44 y tooltip debajo (fondo = Texto, texto = Fondo: 18,0 / 17,4). */
+.dash-eye {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  margin-block: -6px;
+  border-radius: 12px;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.dash-eye::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.dash-eye:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+.dash-eye::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -4px;
+  z-index: 5;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--tx);
+  color: var(--bg);
+  font: 600 14px/1.2 var(--font);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.dash-eye:hover::after,
+.dash-eye:focus-visible::after {
+  opacity: 1;
+}
+
+/* ——— Ingreso manual ——— */
+.dash-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dash-manual-btns {
+  display: flex;
+  gap: 10px;
+}
+.dash-manual-btns .btn {
+  flex: 1;
+}
+.dash-manual-res {
+  border-radius: var(--r-lg);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.dash-manual-res b {
+  font: 800 30px/1 var(--cond);
+}
+.dash-manual-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+.dash-manual-res.is-ok {
+  background: var(--ok);
+  color: #0b0b0b;
+}
+.dash-manual-res.is-no {
+  background: var(--no);
+  color: #fff;
+}
+.dash-manual-res.is-unk {
+  background: var(--y);
+  color: #0b0b0b;
+}
+
+@media (max-width: 1100px) {
+  .dash-date {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .dash {
+    gap: 12px;
+  }
+  .dash-user > div {
+    display: none;
+  }
+  .dash-user {
+    padding: 8px;
+  }
+  .dash-kbd {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .dash-kbd {
+    display: none;
+  }
+}

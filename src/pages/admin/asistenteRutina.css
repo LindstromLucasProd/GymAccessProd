@@ -1,0 +1,1172 @@
+/* Asistente «Crear rutina» (un solo día): 3 pasos, series por ejercicio y selector de ejercicios. Colores del tema. */
+.as {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  color: var(--tx);
+}
+.as-vacio {
+  padding: 40px;
+  color: var(--tx2);
+  font-weight: 600;
+}
+.as-cab {
+  padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 32px) 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+.as-volver {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.as-volver:hover {
+  background: var(--s2);
+}
+.as-tit {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.as-migas {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.as-tit h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.as-sucio {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--warnTx, var(--warn));
+  background: var(--warnSoft);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.as-btn {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--s1);
+  color: var(--tx);
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.as-btn:hover:not(:disabled) {
+  background: var(--s2);
+}
+.as-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.as-btn--grande {
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: 16px;
+  font-size: 17px;
+  background: var(--s2);
+}
+.as-btn--grande:hover:not(:disabled) {
+  background: var(--s3);
+}
+
+/* ——— pasos ——— */
+.as-pasos {
+  padding: 18px clamp(16px, 2vw, 32px) 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.as-paso {
+  min-height: 64px;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  text-align: left;
+}
+.as-paso.is-on {
+  background: var(--s1);
+  box-shadow: inset 0 0 0 2px var(--yLinea);
+}
+.as-paso-n {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--s3);
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+.as-paso.is-on .as-paso-n,
+.as-paso.is-hecho .as-paso-n {
+  background: var(--y);
+  color: var(--yOn);
+}
+.as-paso:not(.is-on):not(.is-hecho) .as-paso-n {
+  background: var(--s2);
+  color: var(--tx);
+}
+.as-paso:not(.is-on) .as-paso-t b {
+  color: var(--tx2);
+}
+.as-paso-t {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.as-paso-t b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.as-paso-t small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.as-cuerpo {
+  flex: 1;
+  padding: 24px clamp(16px, 2vw, 32px) 120px;
+}
+
+/* ——— paso 1 ——— */
+.as-datos {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.as-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.as-grupo > label,
+.as-pregunta {
+  font-size: 22px;
+  font-weight: 800;
+}
+.as-nombre {
+  height: 60px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--s1);
+  color: var(--tx);
+  padding: 0 20px;
+  font: 700 22px var(--font);
+  outline: none;
+}
+.as-nombre:focus {
+  box-shadow: inset 0 0 0 1.5px var(--tx3);
+}
+.as-objetivos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+}
+.as-objetivo {
+  min-height: 96px;
+  border-radius: 18px;
+  background: var(--s1);
+  color: var(--tx);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+.as-objetivo i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.as-objetivo b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.as-objetivo small,
+.as-nivel small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+  line-height: 1.25;
+}
+.as-objetivo.is-on {
+  background: var(--cs);
+  box-shadow: inset 0 0 0 3px var(--c);
+}
+.as-niveles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.as-nivel {
+  min-height: 72px;
+  border-radius: 18px;
+  background: var(--s1);
+  color: var(--tx);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.as-nivel b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+}
+.as-nivel.is-on {
+  background: var(--ySoft);
+  box-shadow: inset 0 0 0 3px var(--yLinea);
+}
+.as-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+.as-barras i {
+  width: 6px;
+  border-radius: 2px;
+  background: var(--s3);
+}
+.as-barras i.on {
+  background: var(--tx);
+}
+
+/* ——— paso 2: ejercicios y series ——— */
+.as-ejercicios {
+  background: var(--s1);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.as-ej-cab {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.as-ej-cab h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 24px;
+  font-weight: 800;
+}
+.as-ej-cab span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.as-sin {
+  margin: 0;
+  padding: 14px 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.as-ej {
+  background: var(--s2);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 6px solid transparent;
+}
+.as-ej.es-super {
+  border-left-color: var(--sup);
+}
+.as-ej-cab {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.as-ej > .as-ej-cab {
+  align-items: center;
+}
+.as-ej-n {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--s1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.as-ej-nombre {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.as-ej-nombre b {
+  font-size: 19px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.as-ej-nombre small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.as-etq {
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--sup);
+  color: #fff;
+}
+.as-super {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 21px;
+  background: var(--s1);
+  color: var(--tx);
+  font-size: 14px;
+  font-weight: 800;
+}
+.as-super.is-on {
+  background: var(--sup);
+  color: #fff;
+}
+.as-ej-acc {
+  display: flex;
+  gap: 4px;
+}
+.as-ej-acc button {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.as-ej-acc button:disabled {
+  color: var(--s3);
+  cursor: default;
+}
+.as-ej-acc .as-quitar {
+  color: var(--tx2);
+}
+.as-ej-acc .as-quitar:hover {
+  background: var(--noSoft);
+  color: var(--noTx);
+}
+.as-series {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 50px;
+}
+.as-serie {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: var(--s1);
+  border-radius: 14px;
+  padding: 6px 8px 6px 12px;
+}
+.as-serie-n {
+  width: 26px;
+  font-size: 20px;
+  color: var(--tx2);
+}
+.as-flex {
+  flex: 1;
+}
+/* En PC los dos contadores van en la misma línea que el resto de la serie; en el celular pasan a una línea propia. */
+.as-conts {
+  display: contents;
+}
+.as-tipo {
+  min-height: 34px;
+  padding: 0 6px 0 10px;
+  border-radius: 17px;
+  background: transparent;
+  color: var(--tx2);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.as-tipo:hover {
+  background: var(--s2);
+}
+.as-tipo.is-warm {
+  background: var(--warnSoft);
+  color: var(--warnTx, var(--warn));
+}
+.as-tipo.is-drop {
+  background: var(--g-fueS);
+  color: var(--g-fue);
+}
+.as-cont {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.as-cont > span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--tx2);
+}
+.as-cont > div {
+  display: flex;
+  align-items: center;
+  background: var(--s2);
+  border-radius: 11px;
+  padding: 2px;
+}
+.as-cont button {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--tx);
+  font-size: 23px;
+  font-weight: 700;
+}
+.as-cont button:hover {
+  background: var(--s3);
+}
+.as-cont b {
+  width: 40px;
+  text-align: center;
+  font-size: 26px;
+  line-height: 1;
+}
+.as-cont b.is-ancho {
+  width: 52px;
+}
+.as-serie-x {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.as-serie-x:hover:not(:disabled) {
+  background: var(--noSoft);
+  color: var(--noTx);
+}
+.as-serie-x:disabled {
+  color: var(--s3);
+  cursor: default;
+}
+.as-mas-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+.as-mas-serie {
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 21px;
+  background: var(--s3);
+  color: var(--tx);
+  font-size: 15px;
+  font-weight: 800;
+}
+.as-mas-serie--sec {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--s3);
+  color: var(--tx2);
+  padding: 0 14px;
+}
+.as-mas-serie:hover:not(:disabled) {
+  background: var(--tx2);
+  color: var(--s1);
+}
+.as-mas-serie:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.as-mas-opc {
+  margin-left: auto;
+  min-height: 42px;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--yTx);
+  font-size: 14px;
+  font-weight: 800;
+}
+.as-opc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.as-opc > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.as-opc button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--s1);
+  color: var(--tx);
+  font: 800 17px var(--cond);
+}
+.as-opc button.is-on {
+  background: var(--tx);
+  color: var(--bg);
+}
+.as-opc input {
+  flex: 1 1 240px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s1);
+  color: var(--tx);
+  padding: 0 12px;
+  font: 500 16px var(--font);
+  outline: none;
+}
+.as-agregar {
+  min-height: 64px;
+  border-radius: 18px;
+  background: var(--ySoft);
+  color: var(--yTx);
+  outline: 2px dashed var(--yLinea);
+  outline-offset: -2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: left;
+}
+.as-agregar:hover {
+  background: var(--y);
+  color: var(--yOn);
+}
+
+/* ——— paso 3 ——— */
+.as-revisar {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.as-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.as-checks span {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.as-checks b {
+  font-size: 18px;
+}
+.as-checks .is-ok {
+  background: var(--okSoft);
+  color: var(--okTx);
+}
+.as-checks .is-falta {
+  background: var(--warnSoft);
+  color: var(--warnTx, var(--warn));
+}
+.as-resumen {
+  background: var(--s1);
+  border-radius: 22px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.as-resumen-cab {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.as-resumen-cab h2 {
+  margin: 0;
+  flex: 1 1 200px;
+  font-size: 24px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.as-resumen-cab .as-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: var(--s2);
+  font-size: 14px;
+}
+.as-resumen > p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx2);
+}
+.as-resumen ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.as-resumen li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.as-resumen li > i {
+  width: 6px;
+  align-self: stretch;
+  min-height: 36px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.as-resumen li > i.es-super {
+  background: var(--sup);
+}
+.as-resumen li > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.as-resumen li span {
+  font-size: 17px;
+  font-weight: 700;
+}
+.as-resumen li .as-etq {
+  margin-left: 8px;
+  font-size: 14px;
+  padding: 3px 6px;
+}
+.as-resumen small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.as-resumen .as-nota-rev {
+  font-style: italic;
+}
+
+/* ——— pie fijo ——— */
+.as-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--s1);
+  padding: 14px clamp(16px, 2vw, 32px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+}
+.as-ayuda {
+  flex: 1 1 240px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.as-sig {
+  min-height: 56px;
+  min-width: 240px;
+  padding: 0 22px;
+  border-radius: 16px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: left;
+}
+.as-sig > span {
+  flex: 1;
+}
+.as-sig:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.as-sig:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ——— selector de ejercicios ——— */
+.as-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.as-selector {
+  width: min(860px, 100%);
+  height: min(760px, 100%);
+  box-sizing: border-box;
+  background: var(--bg);
+  border-radius: 26px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+.as-sel-cab {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.as-sel-cab > div {
+  flex: 1;
+}
+.as-sel-cab h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+.as-sel-cab p {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.as-listo {
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 15px;
+  background: var(--y);
+  color: var(--yOn);
+  font-size: 17px;
+  font-weight: 800;
+}
+.as-buscar {
+  min-height: 56px;
+  flex: none;
+  background: var(--s1);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  color: var(--tx2);
+}
+.as-buscar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tx);
+  font: 600 18px var(--font);
+}
+.as-musculos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+.as-musculos button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 13px;
+  background: var(--s1);
+  color: var(--tx);
+  font-size: 15px;
+  font-weight: 800;
+}
+.as-musculos button.is-on {
+  background: var(--tx);
+  color: var(--bg);
+}
+.as-lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 8px;
+  align-content: start;
+}
+.as-opcion {
+  min-height: 64px;
+  border-radius: 16px;
+  background: var(--s1);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  text-align: left;
+}
+.as-opcion > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.as-opcion b {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.as-opcion small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.as-opcion > i {
+  font-style: normal;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.as-opcion:hover:not(:disabled) {
+  background: var(--s2);
+}
+.as-opcion.is-esta {
+  background: var(--okSoft);
+  cursor: default;
+}
+.as-opcion.is-esta > i {
+  background: transparent;
+  color: var(--okTx);
+}
+.as-opcion--propio {
+  grid-column: 1 / -1;
+  outline: 2px dashed var(--yLinea);
+  outline-offset: -2px;
+}
+
+/* ——— celular ——— */
+@media (max-width: 760px) {
+  /* El pie queda arriba de la barra de secciones del panel (que está fija abajo). */
+  .as-pie {
+    bottom: calc(72px + var(--sab));
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .as-ayuda {
+    display: none;
+  }
+  .as-pie .as-btn--grande {
+    flex: none;
+    min-height: 52px;
+    padding: 0 16px;
+  }
+  .as-sig {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    font-size: 17px;
+  }
+  /* Ejercicio: número, nombre y botones en una línea; «Superserie» debajo a todo el ancho. */
+  .as-ej {
+    padding: 12px 10px;
+  }
+  .as-ej-nombre {
+    flex: 1 1 0;
+  }
+  .as-ej-acc {
+    order: 2;
+  }
+  .as-super {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  /* Serie: número, tipo y quitar arriba; reps y kilos abajo, cada uno con la mitad del ancho. */
+  .as-serie {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'n tipo x'
+      'conts conts conts';
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .as-serie-n {
+    grid-area: n;
+  }
+  .as-tipo {
+    grid-area: tipo;
+    justify-self: start;
+  }
+  .as-serie-x {
+    grid-area: x;
+  }
+  .as-flex {
+    display: none;
+  }
+  .as-conts {
+    grid-area: conts;
+    display: flex;
+    gap: 8px;
+  }
+  .as-conts .as-cont {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .as-conts .as-cont > span {
+    padding-left: 4px;
+  }
+  .as-conts .as-cont > div {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .as-cont b,
+  .as-cont b.is-ancho {
+    width: auto;
+    flex: 1;
+  }
+  .as-mas-opc {
+    margin-left: 0;
+  }
+  /* Pasos: círculos unidos por una línea que se pinta de amarillo a medida que se avanza; el nombre va abajo. */
+  .as-pasos {
+    gap: 0;
+    padding-top: 16px;
+  }
+  .as-paso,
+  .as-paso.is-on {
+    position: relative;
+    min-height: 0;
+    padding: 0 2px;
+    gap: 6px;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+    box-shadow: none;
+  }
+  .as-paso:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 17px;
+    right: 50%;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--s3);
+  }
+  .as-paso.is-on:not(:first-child)::before,
+  .as-paso.is-hecho:not(:first-child)::before {
+    background: var(--yLinea);
+  }
+  .as-paso-n {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .as-paso:not(.is-on):not(.is-hecho) .as-paso-n {
+    background: var(--bg);
+    border: 2px solid var(--s3);
+    color: var(--tx2);
+  }
+  .as-paso-t small {
+    display: none;
+  }
+  .as-paso-t b {
+    font-size: 15px;
+  }
+  .as-paso.is-on .as-paso-t b {
+    color: var(--tx);
+  }
+  /* Encabezado: el aviso de cambios va debajo del título y los botones ocupan su propia fila. */
+  .as-cab .as-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .as-series {
+    padding-left: 0;
+  }
+  .as-serie {
+    padding: 8px;
+  }
+  .as-selector {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .as-cuerpo {
+    padding-bottom: 150px;
+  }
+}
+
+/* ——— alumno: no tiene la barra de secciones del panel; solo se levanta si está la de «entrenamiento en curso» ——— */
+.as--alumno .as-pie {
+  bottom: var(--sab);
+}
+.as--alumno ~ .toast {
+  bottom: calc(96px + var(--sab));
+}
+body:has(.wk-bar) .as--alumno .as-pie {
+  bottom: calc(72px + var(--sab));
+}
+body:has(.wk-bar) .as--alumno ~ .toast {
+  bottom: calc(168px + var(--sab));
+}
+@media (max-width: 760px) {
+  .as--alumno .as-cab .as-btn {
+    flex: none;
+    margin-left: auto;
+  }
+}
+
+/* ——— áreas táctiles de 44 px ——— */
+@media (pointer: coarse), (max-width: 760px) {
+  .as-super,
+  .as-tipo,
+  .as-mas-serie,
+  .as-mas-opc,
+  .as-opc button,
+  .as-opc input,
+  .as-resumen-cab .as-btn {
+    min-height: 44px;
+  }
+  .as-tipo {
+    border-radius: 22px;
+  }
+  .as-opc button {
+    min-width: 44px;
+  }
+  .as-ej-acc button,
+  .as-cont button,
+  .as-serie-x {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ——— celular angosto: el nombre usa el ancho y subir / bajar / quitar pasan a otra fila ——— */
+@media (max-width: 420px) {
+  .as-ej-acc {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .as-super {
+    order: 4;
+  }
+  .as-cuerpo {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .as-ejercicios {
+    padding: 14px 8px;
+  }
+  .as-ej {
+    padding: 12px 8px;
+  }
+}
+@media (max-width: 340px) {
+  .as-conts {
+    flex-direction: column;
+  }
+}
+
+/* ——— poco alto (celular chico o acostado): los filtros no dejaban lugar a la lista, así que se desplaza todo junto ——— */
+@media (max-height: 620px) {
+  .as-selector {
+    overflow-y: auto;
+    padding-top: 0;
+  }
+  /* «Listo» queda siempre a mano. */
+  .as-sel-cab {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: 16px;
+    background: var(--bg);
+  }
+  .as-lista {
+    flex: none;
+    overflow: visible;
+  }
+}

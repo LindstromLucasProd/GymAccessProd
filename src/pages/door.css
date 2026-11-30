@@ -1,0 +1,365 @@
+/* Puerta. Horizontal = variante 1c (1280 × 800). Vertical = variante 1d (800 × 1280).
+   Todo escala con el viewport: sirve desde un celular hasta un monitor grande. */
+.door {
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.door-pad {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.is-landscape .door-pad {
+  width: calc(clamp(320px, 47vw, 640px) + var(--sal));
+  flex: none;
+  padding: max(clamp(12px, 5vh, 40px), var(--sat)) clamp(16px, 3.4vw, 44px) max(clamp(12px, 5vh, 40px), var(--sab))
+    calc(clamp(16px, 3.4vw, 44px) + var(--sal));
+  gap: clamp(8px, 2.75vh, 22px);
+}
+.is-portrait .door-pad {
+  flex: 1;
+  padding: max(clamp(16px, 3.75vh, 48px), calc(var(--sat) + 12px)) clamp(16px, 6vw, 48px) max(clamp(16px, 3.75vh, 48px), var(--sab));
+  gap: clamp(12px, 2.2vh, 28px);
+}
+
+.door-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.door-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 800 clamp(20px, 3.2vh, 30px) var(--cond);
+  letter-spacing: 0.5px;
+}
+.door-logo {
+  width: clamp(36px, 5.5vh, 52px);
+  height: clamp(36px, 5.5vh, 52px);
+  border-radius: 12px;
+  background: var(--y);
+  color: var(--yOn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 clamp(16px, 2.5vh, 24px) var(--cond);
+}
+.door-clock {
+  font-size: clamp(24px, 4vh, 40px);
+  font-weight: 700;
+  color: var(--tx2);
+}
+
+.door-title {
+  margin: 0;
+  font-size: clamp(22px, 4.5vh, 36px);
+  font-weight: 800;
+}
+.is-portrait .door-title {
+  font-size: clamp(26px, min(6.5vw, 4.2vh), 52px);
+}
+
+.door-display {
+  height: clamp(64px, 14vh, 112px);
+  flex: none;
+  background: var(--s1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(16px, 2.5vw, 36px);
+  overflow: hidden;
+}
+.door-display .num {
+  font-size: clamp(40px, 10.5vh, 84px);
+  line-height: 1;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.is-portrait .door-display {
+  height: clamp(80px, 11.7vh, 150px);
+  border-radius: 24px;
+}
+.is-portrait .door-display .num {
+  font-size: clamp(48px, min(14vw, 9vh), 112px);
+  letter-spacing: 3px;
+}
+
+.is-portrait .door-keys {
+  gap: clamp(8px, 1.3vh, 16px);
+}
+.is-portrait .door-keys .key {
+  border-radius: clamp(16px, 2vh, 24px);
+}
+.is-portrait .door-keys .key-num {
+  font-size: clamp(36px, min(9.5vw, 6vh), 76px);
+}
+.is-portrait .door-keys .key-ok {
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(18px, 2vh, 26px);
+}
+.is-portrait .door-keys svg {
+  width: clamp(32px, 4.4vh, 56px);
+  height: clamp(32px, 4.4vh, 56px);
+}
+.is-landscape .door-keys svg {
+  width: clamp(28px, 5.5vh, 44px);
+  height: clamp(28px, 5.5vh, 44px);
+}
+
+/* ——— resultado al costado (horizontal) ——— */
+.door-side {
+  flex: 1;
+  min-width: 0;
+  margin: max(clamp(12px, 3vh, 24px), var(--sat)) calc(clamp(12px, 3vh, 24px) + var(--sar)) max(clamp(12px, 3vh, 24px), var(--sab)) 0;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+}
+.door-idle {
+  flex: 1;
+  background: var(--s1);
+  padding: clamp(24px, 8vh, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 2.5vh, 20px);
+  color: var(--tx2);
+}
+.door-idle > svg {
+  width: clamp(64px, 15vh, 120px);
+  height: clamp(64px, 15vh, 120px);
+}
+.door-idle > span:nth-of-type(1) {
+  font-size: clamp(30px, 6.5vh, 52px);
+  font-weight: 800;
+  color: var(--tx);
+}
+.door-idle > span:nth-of-type(2) {
+  font-size: clamp(16px, 3vh, 24px);
+  font-weight: 600;
+}
+
+.door-result {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 7vh, 56px) clamp(20px, 5vw, 64px) clamp(20px, 4vh, 40px);
+  animation: door-in 0.18s ease-out;
+}
+.res-bg-ok {
+  background: var(--ok);
+  color: #0b0b0b;
+}
+.res-bg-no,
+.res-bg-err {
+  background: var(--no);
+  color: #fff;
+}
+.res-bg-unk {
+  background: var(--y);
+  color: #0b0b0b;
+}
+
+/* ——— resultado a pantalla completa (vertical) ——— */
+.door-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: max(clamp(32px, 5.6vh, 72px), var(--sat)) clamp(24px, 8vw, 64px) max(clamp(24px, 4vh, 48px), var(--sab));
+  cursor: pointer;
+}
+@keyframes door-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+.door-timer {
+  height: 12px;
+  flex: none;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+.door-timer > div {
+  height: 100%;
+  background: currentColor;
+  transition: width 1s linear;
+}
+
+.res {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(4px, 1vh, 8px);
+}
+.res-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.res-head {
+  font-size: clamp(28px, 5.5vh, 44px);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.res-name {
+  font-size: clamp(26px, 5.5vh, 44px);
+  font-weight: 800;
+  margin-top: clamp(8px, 2.5vh, 20px);
+  line-height: 1.1;
+}
+.res-quien {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vh, 24px);
+  margin-top: clamp(8px, 2.5vh, 20px);
+}
+.res-quien .res-name {
+  margin-top: 0;
+  min-width: 0;
+}
+.res-foto {
+  flex: none;
+  width: clamp(88px, 17vh, 200px);
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.18);
+}
+.res-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Con foto, el número se achica para que todo entre sin desplazar. */
+.res-con-foto .res-num {
+  font-size: clamp(72px, 20vh, 180px);
+}
+.door-overlay .res-con-foto .res-num {
+  font-size: clamp(96px, 17vh, 240px);
+}
+.res-count {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.res-num {
+  font-size: clamp(96px, 30vh, 240px);
+  line-height: 0.9;
+}
+.res-num-label {
+  font-size: clamp(20px, 4vh, 32px);
+  font-weight: 800;
+}
+.res-sub {
+  font-size: clamp(16px, 2.75vh, 22px);
+  font-weight: 600;
+}
+.res-sub-strong {
+  font-size: clamp(18px, 3.2vh, 26px);
+  font-weight: 700;
+}
+.res-pill {
+  align-self: flex-start;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: clamp(16px, 3vh, 24px);
+  font-weight: 700;
+}
+.res-bg-ok .res-pill {
+  background: rgba(0, 0, 0, 0.12);
+}
+.res-dni {
+  font-size: clamp(56px, 12vh, 96px);
+  line-height: 1;
+}
+
+/* vertical: todo más grande y apilado */
+.door-overlay .res {
+  gap: clamp(6px, 1vh, 12px);
+}
+.door-overlay .res-title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.door-overlay .res-head {
+  font-size: clamp(36px, min(8vw, 5vh), 64px);
+}
+.door-overlay .res-name {
+  font-size: clamp(30px, min(7vw, 4.4vh), 56px);
+}
+.door-overlay .res-count {
+  flex-direction: column;
+  gap: 8px;
+}
+.door-overlay .res-num {
+  font-size: clamp(140px, 26.5vh, 340px);
+  line-height: 0.85;
+}
+.door-overlay .res-num-label {
+  font-size: clamp(24px, min(5vw, 3.2vh), 40px);
+}
+.door-overlay .res-sub {
+  font-size: clamp(18px, 2vh, 26px);
+}
+.door-overlay .res-pill {
+  border-radius: 16px;
+  padding: 14px 22px;
+  font-size: clamp(20px, 2.2vh, 28px);
+  margin-top: 12px;
+}
+.door-overlay .res-dni {
+  font-size: clamp(64px, min(17.5vw, 11vh), 140px);
+}
+
+.door-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Salida discreta: solo aparece si hay una sesión de personal abierta en este navegador. */
+.door-exit {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+  opacity: 0.5;
+}
+.door-exit:hover {
+  opacity: 1;
+  background: var(--s1);
+}
+
+/* Dentro del panel (sección «Puerta»): comparte la pantalla con el menú, así que no usa todo el ancho de la ventana. */
+.door.is-embebida {
+  border-radius: 0;
+}
+.door.is-embebida .door-brand {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  /* En celular el panel suma una barra arriba y el menú abajo. */
+  .door.is-embebida {
+    height: calc(100dvh - 152px - var(--sab));
+    min-height: 460px;
+  }
+}

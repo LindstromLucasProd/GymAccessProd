@@ -1,0 +1,98 @@
+/* Menú de orden (MenuOrden.tsx). Colores y tipografías del sistema; la única sombra es la de «Flotante» (DESIGN.md). */
+.mo {
+  position: relative;
+}
+.mo__b {
+  height: 52px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--s1);
+  color: var(--tx);
+  padding: 0 14px 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 15px/1 var(--font);
+  cursor: pointer;
+}
+.mo__b:hover {
+  background: var(--s2);
+}
+.mo__b:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+.mo__b span {
+  color: var(--tx2);
+  font-weight: 500;
+}
+.mo__b svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--tx2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mo__menu {
+  position: absolute;
+  right: 0;
+  top: 60px;
+  z-index: 20;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--r);
+  background: var(--s2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+.mo__t {
+  padding: 10px 12px 6px;
+  color: var(--tx2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mo__i {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--tx);
+  font: 500 15px/1.25 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+.mo__i:hover {
+  background: var(--s3);
+}
+.mo__i:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: -2px;
+}
+.mo__i.is-on {
+  font-weight: 700;
+}
+.mo__i em {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.mo__ck {
+  width: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--yTx);
+}

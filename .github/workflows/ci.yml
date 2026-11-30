@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    name: Lint, formato, tipos, unit y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/gate.sh rapido build
+
+  base-y-e2e:
+    name: Base (pgTAP) y e2e (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.2.0
+      - name: Supabase local (schema.sql + datos de prueba)
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector
+      - name: Variables del front apuntando a Supabase local
+        run: |
+          supabase status -o env | tr -d '"' | sed -n 's/^API_URL=/VITE_SUPABASE_URL=/p; s/^ANON_KEY=/VITE_SUPABASE_ANON_KEY=/p' > .env.local
+          test "$(wc -l < .env.local)" -eq 2 || { echo "No se pudieron leer URL y anon key de supabase status"; supabase status -o env | cut -d= -f1; exit 1; }
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: bash scripts/gate.sh db e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

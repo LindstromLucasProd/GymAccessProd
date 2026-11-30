@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" />
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0a0a; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .logo {
+    width: var(--s); height: var(--s); border-radius: calc(var(--s) * 0.22);
+    background: #ffc700; color: #0b0b0b;
+    display: flex; align-items: center; justify-content: center;
+    font: 700 calc(var(--s) * 0.46) / 1 'Barlow Condensed', sans-serif; letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+  <div class="logo">GA</div>
+  <script>
+    // Logo: 22 % del lado corto de la pantalla.
+    const s = Math.round(Math.min(innerWidth, innerHeight) * 0.22);
+    document.documentElement.style.setProperty('--s', s + 'px');
+  </script>
+</body>
+</html>

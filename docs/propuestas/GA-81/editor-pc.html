@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editor de rutina · PC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      body {
+        padding: 0 !important;
+        background: var(--canvas);
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 168px minmax(0, 1fr);
+        min-height: 100dvh;
+        background: var(--bg);
+      }
+      /* ——— Barra lateral (como el panel actual) ——— */
+      .side {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        padding: 20px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: var(--canvas);
+      }
+      html[data-mode='light'] .side {
+        background: var(--s1);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 21px;
+        letter-spacing: 0.01em;
+        padding: 0 6px 20px;
+      }
+      .logo i {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--y);
+        color: var(--yOn);
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-size: 18px;
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+        padding: 0 12px;
+        border-radius: var(--r);
+        color: var(--tx3);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .nav a:hover {
+        color: var(--tx);
+      }
+      .nav a.on {
+        background: var(--s1);
+        color: var(--tx);
+        font-weight: 600;
+      }
+      html[data-mode='light'] .nav a.on {
+        background: var(--s2);
+      }
+      .nav a.on svg {
+        color: var(--yLinea);
+      }
+
+      /* ——— Contenido ——— */
+      .main {
+        padding: 22px clamp(16px, 2.5vw, 36px) 110px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+      }
+      .crumbs {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--tx2);
+      }
+      .ttl {
+        font-size: clamp(24px, 2.4vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 56px;
+        padding: 0 14px;
+        border-radius: var(--r);
+        color: var(--tx2);
+      }
+      .step b {
+        display: block;
+        color: var(--tx);
+        font-size: 15px;
+      }
+      .step small {
+        font-size: 12px;
+      }
+      .step .n {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--s2);
+        display: grid;
+        place-items: center;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--tx);
+        flex: none;
+      }
+      .step.ok .n {
+        background: var(--y);
+        color: var(--yOn);
+      }
+      .step.on {
+        background: var(--s1);
+        box-shadow: inset 0 0 0 1.5px var(--yLinea);
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 20px;
+        align-items: start;
+      }
+      @media (max-width: 1180px) {
+        .work {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .panel {
+          position: static !important;
+        }
+      }
+
+      /* ——— Tarjeta de ejercicio ——— */
+      .ex {
+        background: var(--s1);
+        border-radius: var(--r-lg);
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .ex.foco {
+        box-shadow: inset 0 0 0 1.5px var(--s3);
+      }
+      .ex-h {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .ex-h .n {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--s2);
+        display: grid;
+        place-items: center;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--tx2);
+        flex: none;
+      }
+      .ex-h .n.sup {
+        background: var(--supS);
+        color: var(--supTx);
+        width: auto;
+        padding: 0 9px;
+        border-radius: 999px;
+      }
+      .ex-h h3 {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .ex-h .mus {
+        font-size: 13px;
+        color: var(--tx3);
+        font-weight: 600;
+      }
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--tx2);
+      }
+      .icon-btn:hover {
+        background: var(--s2);
+        color: var(--tx);
+      }
+      .opts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        align-items: center;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .opt > span {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--tx3);
+      }
+      .seg.sm {
+        padding: 3px;
+        gap: 2px;
+      }
+      .seg.sm button {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 13px;
+        flex: none;
+      }
+      .seg.sm button svg {
+        flex: none;
+      }
+      .seg.ic button {
+        width: 38px;
+        padding: 0;
+      }
+      /* Tabla de series */
+      .tbl {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .tr {
+        display: grid;
+        grid-template-columns: 28px 112px 92px 120px 76px minmax(120px, 1fr) 36px;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 6px;
+        border-radius: 12px;
+      }
+      .tr:not(.th):hover {
+        background: var(--s2);
+      }
+      html[data-mode='light'] .tr:not(.th):hover {
+        background: #f8f8f5;
+      }
+      .th {
+        min-height: 26px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--tx3);
+      }
+      .tr > .num.k {
+        font-size: 18px;
+        color: var(--tx3);
+        text-align: center;
+      }
+      .tipo {
+        height: 32px;
+        border-radius: 999px;
+        padding: 0 10px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--s2);
+        color: var(--tx2);
+        justify-self: start;
+      }
+      .tipo.warm {
+        background: var(--ySoft);
+        color: var(--yTx);
+      }
+      .tipo.drop {
+        background: var(--supS);
+        color: var(--supTx);
+      }
+      .fld {
+        display: flex;
+        align-items: center;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--s2);
+        padding: 0 10px;
+        gap: 4px;
+      }
+      .tr:hover .fld {
+        background: var(--s3);
+      }
+      html[data-mode='light'] .tr:hover .fld {
+        background: var(--s2);
+      }
+      .fld input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        background: none;
+        outline: none;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 21px;
+        font-variant-numeric: tabular-nums;
+        color: var(--tx);
+        text-align: right;
+      }
+      .fld:focus-within {
+        box-shadow: inset 0 0 0 1.5px var(--tx3);
+      }
+      .fld small {
+        font-size: 12px;
+        color: var(--tx3);
+        font-weight: 600;
+        flex: none;
+      }
+      .fld.muted {
+        background: none !important;
+        color: var(--tx3);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .fallo {
+        height: 32px;
+        border-radius: 999px;
+        padding: 0 10px 0 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--tx3);
+        justify-self: start;
+      }
+      .fallo:hover {
+        background: var(--s3);
+      }
+      .fallo[aria-pressed='true'] {
+        background: var(--ySoft);
+        color: var(--yTx);
+      }
+      .ve {
+        font-size: 13px;
+        color: var(--tx2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ve b {
+        font-family: var(--cond);
+        font-size: 17px;
+        color: var(--tx);
+      }
+      .x {
+        color: var(--tx3);
+      }
+      .adds {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .adds button {
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: var(--s2);
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .adds button:hover {
+        background: var(--s3);
+      }
+      .ex-f {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+        padding-top: 4px;
+      }
+      .rest {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .rest .seg.sm button {
+        font-family: var(--cond);
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .ex-f textarea {
+        font: inherit;
+        font-size: 14px;
+        color: var(--tx);
+        background: var(--s2);
+        border: 0;
+        border-radius: 12px;
+        padding: 9px 12px;
+        min-height: 66px;
+        width: 100%;
+        resize: vertical;
+        outline: none;
+      }
+      .ex-f textarea:focus {
+        box-shadow: inset 0 0 0 1.5px var(--tx3);
+      }
+      .link-row {
+        display: flex;
+        justify-content: center;
+        margin: -10px 0;
+        position: relative;
+        z-index: 1;
+      }
+      .link-row button {
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--tx3);
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .link-row button:hover {
+        color: var(--tx);
+      }
+      .link-row button[aria-pressed='true'] {
+        background: var(--supS);
+        color: var(--supTx);
+      }
+
+      /* ——— Panel lateral ——— */
+      .panel {
+        position: sticky;
+        top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .pc {
+        background: var(--s1);
+        border-radius: var(--r-lg);
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pc h4 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--tx2);
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .kpis .num {
+        font-size: 34px;
+        line-height: 1;
+      }
+      .prev {
+        background: var(--s2);
+        border-radius: 14px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .prev .r {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--tx2);
+      }
+      .prev .r b {
+        font-family: var(--cond);
+        font-size: 17px;
+        color: var(--tx);
+      }
+      .chk {
+        display: flex;
+        gap: 8px;
+        font-size: 14px;
+        align-items: flex-start;
+      }
+      .chk svg {
+        flex: none;
+        margin-top: 2px;
+      }
+      kbd {
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--s2);
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+      .foot-bar {
+        position: fixed;
+        left: 168px;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: var(--s1);
+        padding: 12px clamp(16px, 2.5vw, 36px);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+      }
+      .mock {
+        bottom: 84px !important;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .toolbar .seg.sm button {
+        gap: 6px;
+      }
+      .grip {
+        width: 28px;
+        height: 36px;
+        border-radius: 8px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--tx3);
+        cursor: grab;
+        touch-action: none;
+        margin-left: -8px;
+      }
+      .grip:hover {
+        background: var(--s2);
+        color: var(--tx);
+      }
+      .ex-item.arrastrando {
+        position: relative;
+        z-index: 5;
+      }
+      .ex-item.arrastrando .ex {
+        box-shadow:
+          var(--flot),
+          inset 0 0 0 1.5px var(--yLinea);
+        cursor: grabbing;
+      }
+      .ordenando .link-row {
+        visibility: hidden;
+      }
+      .ordenando {
+        user-select: none;
+      }
+      .ex.col {
+        padding: 10px 14px 12px 18px;
+        gap: 6px;
+      }
+      .col-line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--tx2);
+        min-width: 0;
+        padding-left: 62px;
+      }
+      .col-line span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: none;
+      }
+      .col-line .grow {
+        flex: 1;
+        display: block;
+        font-size: 15px;
+        color: var(--tx);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side" aria-label="Secciones">
+        <div class="logo"><i>G</i>GYMACCESS</div>
+        <nav class="nav" id="nav"></nav>
+      </aside>
+      <main class="main" id="app"></main>
+    </div>
+    <script type="module">
+      import { ic, fmt, esc, toast, mockBar, MODOS, MAXIMOS, redondear, reloj, nombreBarra, ordenable, mover } from './core.js';
+
+      const NAV = [
+        ['Inicio', 'corporal'],
+        ['Puerta', 'skip'],
+        ['Alumnos', 'list'],
+        ['Rutinas', 'barra'],
+        ['Ingresos', 'chevR'],
+        ['Caja', 'calc'],
+        ['Productos', 'note'],
+        ['Estadíst.', 'trend'],
+        ['Config.', 'dots'],
+      ];
+      document.getElementById('nav').innerHTML = NAV.map(
+        ([n, i]) =>
+          `<a href="#" class="${n === 'Rutinas' ? 'on' : ''}" ${n === 'Rutinas' ? 'aria-current="page"' : ''}>${ic(i, 20)}${n}</a>`,
+      ).join('');
+
+      const LEV = {
+        banca: 'Press de banca',
+        sentadilla: 'Sentadilla',
+        peso_muerto: 'Peso muerto',
+        press_militar: 'Press militar',
+        dominadas: 'Dominadas',
+      };
+      const MUS = ['Pecho', 'Pecho', 'Espalda', 'Espalda', 'Hombros'];
+      const exs = [
+        {
+          name: 'Press de banca con barra',
+          carga: 'barra',
+          barra: 20,
+          presc: 'pct',
+          max: 'banca',
+          rest: 180,
+          nota: 'Pausa de 1 s en el pecho en las de 1 y 2 reps.',
+          series: [
+            { r: 8, p: 40, t: 'warm' },
+            { r: 5, p: 50 },
+            { r: 5, p: 55 },
+            { r: 4, p: 65 },
+            { r: 3, p: 75 },
+            { r: 2, p: 80 },
+            { r: 1, p: 85 },
+            { r: 0, p: 70, f: true },
+          ],
+        },
+        {
+          name: 'Press inclinado con mancuernas',
+          carga: 'par',
+          presc: 'aa',
+          rest: 0,
+          superset: true,
+          nota: '',
+          series: [{ r: 10 }, { r: 10 }, { r: 10 }],
+        },
+        {
+          name: 'Remo a un brazo',
+          carga: 'una',
+          presc: 'aa',
+          rest: 90,
+          nota: 'Espalda neutra, sin girar el torso.',
+          series: [{ r: 12 }, { r: 12 }, { r: 12 }],
+        },
+        {
+          name: 'Dominadas',
+          carga: 'corporal',
+          presc: 'kg',
+          max: 'dominadas',
+          rest: 120,
+          nota: '',
+          series: [
+            { r: 6, k: 10 },
+            { r: 6, k: 10 },
+            { r: 0, k: 0, f: true },
+          ],
+        },
+        {
+          name: 'Elevaciones laterales',
+          carga: 'par',
+          presc: 'kg',
+          rest: 60,
+          nota: '',
+          series: [
+            { r: 15, k: 8 },
+            { r: 15, k: 8 },
+            { r: 12, k: 8, t: 'drop' },
+          ],
+        },
+      ];
+      exs.forEach((e, i) => (e.mus = MUS[i]));
+      /** Para quién es la rutina: «todos» (plan semanal: solo %) o un alumno personalizado (el profe ve sus kg). */
+      const ALUMNO = { nombre: 'Martina López', max: { banca: 72.5, sentadilla: 95, peso_muerto: 110, press_militar: 42.5 } };
+      const st = { para: 'todos', foco: 0 };
+      const app = document.getElementById('app');
+      const TIPO = { undefined: 'Normal', warm: 'Calentamiento', drop: 'Descarga' };
+      const sigTipo = (t) => (t === undefined ? 'warm' : t === 'warm' ? 'drop' : undefined);
+      const etq = () => {
+        const out = {};
+        let L = 0;
+        for (let i = 0; i < exs.length; i++) {
+          if (exs[i].superset && !(i > 0 && exs[i - 1].superset)) {
+            const letra = 'ABCDEF'[L++];
+            let j = i,
+              k = 1;
+            out[i] = letra + k;
+            while (exs[j].superset && j < exs.length - 1) out[++j] = letra + ++k;
+          }
+        }
+        return out;
+      };
+      const kgPct = (e, p) => {
+        const m = st.para === 'alumno' ? ALUMNO.max[e.max] : null;
+        return m == null ? null : redondear((m * p) / 100, e.barra ?? 20);
+      };
+      function vistaAlumno(e, s) {
+        if (e.presc === 'pct') {
+          const v = kgPct(e, s.p);
+          return v == null ? '' : `<b>${fmt(v)} kg</b> · ${s.p} % de ${fmt(ALUMNO.max[e.max])}`;
+        }
+        if (e.presc === 'aa') return 'Lo de la última vez';
+        if (e.carga === 'par') return `<b>2 × ${fmt(s.k)}</b> · ${fmt(s.k * 2)} kg en total`;
+        if (e.carga === 'corporal') return s.k ? `Su peso + <b>${fmt(s.k)} kg</b>` : 'Su peso, sin lastre';
+        if (e.carga === 'barra') return `<b>${fmt((s.k - e.barra) / 2)}</b> por lado`;
+        return '';
+      }
+      function minutos() {
+        let seg = 0;
+        exs.forEach((e) => e.series.forEach(() => (seg += 40 + (e.superset ? 0 : e.rest))));
+        return Math.round(seg / 60);
+      }
+      function card(e, i, et) {
+        const enlazadoAntes = i > 0 && exs[i - 1].superset;
+        const enBloque = e.superset || enlazadoAntes;
+        const valHead =
+          e.presc === 'pct'
+            ? '% del máximo'
+            : e.presc === 'aa'
+              ? 'Peso'
+              : e.carga === 'corporal'
+                ? 'Lastre'
+                : e.carga === 'par'
+                  ? 'Kg por mancuerna'
+                  : 'Kg';
+        const rows = e.series
+          .map((s, k) => {
+            const reps = s.f
+              ? `<span class="fld muted">al fallo</span>`
+              : `<label class="fld"><input inputmode="numeric" value="${s.r}" data-f="r:${i}:${k}" aria-label="Reps de la serie ${k + 1}"/><small>reps</small></label>`;
+            const val =
+              e.presc === 'aa'
+                ? `<span class="fld muted">Autoajuste</span>`
+                : e.presc === 'pct'
+                  ? `<label class="fld"><input inputmode="numeric" value="${s.p}" data-f="p:${i}:${k}" aria-label="Porcentaje de la serie ${k + 1}"/><small>%</small></label>`
+                  : `<label class="fld"><input inputmode="decimal" value="${fmt(s.k)}" data-f="k:${i}:${k}" aria-label="Kilos de la serie ${k + 1}"/><small>kg</small></label>`;
+            return `<div class="tr" role="row"><span class="num k">${k + 1}</span>
+              <button class="tipo ${s.t ?? ''}" data-tipo="${i}:${k}" title="Tocá para cambiar el tipo">${TIPO[s.t]}</button>
+              ${reps}${val}
+              <button class="fallo" aria-pressed="${!!s.f}" data-fallo="${i}:${k}">${ic('fire', 15)}Fallo</button>
+              <span class="ve">${vistaAlumno(e, s)}</span>
+              <button class="icon-btn x" data-del="${i}:${k}" aria-label="Quitar la serie ${k + 1}" ${e.series.length === 1 ? 'disabled' : ''}>${ic('x', 16)}</button></div>`;
+          })
+          .join('');
+        const restUI = e.superset
+          ? `<div class="rest"><span class="label">Descanso</span><span class="note" style="max-width:220px">Sin descanso: sigue ${et[i + 1]} ${esc(exs[i + 1].name)}.</span></div>`
+          : `<div class="rest"><span class="label">${enlazadoAntes ? 'Descanso al cerrar la vuelta' : 'Descanso entre series'}</span>
+              <div class="seg sm" role="radiogroup" aria-label="Descanso">${[0, 60, 90, 120, 180].map((x) => `<button role="radio" aria-checked="${e.rest === x}" class="${e.rest === x ? 'on' : ''}" data-rest="${i}:${x}">${x ? reloj(x * 1000) : 'Sin'}</button>`).join('')}</div></div>`;
+        const cabeza = `
+          <div class="ex-h cab">
+            <button class="grip" data-grip="${i}" aria-label="Mover ${esc(e.name)}: arrastrá, o usá ↑ y ↓" title="Arrastrá para mover">${ic('grip', 18)}</button>
+            ${et[i] ? `<span class="n sup">${et[i]}</span>` : `<span class="n">${i + 1}</span>`}
+            <h3>${esc(e.name)}</h3><span class="mus">${e.mus}</span>
+            <span class="grow"></span>
+            ${e.col ? '' : `<button class="icon-btn" data-quitar="${i}" aria-label="Quitar ejercicio">${ic('trash', 18)}</button>`}
+            <button class="icon-btn" data-col="${i}" aria-expanded="${!e.col}" aria-label="${e.col ? 'Expandir' : 'Colapsar'} ${esc(e.name)}">${ic(e.col ? 'chevD' : 'chevU', 18)}</button>
+          </div>`;
+        const linkRow =
+          i < exs.length - 1
+            ? `<div class="link-row"><button aria-pressed="${!!e.superset}" data-union="${i}">${ic('link', 16)}${e.superset ? `Superserie ${et[i][0]} · tocá para separar` : 'Unir con el siguiente en superserie'}</button></div>`
+            : '';
+        if (e.col) {
+          const resumen = e.series
+            .map((s) => (s.f ? 'fallo' : s.r) + (e.presc === 'pct' ? `@${s.p}%` : e.presc === 'kg' ? `×${fmt(s.k)}` : ''))
+            .join(' · ');
+          return `<div class="ex-item" data-item="${i}"><section class="ex col ${st.foco === i ? 'foco' : ''}" data-card="${i}" aria-label="${esc(e.name)}">${cabeza}
+            <div class="col-line"><span>${ic(e.carga, 16)}${MODOS[e.carga].label}</span><span>${e.presc === 'pct' ? '% del máximo' : e.presc === 'aa' ? 'Autoajuste' : 'Kg fijos'}</span><span class="num">${e.series.length} series</span><span class="grow ellipsis num">${resumen}</span><span>${e.superset ? 'sin descanso' : e.rest ? reloj(e.rest * 1000) : 'sin descanso'}</span></div>
+          </section>${linkRow}</div>`;
+        }
+        return `<div class="ex-item" data-item="${i}">
+        <section class="ex ${st.foco === i ? 'foco' : ''}" data-card="${i}" aria-label="${esc(e.name)}">${cabeza}
+          <div class="opts">
+            <div class="opt"><span>Carga</span><div class="seg sm ic" role="radiogroup" aria-label="Cómo se carga">${Object.entries(MODOS)
+              .map(
+                ([k, v]) =>
+                  `<button role="radio" aria-checked="${e.carga === k}" class="${e.carga === k ? 'on' : ''}" data-modo="${i}:${k}" title="${v.label}" aria-label="${v.label}">${ic(k, 19)}</button>`,
+              )
+              .join('')}</div>
+              <span style="color:var(--tx)">${MODOS[e.carga].label}</span></div>
+            ${e.carga === 'barra' ? `<div class="opt"><span>Barra</span><div class="seg sm" role="radiogroup" aria-label="Barra">${[0, 15, 20, 25].map((b) => `<button role="radio" aria-checked="${e.barra === b}" class="${e.barra === b ? 'on' : ''}" data-barra="${i}:${b}">${nombreBarra(b)}</button>`).join('')}</div></div>` : ''}
+            <div class="opt"><span>Peso</span><div class="seg sm" role="radiogroup" aria-label="Peso de cada serie">${[
+              ['kg', 'Kg fijos'],
+              ['pct', '% del máximo'],
+              ['aa', 'Autoajuste'],
+            ]
+              .map(
+                ([k, l]) =>
+                  `<button role="radio" aria-checked="${e.presc === k}" class="${e.presc === k ? 'on' : ''}" data-presc="${i}:${k}">${l}</button>`,
+              )
+              .join('')}</div></div>
+            ${e.presc === 'pct' && !e.max ? `<div class="opt"><span>Máximo de</span><button class="chip on" style="height:32px;font-size:13px" data-lev="${i}">Elegir${ic('chevR', 14)}</button></div>` : ''}
+          </div>
+          <div class="tbl" role="table" aria-label="Series de ${esc(e.name)}">
+            <div class="tr th" role="row"><span>#</span><span>Tipo</span><span>Reps</span><span>${valHead}</span><span></span><span>Lo que ve el alumno</span><span></span></div>
+            ${rows}
+          </div>
+          <div class="adds">
+            <button data-add="${i}:n">${ic('plus', 16)}Serie</button>
+            <button data-add="${i}:warm">${ic('plus', 16)}Calentamiento</button>
+            <button data-add="${i}:drop">${ic('plus', 16)}Descarga</button>
+            ${e.presc === 'pct' ? `<button data-add="${i}:up">${ic('trend', 16)}Siguiente +5 %</button>` : ''}
+          </div>
+          <div class="ex-f">${restUI}
+            <label style="display:flex;flex-direction:column;gap:6px"><span class="label">Nota para el alumno</span><textarea maxlength="300" placeholder="Técnica, máquina, tempo…" data-nota="${i}">${esc(e.nota)}</textarea></label>
+          </div>
+        </section>${linkRow}</div>`;
+      }
+      function panel(et) {
+        const series = exs.reduce((a, e) => a + e.series.length, 0);
+        const e = exs[st.foco];
+        const prev = e.series
+          .map((s, k) => {
+            const kg = e.presc === 'pct' ? kgPct(e, s.p) : e.presc === 'aa' ? null : s.k;
+            const der = e.presc === 'aa' ? 'AA' : kg == null ? `${s.p} %` : `${fmt(kg)} kg`;
+            return `<div class="r"><span>Serie ${k + 1} · ${s.f ? 'al fallo' : s.r + ' reps'}${e.presc === 'pct' && kg != null ? ` al ${s.p} %` : ''}</span><b>${der}</b></div>`;
+          })
+          .join('');
+        return `<aside class="panel" aria-label="Resumen">
+          <div class="pc"><h4>Resumen</h4><div class="kpis"><div><span class="num">${minutos()}</span><div class="label">min</div></div><div><span class="num">${exs.length}</span><div class="label">ejercicios</div></div><div><span class="num">${series}</span><div class="label">series</div></div></div></div>
+          <div class="pc">
+            <h4>Así lo ve el alumno</h4>
+            <div class="prev"><b style="font-size:15px">${et[st.foco] ? et[st.foco] + ' · ' : ''}${esc(e.name)}</b><span class="note">${MODOS[e.carga].label}${e.presc === 'aa' ? ' · arranca con lo de la última vez' : ''}</span>${prev}</div>
+            <span class="note">Cada alumno ve los kg calculados con su propio máximo: acá solo van los %.</span>
+          </div>
+          <div class="pc"><h4>Antes de publicar</h4>
+            <div class="chk" style="color:var(--okTx)">${ic('check', 18)}<span style="color:var(--tx)">Todos los ejercicios tienen series</span></div>
+            <div class="chk" style="color:var(--okTx)">${ic('check', 18)}<span style="color:var(--tx)">Superserie A: el descanso va al final de la vuelta</span></div>
+            <div class="chk" style="color:var(--yTx)">${ic('bell', 18)}<span style="color:var(--tx)">Press de banca va al % del máximo: a quien no tenga su máximo se le pide al empezar</span></div>
+          </div>
+          <div class="pc"><h4>Atajos</h4><span class="note" style="font-size:13px"><kbd>↑</kbd> <kbd>↓</kbd> en un número: suma o resta (reps 1, kg 2,5, % 5).<br/><kbd>Enter</kbd>: baja a la serie siguiente.</span></div>
+        </aside>`;
+      }
+      function render() {
+        const et = etq();
+        const y = scrollY;
+        app.innerHTML = `
+          <div class="row" style="align-items:flex-start">
+            <button class="round" aria-label="Volver">${ic('back')}</button>
+            <div class="grow"><div class="crumbs">Rutinas › Nueva rutina</div><h1 class="ttl">Pecho y espalda</h1><span class="tag y" style="margin-top:4px">Cambios sin guardar</span></div>
+            <button class="btn">Guardar y seguir después</button>
+          </div>
+          <div class="steps"><div class="step ok"><span class="n">${ic('check', 16)}</span><span><b>Datos</b><small>Nombre, objetivo y nivel</small></span></div><div class="step on"><span class="n">2</span><span><b>Ejercicios</b><small>Series, carga y descanso</small></span></div><div class="step"><span class="n">3</span><span><b>Revisar</b><small>Ver y publicar</small></span></div></div>
+          <div class="toolbar">
+            <span class="note grow" style="font-size:13px">Arrastrá desde ${ic('grip', 14)} para cambiar el orden.</span>
+            <button class="btn ghost" data-todas="${exs.every((e) => e.col) ? 'abrir' : 'cerrar'}">${ic(exs.every((e) => e.col) ? 'chevD' : 'chevU', 18)}${exs.every((e) => e.col) ? 'Expandir todo' : 'Colapsar todo'}</button>
+          </div>
+          <div class="work"><div class="lista-ex" style="display:flex;flex-direction:column;gap:14px;min-width:0">${exs.map((e, i) => card(e, i, et)).join('')}
+            <button class="btn" style="height:52px;border-radius:var(--r-lg);background:var(--s1)">${ic('plus', 20)}Agregar ejercicio</button></div>
+          ${panel(et)}</div>
+          <div class="foot-bar"><button class="btn">${ic('back', 18)}Atrás</button><span class="note grow" style="font-size:13px">Cada ejercicio tiene su lista de series. Con «Peso» elegís kg fijos, % del máximo de cada alumno o autoajuste.</span><button class="btn primary" style="height:48px">Siguiente: revisar ${ic('chevR', 18)}</button></div>`;
+        scrollTo(0, y);
+      }
+      app.addEventListener('click', (ev) => {
+        const c = ev.target.closest('[data-card]');
+        const b = ev.target.closest('button');
+        if (c && Number(c.dataset.card) !== st.foco && !b) {
+          st.foco = Number(c.dataset.card);
+          render();
+          return;
+        }
+        if (!b) return;
+        const d = b.dataset;
+        const key = Object.keys(d)[0];
+        if (!key) return;
+        const [i, k] = String(d[key]).split(':');
+        const e = exs[Number(i)];
+        if (c) st.foco = Number(c.dataset.card);
+        if (key === 'para') st.para = d.para;
+        if (key === 'todas') exs.forEach((x) => (x.col = d.todas === 'cerrar'));
+        if (key === 'col') e.col = !e.col;
+        if (key === 'grip') return;
+        if (key === 'modo') e.carga = k;
+        if (key === 'barra') e.barra = Number(k);
+        if (key === 'presc') {
+          e.presc = k;
+          e.series = e.series.map((s) => ({ ...s, p: s.p ?? 70, k: s.k ?? 20 }));
+          if (k === 'pct') e.max ??= 'banca';
+        }
+        if (key === 'lev') {
+          const ks = Object.keys(LEV);
+          e.max = ks[(ks.indexOf(e.max) + 1) % ks.length];
+        }
+        if (key === 'tipo') e.series[k].t = sigTipo(e.series[k].t);
+        if (key === 'fallo') (e.series[k].f = !e.series[k].f), (e.series[k].r ||= 8);
+        if (key === 'del') e.series.splice(Number(k), 1);
+        if (key === 'rest') e.rest = Number(k);
+        if (key === 'union') e.superset = !e.superset;
+        if (key === 'quitar') return toast('En el mockup no se borran ejercicios');
+        if (key === 'mv') {
+          const j = Number(i) + Number(k);
+          [exs[i], exs[j]] = [exs[j], exs[i]];
+          exs.at(-1).superset = false;
+          st.foco = j;
+        }
+        if (key === 'add') {
+          const u = e.series.at(-1);
+          const base = { r: u.r || 8, p: u.p, k: u.k };
+          if (k === 'warm')
+            e.series.unshift({ ...base, t: 'warm', p: base.p ? Math.max(30, base.p - 20) : undefined, k: base.k ? base.k / 2 : base.k });
+          else if (k === 'drop')
+            e.series.push({
+              ...base,
+              t: 'drop',
+              p: base.p ? Math.max(30, base.p - 15) : undefined,
+              k: base.k ? Math.round(base.k * 0.7 * 2) / 2 : base.k,
+            });
+          else if (k === 'up') e.series.push({ ...base, f: false, p: Math.min(100, (u.p ?? 70) + 5), r: Math.max(1, (u.r || 2) - 1) });
+          else e.series.push({ ...base, f: false });
+        }
+        render();
+      });
+      app.addEventListener('focusin', (ev) => {
+        const c = ev.target.closest('[data-card]');
+        if (c && Number(c.dataset.card) !== st.foco) {
+          st.foco = Number(c.dataset.card);
+          app.querySelectorAll('.ex').forEach((x) => x.classList.toggle('foco', x.dataset.card === c.dataset.card));
+          app.querySelector('.panel').outerHTML = panel(etq());
+        }
+      });
+      const aplicar = (inp) => {
+        const n = Number(inp.value.trim().replace(',', '.'));
+        if ('maxej' in inp.dataset) {
+          if (Number.isFinite(n) && n > 0) st.maxEj = n;
+          return;
+        }
+        if (inp.dataset.nota) return;
+        const [t, i, k] = inp.dataset.f.split(':');
+        const s = exs[Number(i)].series[Number(k)];
+        if (!Number.isFinite(n) || inp.value.trim() === '') return;
+        if (t === 'r') s.r = Math.max(1, Math.min(60, Math.round(n)));
+        if (t === 'p') s.p = Math.max(30, Math.min(100, Math.round(n)));
+        if (t === 'k') s.k = Math.max(0, Math.min(500, n));
+      };
+      app.addEventListener('change', (ev) => {
+        const t = ev.target;
+        if (t.dataset.nota) exs[Number(t.dataset.nota)].nota = t.value;
+        else if (t.matches('input')) {
+          aplicar(t);
+          const f = t.dataset.f;
+          render();
+          // Mantener el foco donde estaba
+          app.querySelector(f ? `[data-f="${f}"]` : '[data-maxej]')?.focus();
+        }
+      });
+      app.addEventListener('keydown', (ev) => {
+        const t = ev.target;
+        if (!t.matches('input[data-f], input[data-maxej]')) return;
+        if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          const tipo = t.dataset.f?.[0];
+          const paso = tipo === 'r' ? 1 : tipo === 'p' ? 5 : 2.5;
+          const n = Number(t.value.replace(',', '.')) || 0;
+          t.value = fmt(Math.max(0, n + (ev.key === 'ArrowUp' ? paso : -paso)));
+          t.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (ev.key === 'Enter' && t.dataset.f) {
+          ev.preventDefault();
+          const [tp, i, k] = t.dataset.f.split(':');
+          t.dispatchEvent(new Event('change', { bubbles: true }));
+          app.querySelector(`[data-f="${tp}:${i}:${Number(k) + 1}"]`)?.focus();
+        }
+      });
+      ordenable(app, '.ex-item', '[data-grip]', (desde, hasta, teclado) => {
+        mover(exs, desde, hasta);
+        st.foco = hasta;
+        render();
+        if (teclado) app.querySelector(`[data-grip="${hasta}"]`)?.focus();
+      });
+      mockBar();
+      render();
+    </script>
+  </body>
+</html>

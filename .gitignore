@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.playwright-mcp
+*.tsbuildinfo
+playwright-report
+test-results
+blob-report
+.gym/

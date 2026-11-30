@@ -1,0 +1,71 @@
+/* Gráficos (recharts) con el estilo de la app. */
+.chart {
+  width: 100%;
+  font-size: 12px;
+}
+.chart .recharts-wrapper,
+.chart .recharts-surface {
+  outline: none;
+}
+.chart .recharts-cartesian-axis-tick text {
+  fill: var(--tx3);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+}
+.chart .recharts-cartesian-grid line {
+  stroke: var(--s2);
+}
+.chart .recharts-reference-line line {
+  stroke: var(--s3);
+  stroke-dasharray: 4 4;
+}
+.chart .recharts-bar-rectangle path,
+.chart .recharts-area-curve {
+  transition: opacity 0.15s;
+}
+/* Al pasar el mouse por una barra, el resto baja un poco. */
+.chart .recharts-bar:hover .recharts-bar-rectangle:not(:hover) path {
+  opacity: 0.55;
+}
+
+/* Tooltip */
+.chart-tip {
+  min-width: 128px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--s1);
+  color: var(--tx);
+  box-shadow:
+    0 0 0 1px var(--s3),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.chart-tip-title {
+  font-weight: 600;
+  color: var(--tx2);
+}
+.chart-tip-title::first-letter {
+  text-transform: uppercase;
+}
+.chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chart-tip-row i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.chart-tip-row span {
+  flex: 1;
+  color: var(--tx2);
+}
+.chart-tip-row b {
+  font-size: 16px;
+}

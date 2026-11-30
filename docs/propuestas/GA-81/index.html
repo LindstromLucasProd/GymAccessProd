@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GA-81 · Mockups</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+  </head>
+  <body>
+    <main class="phone hub" id="app">
+      <h1>Entrenar mejor</h1>
+      <p>
+        Mockups de GA-81 para decidir juntos. Todo se puede tocar: completar series, deshacer, saltar de ejercicio, cambiar el descanso,
+        escribir los números y usar la calculadora.
+      </p>
+      <p class="note">
+        Con los controles de abajo cambiás el tema (claro u oscuro) y, en entrenar, el descanso (pantalla completa o barra).
+      </p>
+      <a class="item" href="entrenar.html"
+        ><span data-i="check"></span
+        ><span class="grow"
+          ><b>Entrenar · elegida</b><span>Tablero, y la planilla de vueltas cuando el ejercicio está en una superserie.</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <a class="item" href="editor-pc.html"
+        ><span data-i="calc"></span
+        ><span class="grow"
+          ><b>Editor de rutina · PC (entrenador)</b><span>Tabla de series con teclado, vista del alumno y resumen al costado.</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <a class="item" href="tablero.html"
+        ><span data-i="list"></span
+        ><span class="grow"><b>Entrenar · A · Tablero</b><span>La serie de ahora manda. La rutina entera está en «Ejercicios».</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <a class="item" href="vuelta.html"
+        ><span data-i="link"></span
+        ><span class="grow"><b>Entrenar · B · Vuelta</b><span>Planilla de vueltas × ejercicios, pensada para superseries.</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <a class="item" href="editor.html"
+        ><span data-i="note"></span
+        ><span class="grow"
+          ><b>Editor de series · celular</b
+          ><span>Kg fijos, % del máximo o autoajuste, series al fallo, mancuernas y superseries.</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <a class="item" href="maximos.html"
+        ><span data-i="trend"></span><span class="grow"><b>Mis máximos</b><span>Los 5 básicos: probado, estimado e historial.</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <a class="item" href="#" id="calc"
+        ><span data-i="calc"></span
+        ><span class="grow"><b>Calculadora</b><span>Discos con gráfico, % del máximo y 1RM. También se abre desde Inicio.</span></span
+        ><span data-i="chevR"></span
+      ></a>
+      <div class="card" style="display: flex; flex-direction: column; gap: 8px">
+        <b>Para probar en entrenar</b>
+        <span class="note" style="font-size: 14px"
+          >1. Completá la serie de banca y mirá el descanso: −15, +15 o elegí 3:00.<br />2. Abrí «Ejercicios», andá a la superserie A y hacé
+          A1 → A2: el descanso llega recién al cerrar la vuelta.<br />3. Tocá una serie amarilla para corregirla, o «Deshacer».<br />4. Tocá
+          el número de kg para escribirlo.<br />5. En ⋯ están el sonido, la vibración y la pantalla encendida.</span
+        >
+      </div>
+    </main>
+    <script type="module">
+      import { ic, mockBar, calculadora } from './core.js';
+      document.querySelectorAll('[data-i]').forEach((s) => (s.outerHTML = ic(s.dataset.i, s.dataset.i === 'chevR' ? 18 : 24)));
+      document.getElementById('calc').addEventListener('click', (e) => {
+        e.preventDefault();
+        calculadora({ kg: 87.5, barra: 20 });
+      });
+      mockBar();
+    </script>
+  </body>
+</html>
